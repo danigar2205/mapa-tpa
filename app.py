@@ -14,7 +14,6 @@ from flask import Flask, render_template, jsonify, request, session as flask_ses
 import hmac
 from email.message import EmailMessage
 import requests
-import urllib3
 import gzip
 import time
 import ssl
@@ -24,16 +23,11 @@ import smtplib
 import unicodedata
 import base64
 import json
-from requests.adapters import HTTPAdapter
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import threading
 import uuid
 from types import SimpleNamespace
-from urllib3.poolmanager import PoolManager
-
-# Desactivar avisos de certificados SSL
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 app = Flask(__name__)
 # Acceso básico al listado privado de Avanza. En Render se pueden sustituir
@@ -49,15 +43,64 @@ app.secret_key = os.environ.get(
     "FLASK_SECRET_KEY",
     "mapa-tpa-avanza-session-key-configura-un-secreto-propio",
 )
+# La cookie de sesión es segura por defecto en producción. Solo se
+# desactiva en desarrollo local explícito (FLASK_ENV=development o
+# FLASK_DEBUG=1, la misma marca que activa el debug al arrancar la app).
+# No depende de la variable RENDER. Se puede forzar con la variable
+# SESSION_COOKIE_SECURE=0/1. La secret_key no se toca.
+def _cookie_sesion_segura_por_defecto():
+    if os.environ.get("FLASK_ENV", "").strip().lower() in {"development", "dev"}:
+        return False
+    if os.environ.get("FLASK_DEBUG", "").strip().lower() in {"1", "true", "yes", "si"}:
+        return False
+    return True
+
+
 app.config.update({
     "SESSION_COOKIE_HTTPONLY": True,
     "SESSION_COOKIE_SAMESITE": "Lax",
     "SESSION_COOKIE_SECURE": (
-        os.environ.get("SESSION_COOKIE_SECURE", "1" if os.environ.get("RENDER") else "0")
+        os.environ.get("SESSION_COOKIE_SECURE", "1" if _cookie_sesion_segura_por_defecto() else "0")
         .strip().lower() in {"1", "true", "yes", "si"}
     ),
 })
 app.permanent_session_lifetime = timedelta(hours=12)
+
+# Render (y cualquier proxy inverso) termina TLS y reenvía X-Forwarded-*;
+# sin ProxyFix Flask vería siempre http:// y la IP del proxy.
+from werkzeug.middleware.proxy_fix import ProxyFix
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
+
+
+@app.after_request
+def _anadir_cabeceras_seguridad(respuesta):
+    """Cabeceras de seguridad para todas las respuestas.
+
+    La CSP es aplicada (no solo Report-Only) y no rompe la app: el JS/CSS
+    inline y los atributos onclick/style de la plantilla exigen
+    'unsafe-inline', y Leaflet se carga desde unpkg. No se puede endurecer
+    a nonce/hash sin tocar templates/index.html (fuera de alcance aquí);
+    mientras tanto, el resto de directivas (object-src 'none',
+    frame-ancestors 'none', base-uri/form-action 'self', img-src https:)
+    siguen bloqueando scripts externos no listados, plugins, iframes y
+    cargas mixtas. HSTS solo tiene efecto sobre HTTPS.
+    """
+    csp = (
+        "default-src 'self'; "
+        "script-src 'self' 'unsafe-inline' https://unpkg.com; "
+        "style-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com; "
+        "font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; "
+        "img-src 'self' data: https:; "
+        "connect-src 'self'; "
+        "object-src 'none'; base-uri 'self'; form-action 'self'; "
+        "frame-ancestors 'none'; upgrade-insecure-requests"
+    )
+    respuesta.headers.setdefault("Content-Security-Policy", csp)
+    respuesta.headers.setdefault("Strict-Transport-Security", "max-age=63072000; includeSubDomains")
+    respuesta.headers.setdefault("X-Frame-Options", "DENY")
+    respuesta.headers.setdefault("X-Content-Type-Options", "nosniff")
+    respuesta.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    return respuesta
 ZONA_HORARIA = ZoneInfo('Europe/Madrid')
 
 # Datos estáticos desacoplados por concesión. Los ficheros T05 actuales
@@ -92,24 +135,12 @@ def obtener_dataset_gtfs(concesion):
         "has_realtime": False,
     })
 
-# Adaptador SSL permisivo
-class LegacySSLAdapter(HTTPAdapter):
-    def init_poolmanager(self, connections, maxsize, block=False, **kwargs):
-        ctx = ssl.create_default_context()
-        ctx.check_hostname = False
-        ctx.verify_mode = ssl.CERT_NONE
-        try:
-            ctx.options |= 0x4
-        except AttributeError:
-            pass
-        self.poolmanager = PoolManager(
-            num_pools=connections, maxsize=maxsize, block=block, ssl_context=ctx
-        )
-
+# Sesión GTFS-RT con verificación TLS normal (verify=True por defecto).
+# Se comprobó el 2026-12-09 con peticiones reales que ambos feeds
+# (tpaits.gmv.com y sintram.consorciozaragoza.es) aceptan certificados
+# válidos: GMV devuelve 200 y Sintram 200 con el User-Agent de la app.
+# No hay adaptador permisivo ni verify=False en ningún sitio.
 session = requests.Session()
-adapter = LegacySSLAdapter()
-session.mount('https://', adapter)
-session.mount('http://', adapter)
 
 VEHICLES_ENDPOINTS = [
     "https://tpaits.gmv.com/gtfsrtapi/api/vehiclepositions",
@@ -168,7 +199,7 @@ def obtener_respuesta_cacheada(url, familia, ttl_segundos, headers, timeout):
                 )
 
         try:
-            respuesta = session.get(url, headers=headers, timeout=timeout, verify=False)
+            respuesta = session.get(url, headers=headers, timeout=timeout)
             resultado = SimpleNamespace(
                 status_code=respuesta.status_code,
                 content=respuesta.content
@@ -1162,6 +1193,78 @@ def get_concesiones():
     return jsonify({"concesiones": construir_catalogo_publico(GTFS_DATASETS)})
 
 
+def extraer_localidad_parada_gtfs(nombre_parada):
+    """Devuelve la localidad de un nombre de parada GTFS.
+
+    Los nombres siguen el patrón «Localidad. Descripción» (p. ej.
+    «Zaragoza. Estación Intermodal» -> «Zaragoza»); sin punto se devuelve
+    el nombre tal cual. No inventa nada: es un recorte del dato real.
+    """
+    texto = str(nombre_parada or "").strip()
+    if not texto:
+        return None
+    localidad = texto.split(".", 1)[0].strip()
+    return localidad or None
+
+
+def construir_indice_viajes_gtfs(dataset):
+    """Índice trip_id -> (headsign, direction_id) desde los stop_times GTFS."""
+    indice = {}
+    for registro in dataset.get("schedule", {}).get("stop_times", []):
+        trip_id = str(registro.get("trip_id") or "")
+        if not trip_id or trip_id in indice:
+            continue
+        headsign = str(registro.get("headsign") or "").strip() or None
+        direction_id = registro.get("direction_id")
+        try:
+            direction_id = (
+                int(direction_id)
+                if direction_id is not None and str(direction_id).strip() != ""
+                else None
+            )
+        except (TypeError, ValueError):
+            direction_id = None
+        if direction_id not in (0, 1):
+            direction_id = None
+        indice[trip_id] = (headsign, direction_id)
+    return indice
+
+
+def resolver_sentido_llegada_gtfs(dataset, trip_id, direction_id_rt, destino_actual, indice_viajes=None):
+    """Devuelve (sentido, headsign, direction_id) para una llegada.
+
+    El trip_headsign GTFS es el nombre del corredor («Fraga - Zaragoza por
+    Pueblos») y es idéntico en ambos sentidos, así que no distingue el
+    sentido: el sentido legible es la localidad de la última parada del
+    viaje (el término real). Solo si el viaje no está en los datos
+    estáticos se usa el headsign publicado y, en último caso, el destino
+    ya calculado. No se inventa ningún destino.
+    """
+    headsign = None
+    direction_id_estatico = None
+    if indice_viajes is None:
+        indice_viajes = construir_indice_viajes_gtfs(dataset)
+    if trip_id:
+        headsign, direction_id_estatico = indice_viajes.get(str(trip_id), (None, None))
+
+    direction_id = None
+    try:
+        if direction_id_rt is not None:
+            direction_id = int(direction_id_rt)
+    except (TypeError, ValueError):
+        direction_id = None
+    if direction_id not in (0, 1):
+        direction_id = direction_id_estatico
+
+    destino_final = obtener_destino_final_viaje_gtfs(dataset, trip_id) if trip_id else None
+    sentido = extraer_localidad_parada_gtfs(destino_final)
+    if not sentido:
+        sentido = headsign
+    if not sentido:
+        sentido = str(destino_actual or "").strip() or "Destino no disponible"
+    return sentido, headsign, direction_id
+
+
 def obtener_llegadas_en_tiempo_real(stop_id, concesion="T05", stop_ids=None):
     """Consulta GTFS-RT y devuelve predicciones para una o varias paradas fusionadas."""
     ids_parada_objetivo = {str(stop_id)}
@@ -1200,6 +1303,7 @@ def obtener_llegadas_en_tiempo_real(stop_id, concesion="T05", stop_ids=None):
 
     llegadas = []
     feed_disponible = False
+    indice_viajes = construir_indice_viajes_gtfs(dataset)
     headers = {
         "User-Agent": "Mozilla/5.0 (compatible; MapaTPA/1.0)",
         "Accept": "*/*"
@@ -1342,9 +1446,15 @@ def obtener_llegadas_en_tiempo_real(stop_id, concesion="T05", stop_ids=None):
 
                     fecha_hora = datetime.fromtimestamp(instante, ZONA_HORARIA)
                     minutos = max(0, math.ceil((instante - ahora) / 60))
+                    sentido, headsign, direction_id_final = resolver_sentido_llegada_gtfs(
+                        dataset, trip_id, direccion, destino, indice_viajes
+                    )
                     llegadas.append({
                         "linea": info_ruta.get("short_name", codigo),
-                        "destino": destino,
+                        "destino": sentido,
+                        "sentido": sentido,
+                        "headsign": headsign,
+                        "direction_id": direction_id_final,
                         "hora": fecha_hora.strftime("%H:%M"),
                         "minutos": minutos,
                         "timestamp": instante,

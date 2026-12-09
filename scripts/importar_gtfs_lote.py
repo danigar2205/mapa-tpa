@@ -10,7 +10,10 @@ no borrar ni sustituir los datos previos de esas concesiones.
 from __future__ import annotations
 
 import argparse
+import csv
+import os
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -52,14 +55,35 @@ def descubrir_concesiones(zip_path: Path) -> tuple[list[str], list[str]]:
 
 
 def importar_gtfs_lote(zip_path: Path, data_dir: Path) -> dict:
-    """Importa las agencias que tienen rutas y conserva las que vienen vacías."""
+    """Importa las agencias que tienen rutas y conserva las que vienen vacías.
+
+    Rollback: todas las agencias se importan primero a un directorio
+    temporal y solo al final, si todas han ido bien, se mueven los ficheros
+    al directorio definitivo. Si una agencia falla, no queda ninguna de
+    las anteriores ya sobrescrita y los datos previos siguen intactos.
+    """
     if not zip_path.is_file():
         raise FileNotFoundError(f"No existe el ZIP GTFS: {zip_path}")
 
     agencias, agencias_sin_rutas = descubrir_concesiones(zip_path)
     resumenes = {}
-    for codigo in agencias:
-        resumenes[codigo] = convertir_gtfs(codigo, zip_path, data_dir)
+    # El directorio temporal vive dentro de data_dir para que os.replace
+    # no cruce sistemas de ficheros (en /tmp podría ser otro dispositivo).
+    data_dir.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".tmp_lote_", dir=data_dir) as temporal:
+        dir_temporal = Path(temporal)
+        for codigo in agencias:
+            resumenes[codigo] = convertir_gtfs(codigo, zip_path, dir_temporal)
+
+        # Todas las importaciones han ido bien: publicar los resultados.
+        # os.replace es atómico por fichero; si el movimiento fallara,
+        # los ficheros ya movidos son completos porque convertir_gtfs
+        # escribe de forma atómica.
+        for codigo in agencias:
+            prefijo = f"gtfs_{codigo.lower()}"
+            for sufijo in ("map", "lookup", "timetable"):
+                origen = dir_temporal / f"{prefijo}_{sufijo}.json.gz.b64"
+                os.replace(origen, data_dir / origen.name)
 
     return {
         "importadas": resumenes,
@@ -79,7 +103,7 @@ def main() -> int:
 
     try:
         resultado = importar_gtfs_lote(args.zip_gtfs, args.data_dir)
-    except (OSError, ValueError, zipfile.BadZipFile, KeyError) as exc:
+    except (OSError, ValueError, zipfile.BadZipFile, KeyError, csv.Error) as exc:
         print(f"Error al importar GTFS: {exc}", file=sys.stderr)
         return 1
 

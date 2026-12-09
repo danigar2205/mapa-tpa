@@ -44,9 +44,12 @@ CONCESIONES_CON_TIEMPO_REAL = frozenset({"T05"})
 # Coordenadas verificadas por el usuario para las dos paradas de la N-II.
 # Se aplican al cargar el mapa para que también sobrevivan a futuras
 # reimportaciones del GTFS mientras el proveedor mantenga mal sus coordenadas.
+# Las claves son los nombres EXACTOS (normalizados) del GTFS: la coincidencia
+# es por nombre completo, no por subcadena, para no corregir paradas ajenas
+# que contengan "lugarico" o "condado" en su nombre.
 COORDENADAS_CORREGIDAS_T05 = {
-    "lugarico": (41.649452, -0.790304),
-    "condado": (41.59113888888889, -0.66819444444444),
+    "lugarico de cerdan": (41.649452, -0.790304),
+    "condado (el)": (41.59113888888889, -0.66819444444444),
 }
 
 # Coordenadas verificadas por el usuario para dos paradas de la T11.
@@ -78,6 +81,9 @@ GRUPOS_PARADAS_FUSIONADAS = (
             "8ddaeb32-d3d4-4d85-85b9-b553093d0507",
             "a27f8e1d-8040-499c-bbdf-3d2d4d1ebdcf",
             "c419a8d4-6637-4deb-8f90-001d2a66f734",
+            "61b93163-92e4-4a72-a9cb-3f724fa69085",
+            "321af1c6-cd43-4f03-96d0-675c75666304",
+            "556d02af-04bf-4d14-8ed9-031f2f45cf38",
             "69aea6a2-54e7-4e0d-85ee-504200a6de44",
             "299433fa-77ca-4396-b354-190c54442375",
             "33c439d3-2da6-4575-b5b1-4a9df9e36d8c",
@@ -114,17 +120,19 @@ def _normalizar_nombre_parada(nombre: Any) -> str:
 
 
 def _corregir_coordenadas_t05(mapa: dict[str, Any]) -> None:
-    """Corrige las coordenadas de Lugarico y El Condado en todas las líneas T05."""
+    """Corrige las coordenadas de Lugarico y El Condado en todas las líneas T05.
+
+    Coincidencia EXACTA por nombre normalizado (sin tildes, espacios
+    colapsados): una parada llamada p. ej. "Lugarico Alto" no se corrige.
+    """
     for paradas in mapa.get("stops", {}).values():
         if not isinstance(paradas, list):
             continue
         for parada in paradas:
-            nombre = _normalizar_nombre_parada(parada.get("name"))
-            coordenadas = None
-            if "lugarico" in nombre:
-                coordenadas = COORDENADAS_CORREGIDAS_T05["lugarico"]
-            elif "condado" in nombre:
-                coordenadas = COORDENADAS_CORREGIDAS_T05["condado"]
+            if not isinstance(parada, dict):
+                continue
+            nombre = " ".join(_normalizar_nombre_parada(parada.get("name")).split())
+            coordenadas = COORDENADAS_CORREGIDAS_T05.get(nombre)
             if coordenadas is not None:
                 parada["lat"], parada["lon"] = coordenadas
 
@@ -194,15 +202,49 @@ def _fusionar_paradas_equivalentes(mapa: dict[str, Any]) -> None:
         paradas_por_linea[nombre_linea] = resultado
 
 
+def _validar_tipos(datos: dict[str, Any], valor_vacio: dict[str, Any], ruta: Path) -> None:
+    """Rechaza documentos con tipos inesperados en vez de tumbar el arranque.
+
+    Un JSON con, p. ej., "routes": "texto" no es un mapa válido: se trata
+    como fichero corrupto y se devuelven los datos vacíos.
+    """
+    for clave, vacio in valor_vacio.items():
+        if clave in datos and not isinstance(datos[clave], type(vacio)):
+            raise ValueError(
+                f"El campo {clave!r} de {ruta} debe ser {type(vacio).__name__}, "
+                f"no {type(datos[clave]).__name__}."
+            )
+    rutas = datos.get("routes")
+    if isinstance(rutas, dict) and any(not isinstance(v, dict) for v in rutas.values()):
+        raise ValueError(f"Las rutas de {ruta} deben ser objetos.")
+    # En el mapa, "stops" agrupa listas de paradas por línea; en el lookup,
+    # en cambio, "stops" es un diccionario stop_id -> nombre, así que esta
+    # comprobación solo se aplica a los documentos de mapa (con "shapes").
+    paradas = datos.get("stops")
+    if "shapes" in valor_vacio and isinstance(paradas, dict) and any(
+        not isinstance(v, list) for v in paradas.values()
+    ):
+        raise ValueError(f"Las paradas de {ruta} deben ser listas.")
+    servicios = datos.get("services")
+    if isinstance(servicios, dict) and any(not isinstance(v, dict) for v in servicios.values()):
+        raise ValueError(f"Los servicios de {ruta} deben ser objetos.")
+    for clave_lista in ("exceptions", "stop_times"):
+        lista = datos.get(clave_lista)
+        if isinstance(lista, list) and any(not isinstance(v, dict) for v in lista):
+            raise ValueError(f"Los elementos de {clave_lista!r} en {ruta} deben ser objetos.")
+
+
 def _leer_json_gzip_b64(ruta: Path, valor_vacio: dict[str, Any]) -> dict[str, Any]:
     """Lee un JSON comprimido con gzip y codificado en Base64."""
     if not ruta.is_file():
+        LOGGER.warning("Falta el fichero GTFS %s; se usan datos vacíos.", ruta)
         return dict(valor_vacio)
     try:
         contenido = base64.b64decode(ruta.read_text(encoding="ascii"), validate=True)
         datos = json.loads(gzip.decompress(contenido).decode("utf-8"))
         if not isinstance(datos, dict):
             raise ValueError("El documento JSON debe contener un objeto.")
+        _validar_tipos(datos, valor_vacio, ruta)
         return datos
     except (OSError, UnicodeError, ValueError, gzip.BadGzipFile, EOFError) as exc:
         LOGGER.exception("No se pudo cargar el fichero GTFS %s: %s", ruta, exc)

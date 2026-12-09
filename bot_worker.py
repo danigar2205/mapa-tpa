@@ -283,6 +283,15 @@ class TelegramBot:
         self.base_url = f"https://api.telegram.org/bot{token}"
         self.offset = int(self._meta("telegram_offset") or 0)
         self.username = ""
+        self.fallos_consecutivos = 0
+
+    def pausa_actual(self) -> int:
+        """Pausa entre iteraciones con backoff ante caídas de Telegram."""
+        if self.fallos_consecutivos <= 0:
+            return 2
+        if self.fallos_consecutivos == 1:
+            return 30
+        return 60
 
     def _meta(self, clave: str) -> str | None:
         fila = self.conexion.execute("SELECT valor FROM meta WHERE clave = ?", (clave,)).fetchone()
@@ -307,10 +316,13 @@ class TelegramBot:
             payload = respuesta.json()
             if not payload.get("ok"):
                 LOG.warning("Telegram %s respondió con error: %s", metodo, payload.get("description"))
+                self.fallos_consecutivos += 1
                 return None
+            self.fallos_consecutivos = 0
             return payload.get("result")
         except (requests.RequestException, ValueError) as exc:
             LOG.warning("Error llamando a Telegram %s: %s", metodo, exc)
+            self.fallos_consecutivos += 1
             return None
 
     def enviar(self, chat_id: str, texto: str) -> bool:
@@ -425,6 +437,12 @@ class TelegramBot:
     def preparar(self) -> bool:
         identidad = self.llamar("getMe")
         if not identidad:
+            # Un fallo aislado de red/autenticación no debe matar el arranque:
+            # se reintenta una vez antes de dar el bot por no disponible.
+            LOG.warning("getMe falló; se reintentará una vez en 5 s")
+            time.sleep(5)
+            identidad = self.llamar("getMe")
+        if not identidad:
             return False
         self.username = str(identidad.get("username") or "")
         # Este worker utiliza long polling; elimina un webhook previo si existiera.
@@ -445,13 +463,26 @@ class TelegramBot:
         return True
 
 
+def leer_intervalo_poll() -> int:
+    """Lee BOT_POLL_INTERVAL sin tumbar el arranque si no es numérico."""
+    try:
+        return max(5, int(os.environ.get("BOT_POLL_INTERVAL", INTERVALO_POR_DEFECTO)))
+    except (TypeError, ValueError):
+        LOG.warning(
+            "BOT_POLL_INTERVAL no válido (%r); se usa el valor por defecto %s s",
+            os.environ.get("BOT_POLL_INTERVAL"),
+            INTERVALO_POR_DEFECTO,
+        )
+        return INTERVALO_POR_DEFECTO
+
+
 def ejecutar() -> None:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:
         LOG.error("Falta TELEGRAM_BOT_TOKEN. Crea el bot con @BotFather y configura la variable.")
         raise SystemExit(2)
 
-    intervalo = max(5, int(os.environ.get("BOT_POLL_INTERVAL", INTERVALO_POR_DEFECTO)))
+    intervalo = leer_intervalo_poll()
     conexion = abrir_base_datos()
     bot = TelegramBot(token, conexion)
     if not bot.preparar():
@@ -462,24 +493,29 @@ def ejecutar() -> None:
 
     try:
         while True:
-            bot.recibir_comandos()
-            ahora_monotonic = time.monotonic()
+            try:
+                bot.recibir_comandos()
+                ahora_monotonic = time.monotonic()
 
-            if ahora_monotonic >= proxima_lectura:
-                chat_id = obtener_config(conexion, "chat_id")
-                if chat_id:
-                    servicios = obtener_servicios_t05()
-                    if servicios is None:
-                        LOG.warning("Los feeds GTFS-RT no respondieron; se reintentará.")
-                    else:
-                        enviados = procesar_servicios_nuevos(
-                            conexion, servicios, chat_id, bot.enviar
-                        )
-                        if enviados:
-                            LOG.info("Avisos nuevos enviados: %s", enviados)
-                proxima_lectura = ahora_monotonic + intervalo
-
-            time.sleep(2)
+                if ahora_monotonic >= proxima_lectura:
+                    chat_id = obtener_config(conexion, "chat_id")
+                    if chat_id:
+                        servicios = obtener_servicios_t05()
+                        if servicios is None:
+                            LOG.warning("Los feeds GTFS-RT no respondieron; se reintentará.")
+                        else:
+                            enviados = procesar_servicios_nuevos(
+                                conexion, servicios, chat_id, bot.enviar
+                            )
+                            if enviados:
+                                LOG.info("Avisos nuevos enviados: %s", enviados)
+                    proxima_lectura = ahora_monotonic + intervalo
+            except Exception:
+                # El bucle no debe morir por un fallo transitorio (red, BD, feed).
+                LOG.exception("Error en una iteración del worker; se reintentará")
+            # Pausa con backoff: 2 s si Telegram responde, 30 s tras el
+            # primer fallo consecutivo y 60 s a partir del segundo.
+            time.sleep(bot.pausa_actual())
     except KeyboardInterrupt:
         LOG.info("Worker detenido.")
     finally:

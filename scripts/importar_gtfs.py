@@ -15,8 +15,10 @@ import csv
 import gzip
 import io
 import json
+import os
 import re
 import sys
+import tempfile
 import zipfile
 from collections import defaultdict
 from pathlib import Path
@@ -63,9 +65,25 @@ def color_gtfs(valor: str) -> str:
 
 
 def escribir_json_comprimido(ruta: Path, datos: dict[str, Any]) -> None:
+    """Escribe de forma atómica: temporal en el mismo directorio + os.replace.
+
+    Así un fallo a mitad de escritura nunca deja un fichero a medias
+    sobrescribiendo los datos buenos anteriores.
+    """
     contenido = json.dumps(datos, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     comprimido = gzip.compress(contenido, mtime=0)
-    ruta.write_text(base64.b64encode(comprimido).decode("ascii"), encoding="ascii")
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, temporal = tempfile.mkstemp(dir=ruta.parent, prefix=ruta.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(descriptor, "wb") as fichero:
+            fichero.write(base64.b64encode(comprimido))
+        os.replace(temporal, ruta)
+    except BaseException:
+        try:
+            os.unlink(temporal)
+        except OSError:
+            pass
+        raise
 
 
 def convertir_gtfs(codigo: str, zip_path: Path, data_dir: Path) -> dict[str, int]:
@@ -213,6 +231,11 @@ def convertir_gtfs(codigo: str, zip_path: Path, data_dir: Path) -> dict[str, int
         "stop_times": stop_times,
     }
 
+    if not viajes:
+        raise ValueError(f"No hay viajes válidos para la concesión {codigo}; no se sobrescriben los datos.")
+    if not stop_times:
+        raise ValueError(f"No hay pasos horarios válidos para la concesión {codigo}; no se sobrescriben los datos.")
+
     data_dir.mkdir(parents=True, exist_ok=True)
     prefijo = f"gtfs_{codigo.lower()}"
     escribir_json_comprimido(data_dir / f"{prefijo}_map.json.gz.b64", mapa)
@@ -239,7 +262,7 @@ def main() -> int:
         parser.error(f"No existe el ZIP indicado: {args.zip_gtfs}")
     try:
         resumen = convertir_gtfs(args.concesion, args.zip_gtfs, args.data_dir)
-    except (OSError, ValueError, zipfile.BadZipFile, KeyError) as exc:
+    except (OSError, ValueError, zipfile.BadZipFile, KeyError, csv.Error) as exc:
         print(f"Error al importar GTFS: {exc}", file=sys.stderr)
         return 1
 
