@@ -290,6 +290,21 @@ class ImportadorGTFSTests(unittest.TestCase):
                 ["7b38f4ef-3681-46bb-b54f-cfa6259869e2"],  # Blesa
             )
             self.assertEqual(ruta_53["telefono_reserva"], "976 43 43 04")
+            # La nota exacta de reserva de la T12-53 (miércoles anterior)
+            # también se reaplica al reimportar; las demás líneas no
+            # llevan nota y usan el aviso genérico de 24 h.
+            self.assertIn("miércoles", ruta_53["nota_reserva"])
+            self.assertIn("13:00", ruta_53["nota_reserva"])
+            self.assertIn("976 43 43 91", ruta_53["nota_reserva"])
+            self.assertIn(
+                "tad@autobusescampodebelchite.es", ruta_53["nota_reserva"]
+            )
+            for info in t12["map"]["routes"].values():
+                if info["short_name"] != "T12-53":
+                    self.assertEqual(
+                        info.get("nota_reserva", ""), "",
+                        info["short_name"],
+                    )
 
 
 if __name__ == "__main__":

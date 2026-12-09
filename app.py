@@ -1167,6 +1167,7 @@ def get_mapa_lineas(linea):
             "color": "#" + str(info.get("color", "2563EB")).lstrip("#"),
             "a_demanda": bool(info.get("a_demanda")),
             "telefono_reserva": info.get("telefono_reserva", "") or "",
+            "nota_reserva": info.get("nota_reserva", "") or "",
             "paradas_a_demanda": list(info.get("a_demanda_paradas") or []),
         })
         nombre_linea = info.get("short_name", concesion)
@@ -1183,8 +1184,33 @@ def get_mapa_lineas(linea):
                 paradas_por_id[stop_id]["lineas"].append(nombre_linea)
 
     paradas = list(paradas_por_id.values())
+    rutas_por_nombre = {r["short_name"]: r for r in rutas}
     for parada in paradas:
         parada["lineas"].sort()
+        # Rojo en el mapa solo si la parada es exclusivamente a la
+        # demanda: todas las líneas que paran en ella son a la demanda
+        # para esa parada. Una parada mixta (p. ej. Blesa: la T12-20
+        # normal y la T12-53 a la demanda, o Calatayud Estación: solo
+        # la T13-68 a la demanda) no va en rojo; la demanda se indica
+        # en el popup de la parada y en el recorrido de cada línea.
+        ids_parada = {
+            str(parada.get("id") or parada.get("stop_id") or "")
+        } | {
+            str(valor) for valor in (parada.get("stop_ids") or []) if valor
+        }
+        ids_parada.discard("")
+        exclusiva = True
+        for nombre_linea in parada["lineas"]:
+            info = rutas_por_nombre.get(nombre_linea) or {}
+            if bool(info.get("a_demanda")):
+                continue
+            demanda = {
+                str(valor) for valor in (info.get("paradas_a_demanda") or [])
+            }
+            if not (ids_parada & demanda):
+                exclusiva = False
+                break
+        parada["a_demanda_exclusiva"] = bool(parada["lineas"]) and exclusiva
 
     return jsonify({
         "concesion": concesion,
@@ -1215,7 +1241,6 @@ def get_recorrido_linea(concesion, linea):
         return jsonify({"error": "Concesión no reconocida"}), 404
     dataset = obtener_dataset_gtfs(codigo)
     mapa = dataset["map"]
-    horario = dataset["schedule"]
     nombre_buscado = str(linea or "").upper()
     info_ruta = None
     route_id = None
@@ -1227,77 +1252,7 @@ def get_recorrido_linea(concesion, linea):
     if info_ruta is None:
         return jsonify({"error": "Línea no encontrada"}), 404
 
-    nombres = dict(dataset["lookup"].get("stops", {}) or {})
-    for paradas in mapa.get("stops", {}).values():
-        for parada in paradas:
-            sid = str(parada.get("id") or parada.get("stop_id") or "")
-            if sid and sid not in nombres:
-                nombres[sid] = parada.get("name", sid)
-
-    # Viajes agrupados por trip_id, con sus pasos en orden de secuencia.
-    viajes: dict[str, tuple[int, list[tuple[int, str]]]] = {}
-    for registro in horario.get("stop_times", []):
-        if registro.get("route_id") != route_id:
-            continue
-        try:
-            direccion = int(registro.get("direction_id"))
-            secuencia = int(registro.get("stop_sequence") or 0)
-        except (TypeError, ValueError):
-            continue
-        if direccion not in (0, 1):
-            continue
-        trip_id = str(registro.get("trip_id") or "")
-        stop_id = str(registro.get("stop_id") or "")
-        if not trip_id or not stop_id:
-            continue
-        viajes.setdefault(trip_id, (direccion, []))[1].append((secuencia, stop_id))
-
-    sentidos = []
-    for direccion in (0, 1):
-        listas = []
-        for _, (dir_viaje, pasos) in viajes.items():
-            if dir_viaje != direccion:
-                continue
-            pasos_ordenados = [sid for _, sid in sorted(pasos)]
-            if pasos_ordenados:
-                listas.append(pasos_ordenados)
-        if not listas:
-            continue
-        listas.sort(key=len, reverse=True)
-        orden = list(listas[0])
-        for lista in listas[1:]:
-            for sid in lista:
-                if sid in orden:
-                    continue
-                # Insertar entre sus vecinas de este viaje.
-                indice = lista.index(sid)
-                insertado = False
-                for siguiente in lista[indice + 1:]:
-                    if siguiente in orden:
-                        orden.insert(orden.index(siguiente), sid)
-                        insertado = True
-                        break
-                if insertado:
-                    continue
-                for anterior in reversed(lista[:indice]):
-                    if anterior in orden:
-                        orden.insert(orden.index(anterior) + 1, sid)
-                        insertado = True
-                        break
-                if not insertado:
-                    orden.append(sid)
-        sentidos.append({
-            "direccion": direccion,
-            "destino": nombres.get(orden[-1], orden[-1]) if orden else "",
-            "paradas": [
-                {
-                    "id": sid,
-                    "name": nombres.get(sid, sid),
-                    "a_demanda": parada_a_la_demanda(info_ruta, sid),
-                }
-                for sid in orden
-            ],
-        })
+    sentidos = sentidos_recorrido_linea(dataset, route_id, info_ruta)
 
     return jsonify({
         "concesion": codigo,
@@ -1305,6 +1260,7 @@ def get_recorrido_linea(concesion, linea):
         "long_name": info_ruta.get("long_name", ""),
         "a_demanda": bool(info_ruta.get("a_demanda")),
         "telefono_reserva": info_ruta.get("telefono_reserva", "") or "",
+        "nota_reserva": info_ruta.get("nota_reserva", "") or "",
         "paradas_a_demanda": list(info_ruta.get("a_demanda_paradas") or []),
         "sentidos": sentidos,
     })
@@ -1878,6 +1834,127 @@ def parada_a_la_demanda(info_ruta: dict, stop_id) -> bool:
     return str(stop_id) in {str(valor) for valor in paradas}
 
 
+def tramos_a_demanda_recorrido(paradas):
+    """Tramos contiguos a la demanda de un recorrido ordenado.
+
+    ``paradas`` es una lista de dicts con ``name`` y ``a_demanda``.
+    Devuelve [{"desde", "hasta", "paradas": [nombres...]}] solo cuando el
+    tramo es parcial: si todo el recorrido es a la demanda (o nada de
+    él), devuelve []. Un tramo puede no ser el mismo en cada sentido
+    (p. ej. T13-08: en la ida es Purujosa–Tierga al principio y en la
+    vuelta Tierga–Purujosa al final), por eso se calcula por sentido.
+    """
+    if not paradas or all(parada.get("a_demanda") for parada in paradas):
+        return []
+    tramos = []
+    inicio = None
+    for indice, parada in enumerate(paradas):
+        if parada.get("a_demanda") and inicio is None:
+            inicio = indice
+        if inicio is not None and (
+            not parada.get("a_demanda") or indice == len(paradas) - 1
+        ):
+            fin = indice if parada.get("a_demanda") else indice - 1
+            if fin >= inicio:
+                tramos.append({
+                    "desde": paradas[inicio].get("name", ""),
+                    "hasta": paradas[fin].get("name", ""),
+                    "paradas": [
+                        p.get("name", "") for p in paradas[inicio:fin + 1]
+                    ],
+                })
+            inicio = None
+    return tramos
+
+
+def sentidos_recorrido_linea(dataset, route_id, info_ruta):
+    """Recorrido ordenado de una línea, por sentido, con su demanda.
+
+    Devuelve [{"direccion", "destino", "paradas": [{"id", "name",
+    "a_demanda"}], "tramos_a_demanda": [...]}]. El orden se obtiene de
+    los viajes del horario: se parte del viaje más largo de cada sentido
+    y se insertan las paradas que solo aparecen en otros viajes (desvíos
+    por variante, p. ej. Moneva/Plenas en la T12-20) entre sus vecinas de
+    ese viaje.
+    """
+    mapa = dataset.get("map") or {}
+    horario = dataset.get("schedule") or {}
+    nombres = dict((dataset.get("lookup") or {}).get("stops", {}) or {})
+    for paradas in mapa.get("stops", {}).values():
+        for parada in paradas:
+            sid = str(parada.get("id") or parada.get("stop_id") or "")
+            if sid and sid not in nombres:
+                nombres[sid] = parada.get("name", sid)
+
+    # Viajes agrupados por trip_id, con sus pasos en orden de secuencia.
+    viajes = {}
+    for registro in horario.get("stop_times", []):
+        if registro.get("route_id") != route_id:
+            continue
+        try:
+            direccion = int(registro.get("direction_id"))
+            secuencia = int(registro.get("stop_sequence") or 0)
+        except (TypeError, ValueError):
+            continue
+        if direccion not in (0, 1):
+            continue
+        trip_id = str(registro.get("trip_id") or "")
+        stop_id = str(registro.get("stop_id") or "")
+        if not trip_id or not stop_id:
+            continue
+        viajes.setdefault(trip_id, (direccion, []))[1].append((secuencia, stop_id))
+
+    sentidos = []
+    for direccion in (0, 1):
+        listas = []
+        for _, (dir_viaje, pasos) in viajes.items():
+            if dir_viaje != direccion:
+                continue
+            pasos_ordenados = [sid for _, sid in sorted(pasos)]
+            if pasos_ordenados:
+                listas.append(pasos_ordenados)
+        if not listas:
+            continue
+        listas.sort(key=len, reverse=True)
+        orden = list(listas[0])
+        for lista in listas[1:]:
+            for sid in lista:
+                if sid in orden:
+                    continue
+                # Insertar entre sus vecinas de este viaje.
+                indice = lista.index(sid)
+                insertado = False
+                for siguiente in lista[indice + 1:]:
+                    if siguiente in orden:
+                        orden.insert(orden.index(siguiente), sid)
+                        insertado = True
+                        break
+                if insertado:
+                    continue
+                for anterior in reversed(lista[:indice]):
+                    if anterior in orden:
+                        orden.insert(orden.index(anterior) + 1, sid)
+                        insertado = True
+                        break
+                if not insertado:
+                    orden.append(sid)
+        paradas = [
+            {
+                "id": sid,
+                "name": nombres.get(sid, sid),
+                "a_demanda": parada_a_la_demanda(info_ruta, sid),
+            }
+            for sid in orden
+        ]
+        sentidos.append({
+            "direccion": direccion,
+            "destino": nombres.get(orden[-1], orden[-1]) if orden else "",
+            "paradas": paradas,
+            "tramos_a_demanda": tramos_a_demanda_recorrido(paradas),
+        })
+    return sentidos
+
+
 @app.route('/api/paradas/<stop_id>/horarios')
 def get_horarios_parada(stop_id):
     """Devuelve salidas programadas para la concesión solicitada."""
@@ -1948,6 +2025,10 @@ def get_horarios_parada(stop_id):
     ahora = datetime.now(ZONA_HORARIA)
     horarios = []
     servicios_en_parada = set()
+    # Tramos a la demanda por ruta y sentido (perezoso, una vez por ruta):
+    # el popup enseña el tramo aunque la parada pulsada no sea a la
+    # demanda (p. ej. desde Calatayud en la T13-08, Tierga–Purujosa).
+    tramos_por_ruta = {}
     for registro in horario.get("stop_times", []):
         if str(registro.get("stop_id")) not in ids_consultados:
             continue
@@ -1998,6 +2079,28 @@ def get_horarios_parada(stop_id):
         if fecha == hoy and instante < ahora:
             continue
 
+        # Tramo a la demanda de esta línea en este sentido (solo si la
+        # línea es parcial en ese sentido; si es entera o no tiene
+        # demanda, la lista queda vacía).
+        route_id_registro = registro.get("route_id")
+        if route_id_registro not in tramos_por_ruta:
+            tramos_por_ruta[route_id_registro] = {
+                sentido_rec["direccion"]: sentido_rec.get("tramos_a_demanda", [])
+                for sentido_rec in sentidos_recorrido_linea(
+                    dataset, route_id_registro, info_ruta
+                )
+            }
+        direccion_tramo = (
+            direccion_registro
+            if direccion_registro is not None
+            else direccion_final
+        )
+        tramo_a_demanda = (
+            tramos_por_ruta[route_id_registro].get(direccion_tramo, [])
+            if direccion_tramo is not None
+            else []
+        )
+
         horarios.append({
             "linea": info_ruta.get("short_name", concesion),
             "destino": sentido,
@@ -2007,6 +2110,8 @@ def get_horarios_parada(stop_id):
             "timestamp": int(instante.timestamp()),
             "a_demanda": parada_a_la_demanda(info_ruta, registro.get("stop_id")),
             "telefono_reserva": info_ruta.get("telefono_reserva", "") or "",
+            "nota_reserva": info_ruta.get("nota_reserva", "") or "",
+            "tramo_a_demanda": tramo_a_demanda,
             "direccion": str(
                 direccion_final
                 if direccion_final is not None
