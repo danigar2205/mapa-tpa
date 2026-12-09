@@ -9797,6 +9797,37 @@
       return tramos;
     }
 
+    // Nombre corto de una parada para los resúmenes de demanda: solo
+    // la localidad («Oseja. Marquesina A-2302» -> «Oseja»). Espejo de
+    // nombre_corto_localidad() en app.py; se usa solo si la API no trae
+    // los extremos del tramo ya acortados (desde_corto/hasta_corto).
+    const ABREVIATURAS_VIA = new Set([
+      'av', 'avda', 'avd', 'c', 'c/', 'calle', 'pl', 'plaza', 'pº',
+      'paseo', 'ronda', 'camino', 'ctra', 'travesia', 'travesía',
+      'poligono', 'polígono'
+    ]);
+    function nombreCortoLocalidad(nombre) {
+      let texto = String(nombre || '').trim().replace(/\.+$/, '').trim();
+      if (!texto) return '';
+      if (texto.includes('.')) {
+        const localidad = texto.split('.', 1)[0].trim();
+        const primera = localidad.split(' ', 1)[0].toLowerCase().replace(/\.+$/, '');
+        if (localidad.length >= 3 && !ABREVIATURAS_VIA.has(primera)) return localidad;
+      }
+      for (const separador of [' - ', ' (']) {
+        if (texto.includes(separador)) {
+          let localidad = texto.split(separador, 1)[0].trim().replace(/\.+$/, '');
+          if (localidad.includes(' (')) localidad = localidad.split(' (', 1)[0].trim();
+          if (localidad) return localidad;
+        }
+      }
+      if (texto.includes(', ')) {
+        const localidad = texto.split(', ', 1)[0].trim().replace(/\.+$/, '');
+        if (!localidad.includes('.') && localidad.length >= 3) return localidad;
+      }
+      return texto;
+    }
+
     function mostrarRecorridoLinea(datos) {
       const panel = document.getElementById('recorrido-linea');
       if (!panel) return;
@@ -9826,12 +9857,24 @@
       if (sentidos) {
         sentidos.innerHTML = (datos.sentidos || []).map(sentido => {
           const paradas = sentido.paradas || [];
-          const tramos = tramosADemanda(paradas);
-          const tramoTexto = tramos.length && tramos.some(([i, f]) => f - i + 1 < paradas.length)
-            ? '<div class="recorrido-tramo">' + tramos.map(([i, f]) =>
-                'Tramo a la demanda: ' + escaparHTML(paradas[i].name) +
-                (f > i ? ' – ' + escaparHTML(paradas[f].name) : '')
-              ).join('<br>') + '</div>'
+          // El tramo ya viene del backend con los extremos acortados al
+          // pueblo (desde_corto/hasta_corto); si faltara, se recalcula
+          // desde las paradas y se acorta aquí.
+          const tramosServidor = Array.isArray(sentido.tramos_a_demanda)
+            ? sentido.tramos_a_demanda : null;
+          const tramos = tramosServidor || tramosADemanda(paradas)
+            .filter(([i, f]) => f - i + 1 < paradas.length)
+            .map(([i, f]) => ({
+              desde_corto: nombreCortoLocalidad(paradas[i].name),
+              hasta_corto: nombreCortoLocalidad(paradas[f].name),
+            }));
+          const tramoTexto = tramos.length
+            ? '<div class="recorrido-tramo">' + tramos.map(tramo => {
+                const desde = String(tramo.desde_corto || tramo.desde || '');
+                const hasta = String(tramo.hasta_corto || tramo.hasta || '');
+                return 'Tramo a la demanda: ' + escaparHTML(desde) +
+                  (hasta && hasta !== desde ? ' – ' + escaparHTML(hasta) : '');
+              }).join('<br>') + '</div>'
             : '';
           return '<div class="recorrido-sentido">' +
             '<div class="recorrido-sentido-titulo">Sentido ' + escaparHTML(sentido.destino || '') + '</div>' +
@@ -10453,12 +10496,16 @@
             // Línea parcialmente a la demanda y la parada pulsada no lo
             // es: se indica el tramo afectado en este sentido (p. ej.
             // desde Calatayud en la T13-08, el tramo Tierga – Purujosa).
+            // En el resumen basta el pueblo («Oseja», «Tierga»): los
+            // extremos ya vienen acortados del backend (desde_corto /
+            // hasta_corto) y el nombre completo sigue en el recorrido.
             notaDemanda = '<div class="stop-schedule-demanda">En esta línea son a la demanda: ' +
-              primerItem.tramo_a_demanda.map(tramo =>
-                escaparHTML(String(tramo.desde || '')) +
-                (tramo.hasta && tramo.hasta !== tramo.desde
-                  ? ' – ' + escaparHTML(String(tramo.hasta)) : '')
-              ).join('; ') + ' · ' + escaparHTML(textoReserva) + '</div>';
+              primerItem.tramo_a_demanda.map(tramo => {
+                const desde = String(tramo.desde_corto || tramo.desde || '');
+                const hasta = String(tramo.hasta_corto || tramo.hasta || '');
+                return escaparHTML(desde) +
+                  (hasta && hasta !== desde ? ' – ' + escaparHTML(hasta) : '');
+              }).join('; ') + ' · ' + escaparHTML(textoReserva) + '</div>';
           }
 
           return '<section class="stop-schedule-group">' +

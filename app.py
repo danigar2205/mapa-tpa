@@ -1834,6 +1834,100 @@ def parada_a_la_demanda(info_ruta: dict, stop_id) -> bool:
     return str(stop_id) in {str(valor) for valor in paradas}
 
 
+_ABREVIATURAS_VIA = {
+    "av", "avda", "avd", "c", "c/", "calle", "pl", "plaza", "pº", "paseo",
+    "ronda", "camino", "ctra", "travesia", "travesía", "poligono",
+    "polígono",
+}
+
+
+def nombre_corto_localidad(nombre):
+    """Nombre corto de una parada: solo la localidad, sin el detalle.
+
+    Los nombres GTFS tienen forma «Localidad. Detalle» («Oseja.
+    Marquesina A-2302», «Tierga. A-2302 P.K. 47+500», «Calatayud.
+    Estación de autobuses»), «Localidad - detalle» («Santa Cruz de
+    la Seros - Rotonda») o «Localidad, detalle». En los textos resumen
+    de la demanda basta el pueblo; el nombre completo sigue usándose
+    en el listado del recorrido, los horarios y el mapa. Si del nombre
+    no se puede deducir ninguna localidad (p. ej. «Avda. Pirineos,
+    13», que es una calle sin pueblo), se devuelve el nombre completo
+    en vez de inventar una localidad.
+    """
+    texto = (nombre or "").strip().rstrip(".").strip()
+    if not texto:
+        return ""
+    # «Localidad. Detalle»: el primer punto separa la localidad. Una
+    # abreviatura de vía («Avda. Pirineos») no es una localidad.
+    if "." in texto:
+        localidad = texto.split(".", 1)[0].strip()
+        primera = localidad.split(" ", 1)[0].casefold().rstrip(".")
+        if len(localidad) >= 3 and primera not in _ABREVIATURAS_VIA:
+            return localidad
+    # «Localidad - detalle» o «Localidad (detalle)».
+    for separador in (" - ", " ("):
+        if separador in texto:
+            localidad = texto.split(separador, 1)[0].strip().rstrip(".")
+            if " (" in localidad:
+                localidad = localidad.split(" (", 1)[0].strip()
+            if localidad:
+                return localidad
+    # «Localidad, detalle» (solo si lo anterior no es una vía).
+    if ", " in texto:
+        localidad = texto.split(", ", 1)[0].strip().rstrip(".")
+        if "." not in localidad and len(localidad) >= 3:
+            return localidad
+    return texto
+
+
+def _detalle_parada(nombre):
+    """Detalle de una parada («Marquesina A-2302», «Plaza Fueros»)."""
+    texto = (nombre or "").strip().rstrip(".").strip()
+    if ". " in texto:
+        return texto.split(". ", 1)[1].strip()
+    if "." in texto:
+        resto = texto.split(".", 1)[1].strip()
+        if resto:
+            return resto
+    if " - " in texto:
+        return texto.split(" - ", 1)[1].strip()
+    return ""
+
+
+def _acortar_extremos_tramo(desde, hasta):
+    """Nombres cortos de los extremos de un tramo a la demanda.
+
+    Si los dos extremos acortan al mismo pueblo y son paradas
+    distintas, se añade a cada uno el mínimo detalle necesario para
+    distinguirlas («Alagón (Plaza Fueros)» / «Alagón (Marquesina)»);
+    si una no tiene detalle, la otra lleva el suyo y la primera queda
+    con el pueblo solo. Los nombres completos se conservan en
+    «desde»/«hasta».
+    """
+    corto_desde = nombre_corto_localidad(desde)
+    corto_hasta = nombre_corto_localidad(hasta)
+    if corto_desde == corto_hasta and desde != hasta:
+        detalle_desde = _detalle_parada(desde)
+        detalle_hasta = _detalle_parada(hasta)
+        if detalle_desde or detalle_hasta:
+            palabras_desde = detalle_desde.split()
+            palabras_hasta = detalle_hasta.split()
+            cantidad = max(len(palabras_desde), len(palabras_hasta))
+            for numero in range(1, cantidad + 1):
+                texto_desde = " ".join(palabras_desde[:numero])
+                texto_hasta = " ".join(palabras_hasta[:numero])
+                if texto_desde != texto_hasta:
+                    cantidad = numero
+                    break
+            texto_desde = " ".join(palabras_desde[:cantidad])
+            texto_hasta = " ".join(palabras_hasta[:cantidad])
+            if texto_desde:
+                corto_desde = corto_desde + " (" + texto_desde + ")"
+            if texto_hasta:
+                corto_hasta = corto_hasta + " (" + texto_hasta + ")"
+    return corto_desde, corto_hasta
+
+
 def tramos_a_demanda_recorrido(paradas):
     """Tramos contiguos a la demanda de un recorrido ordenado.
 
@@ -1856,9 +1950,19 @@ def tramos_a_demanda_recorrido(paradas):
         ):
             fin = indice if parada.get("a_demanda") else indice - 1
             if fin >= inicio:
+                desde = paradas[inicio].get("name", "")
+                hasta = paradas[fin].get("name", "")
+                # En los textos resumen basta el pueblo («Oseja»,
+                # «Tierga»); el nombre completo queda en «desde»,
+                # «hasta» y «paradas» para el resto de la interfaz.
+                desde_corto, hasta_corto = _acortar_extremos_tramo(
+                    desde, hasta
+                )
                 tramos.append({
-                    "desde": paradas[inicio].get("name", ""),
-                    "hasta": paradas[fin].get("name", ""),
+                    "desde": desde,
+                    "hasta": hasta,
+                    "desde_corto": desde_corto,
+                    "hasta_corto": hasta_corto,
                     "paradas": [
                         p.get("name", "") for p in paradas[inicio:fin + 1]
                     ],
