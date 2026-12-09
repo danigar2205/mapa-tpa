@@ -9813,9 +9813,14 @@
       if (aviso) {
         aviso.hidden = !hayDemanda;
         if (hayDemanda) {
+          // Nota exacta de reserva de la línea cuando el PDF no usa el
+          // aviso genérico (p. ej. T12-53: hasta las 13:00 h del
+          // miércoles anterior); si no hay nota, el genérico de 24 h.
+          const textoReserva = String(datos.nota_reserva || '') ||
+            ('Reserva con 24 h: ' + telefono);
           aviso.textContent = datos.a_demanda
-            ? 'Línea a la demanda · Reserva con 24 h: ' + telefono
-            : 'Servicio a la demanda en algunas paradas · Reserva con 24 h: ' + telefono;
+            ? 'Línea a la demanda · ' + textoReserva
+            : 'Servicio a la demanda en algunas paradas · ' + textoReserva;
         }
       }
       if (sentidos) {
@@ -10435,6 +10440,27 @@
               '</span>';
             }).join('');
 
+          const primerItem = grupo.items[0] || {};
+          // Nota exacta de reserva de la línea (p. ej. T12-53) o el
+          // aviso genérico de 24 h con el teléfono de la línea.
+          const textoReserva = String(primerItem.nota_reserva || '') ||
+            ('Reserva con 24 h: ' + String(primerItem.telefono_reserva || ''));
+          let notaDemanda = '';
+          if (primerItem.a_demanda) {
+            notaDemanda = '<div class="stop-schedule-demanda">Servicio a la demanda · ' +
+              escaparHTML(textoReserva) + '</div>';
+          } else if (Array.isArray(primerItem.tramo_a_demanda) && primerItem.tramo_a_demanda.length) {
+            // Línea parcialmente a la demanda y la parada pulsada no lo
+            // es: se indica el tramo afectado en este sentido (p. ej.
+            // desde Calatayud en la T13-08, el tramo Tierga – Purujosa).
+            notaDemanda = '<div class="stop-schedule-demanda">En esta línea son a la demanda: ' +
+              primerItem.tramo_a_demanda.map(tramo =>
+                escaparHTML(String(tramo.desde || '')) +
+                (tramo.hasta && tramo.hasta !== tramo.desde
+                  ? ' – ' + escaparHTML(String(tramo.hasta)) : '')
+              ).join('; ') + ' · ' + escaparHTML(textoReserva) + '</div>';
+          }
+
           return '<section class="stop-schedule-group">' +
             '<div class="stop-schedule-heading">' +
               '<span class="stop-schedule-line" style="color:' + color + ';">' + escaparHTML(grupo.linea) + '</span>' +
@@ -10442,10 +10468,7 @@
               '<span class="stop-schedule-count">' + grupo.items.length +
                 (grupo.items.length === 1 ? ' salida' : ' salidas') + '</span>' +
             '</div>' +
-            (grupo.items[0]?.a_demanda
-              ? '<div class="stop-schedule-demanda">Servicio a la demanda · Reserva con 24 h: ' +
-                escaparHTML(String(grupo.items[0].telefono_reserva || '')) + '</div>'
-              : '') +
+            notaDemanda +
             '<div class="stop-schedule-times">' + horas + '</div>' +
           '</section>';
         }).join('');
@@ -10549,25 +10572,20 @@
         (datos.stops || []).forEach(parada => {
           if (parada.id && !paradasUnicas.has(parada.id)) paradasUnicas.set(parada.id, parada);
         });
-        // Paradas a la demanda (línea entera o solo algunas paradas):
-        // se marcan en rojo en el mapa, además del recorrido de la línea.
-        const paradasADemanda = new Set();
-        (datos.routes || []).forEach(ruta => {
-          const nombreRuta = String(ruta.short_name || '');
-          if (ruta.a_demanda) {
-            (datos.stops || []).forEach(parada => {
-              if ((parada.lineas || []).includes(nombreRuta)) paradasADemanda.add(String(parada.id));
-            });
-          }
-          (ruta.paradas_a_demanda || []).forEach(id => paradasADemanda.add(String(id)));
-        });
+        // Paradas a la demanda: en rojo SOLO las exclusivamente a la
+        // demanda (todas las líneas que paran en ellas son a la
+        // demanda, según /api/mapa). Una parada mixta (p. ej. Blesa:
+        // T12-20 normal y T12-53 a la demanda, o Calatayud Estación:
+        // solo la T13-68 a la demanda) no va en rojo; la demanda se
+        // indica en el popup de la parada y en el recorrido de cada
+        // línea.
         listaParadas = Array.from(paradasUnicas.values());
         marcadoresParadas = {};
         paradasUnicas.forEach(parada => {
           const latParada = Number(parada.lat);
           const lonParada = Number(parada.lon);
           if (!Number.isFinite(latParada) || !Number.isFinite(lonParada)) return;
-          const esDemanda = paradasADemanda.has(String(parada.id));
+          const esDemanda = Boolean(parada.a_demanda_exclusiva);
           const marcador = L.circleMarker([latParada, lonParada], {
             radius: 5, color: '#ffffff', weight: 2,
             fillColor: esDemanda ? '#dc2626' : '#334155', fillOpacity: 1

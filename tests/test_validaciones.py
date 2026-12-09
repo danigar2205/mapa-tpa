@@ -2762,13 +2762,17 @@ class CorreccionesPdfT01T13Tests(unittest.TestCase):
 
     def test_interfaz_muestra_la_nota_a_la_demanda(self):
         html = self.client.get("/").get_data(as_text=True)
-        self.assertIn("Servicio a la demanda · Reserva con 24 h:", html)
+        self.assertIn("Servicio a la demanda · ", html)
+        self.assertIn("En esta línea son a la demanda", html)
+        self.assertIn("nota_reserva", html)
+        self.assertIn("tramo_a_demanda", html)
+        self.assertIn("a_demanda_exclusiva", html)
         self.assertIn("stop-schedule-demanda", html)
         self.assertIn("filter-demanda", html)
         self.assertIn("· a demanda", html)
         self.assertIn("· algunas paradas a la demanda", html)
         self.assertIn("paradas_a_demanda", html)
-        self.assertIn("grupo.items[0]?.a_demanda", html)
+        self.assertIn("primerItem.a_demanda", html)
 
 
 class CorreccionesPdfT12Tests(unittest.TestCase):
@@ -3234,6 +3238,332 @@ class RecorridoLineaTests(unittest.TestCase):
         self.assertIn("Tramo a la demanda", html)
         self.assertIn("recorrido-marca-demanda", html)
         self.assertIn("recorrido-parada-demanda", html)
-        # Las paradas a la demanda también se marcan en rojo en el mapa.
-        self.assertIn("paradasADemanda", html)
+        # Las paradas exclusivamente a la demanda se marcan en rojo en
+        # el mapa (las mixtas, no).
+        self.assertIn("a_demanda_exclusiva", html)
         self.assertIn("Parada a la demanda", html)
+
+
+class NotasReservaYTramoDemandaTests(unittest.TestCase):
+    """Notas de reserva por línea, rojo solo exclusivo y tramo por sentido.
+
+    - La T12-53 exige reservar hasta las 13:00 h del miércoles anterior
+      (leyenda del PDF, pág. 13), no 24 h genéricas: su nota exacta va
+      en data/correcciones_gtfs.json ("notas_reserva") y se sirve en
+      /api/mapa, /api/recorrido y /api/paradas/.../horarios. Las demás
+      líneas (T01 y T13: leyenda genérica de 24 h en sus PDF) no llevan
+      nota y la web muestra el aviso genérico con su teléfono.
+    - En el mapa, en rojo solo las paradas exclusivamente a la demanda:
+      todas las líneas que paran en ellas son a la demanda para esa
+      parada. Una parada mixta no va en rojo.
+    - El tramo a la demanda se indica por sentido, también en el popup
+      aunque la parada pulsada no sea a la demanda (p. ej. T13-08
+      desde Calatayud: Tierga–Purujosa).
+    """
+
+    def setUp(self):
+        self.client = app.test_client()
+
+    def _mapa(self, codigo):
+        return self.client.get("/api/mapa/" + codigo).get_json()
+
+    def _parada(self, datos, nombre):
+        return next(p for p in datos["stops"] if p["name"] == nombre)
+
+    def test_nota_reserva_t12_53_exacta_del_pdf(self):
+        import json
+
+        with open("data/correcciones_gtfs.json", encoding="utf-8") as fichero:
+            correcciones = json.load(fichero)
+        nota = correcciones["notas_reserva"]["T12"]["T12-53"]
+        self.assertIn("miércoles", nota)
+        self.assertIn("13:00", nota)
+        self.assertIn("976 43 43 04", nota)
+        self.assertIn("976 43 43 91", nota)
+        self.assertIn("tad@autobusescampodebelchite.es", nota)
+        # Solo la T12-53 tiene nota: T01 y T13 usan el aviso genérico.
+        self.assertEqual(list(correcciones["notas_reserva"].keys()), ["T12"])
+        self.assertEqual(
+            list(correcciones["notas_reserva"]["T12"].keys()), ["T12-53"]
+        )
+
+        datos = self._mapa("t12")
+        ruta = next(r for r in datos["routes"] if r["short_name"] == "T12-53")
+        self.assertEqual(ruta["nota_reserva"], nota)
+        self.assertEqual(ruta["telefono_reserva"], "976 43 43 04")
+        for r in datos["routes"]:
+            if r["short_name"] != "T12-53":
+                self.assertEqual(r["nota_reserva"], "", r["short_name"])
+        for codigo in ("t01", "t13"):
+            for r in self._mapa(codigo)["routes"]:
+                self.assertEqual(r["nota_reserva"], "", (codigo, r["short_name"]))
+
+        recorrido = self.client.get("/api/recorrido/t12/T12-53").get_json()
+        self.assertEqual(recorrido["nota_reserva"], nota)
+
+    def test_mapa_rojo_solo_paradas_exclusivamente_a_la_demanda(self):
+        # T12: Blesa es mixta (T12-20 normal, T12-53 a la demanda) y es
+        # la única parada con demanda: en la T12 no hay ninguna roja.
+        datos = self._mapa("t12")
+        blesa = self._parada(datos, "Blesa")
+        self.assertEqual(blesa["lineas"], ["T12-20", "T12-53"])
+        self.assertFalse(blesa["a_demanda_exclusiva"])
+        self.assertFalse(
+            any(p["a_demanda_exclusiva"] for p in datos["stops"])
+        )
+        # T13: Purujosa solo la sirven líneas a la demanda para ella;
+        # Calatayud Estación es a la demanda solo en la T13-68.
+        datos = self._mapa("t13")
+        purujosa = self._parada(datos, "Purujosa")
+        self.assertTrue(purujosa["a_demanda_exclusiva"])
+        self.assertEqual(
+            purujosa["lineas"], ["T13-07", "T13-08", "T13-57"]
+        )
+        calatayud = self._parada(datos, "Calatayud. Estación de autobuses")
+        self.assertFalse(calatayud["a_demanda_exclusiva"])
+        self.assertIn("T13-68", calatayud["lineas"])
+        # T01: Tiermas solo la sirve la T01-12 (línea entera a la
+        # demanda); Huesca Estación es mixta.
+        datos = self._mapa("t01")
+        self.assertTrue(
+            self._parada(datos, "Tiermas")["a_demanda_exclusiva"]
+        )
+        self.assertFalse(
+            self._parada(datos, "Huesca. Estación de autobuses")[
+                "a_demanda_exclusiva"
+            ]
+        )
+
+    def test_tramo_a_la_demanda_por_sentido_t13_08_y_t13_07(self):
+        datos = self.client.get("/api/recorrido/t13/T13-08").get_json()
+        ida = next(s for s in datos["sentidos"] if s["direccion"] == 0)
+        self.assertEqual(
+            [(t["desde"], t["hasta"]) for t in ida["tramos_a_demanda"]],
+            [("Purujosa", "Tierga. A-2302 P.K. 47+500")],
+        )
+        vuelta = next(s for s in datos["sentidos"] if s["direccion"] == 1)
+        self.assertEqual(
+            [(t["desde"], t["hasta"]) for t in vuelta["tramos_a_demanda"]],
+            [("Tierga. A-2302 P.K. 47+500", "Purujosa")],
+        )
+        # La T13-07 tiene el mismo tramo en ambos sentidos.
+        datos = self.client.get("/api/recorrido/t13/T13-07").get_json()
+        ida = next(s for s in datos["sentidos"] if s["direccion"] == 0)
+        self.assertEqual(
+            [(t["desde"], t["hasta"]) for t in ida["tramos_a_demanda"]],
+            [("Purujosa", "Tierga. A-2302 P.K. 47+500")],
+        )
+        vuelta = next(s for s in datos["sentidos"] if s["direccion"] == 1)
+        self.assertEqual(
+            [(t["desde"], t["hasta"]) for t in vuelta["tramos_a_demanda"]],
+            [("Tierga. A-2302 P.K. 47+500", "Purujosa")],
+        )
+
+    def test_horarios_calatayud_t13_08_indican_tramo_aunque_no_sea_a_la_demanda(self):
+        # Desde Calatayud, la T13-08 no es a la demanda, pero el viaje
+        # hacia Purujosa sí tiene tramo a la demanda (Tierga–Purujosa):
+        # el popup debe indicarlo aunque la parada pulsada no lo sea.
+        stop_id = "2e9df172-3660-40db-83fa-a03da770073c"  # Calatayud Estación
+        fecha = date.today() + timedelta(days=1)
+        salidas = []
+        while fecha <= date(2026, 12, 24) and not salidas:
+            respuesta = self.client.get(
+                "/api/paradas/" + stop_id + "/horarios?concesion=T13&fecha="
+                + fecha.isoformat()
+            )
+            self.assertEqual(respuesta.status_code, 200)
+            salidas = [
+                h for h in respuesta.get_json()["horarios"]
+                if h["linea"] == "T13-08"
+            ]
+            fecha += timedelta(days=1)
+        self.assertTrue(salidas)
+        for salida in salidas:
+            self.assertFalse(salida["a_demanda"])
+            self.assertEqual(salida["nota_reserva"], "")
+            self.assertEqual(
+                [(t["desde"], t["hasta"]) for t in salida["tramo_a_demanda"]],
+                [("Tierga. A-2302 P.K. 47+500", "Purujosa")],
+            )
+
+    def test_horarios_blesa_t12_53_con_nota_exacta(self):
+        # Blesa, jueves 2026-12-10: la T12-53 es a la demanda y lleva la
+        # nota exacta del PDF; la T12-20, en la misma parada, no.
+        stop_id = "7b38f4ef-3681-46bb-b54f-cfa6259869e2"  # Blesa
+        respuesta = self.client.get(
+            "/api/paradas/" + stop_id + "/horarios?concesion=T12&fecha=2026-12-10"
+        )
+        self.assertEqual(respuesta.status_code, 200)
+        horarios = respuesta.get_json()["horarios"]
+        demanda = [h for h in horarios if h["linea"] == "T12-53"]
+        self.assertTrue(demanda)
+        for salida in demanda:
+            self.assertTrue(salida["a_demanda"])
+            self.assertIn("miércoles", salida["nota_reserva"])
+            self.assertIn("976 43 43 91", salida["nota_reserva"])
+            self.assertEqual(
+                [(t["desde"], t["hasta"]) for t in salida["tramo_a_demanda"]],
+                [("Blesa", "Blesa")],
+            )
+        normal = [h for h in horarios if h["linea"] == "T12-20"]
+        self.assertTrue(normal)
+        for salida in normal:
+            self.assertFalse(salida["a_demanda"])
+            self.assertEqual(salida["nota_reserva"], "")
+            self.assertEqual(salida["tramo_a_demanda"], [])
+
+    def test_horarios_simulados_incluyen_tramo_y_nota(self):
+        fecha = date.today() + timedelta(days=1)
+        dataset = {
+            "map": {"stops": {
+                "T13-08": [
+                    {"id": "p-calatayud", "name": "Calatayud. Estación de autobuses"},
+                    {"id": "p-mesones", "name": "Mesones de Isuela. A-2302 P.K. 57"},
+                    {"id": "p-tierga", "name": "Tierga. A-2302 P.K. 47+500"},
+                    {"id": "p-purujosa", "name": "Purujosa"},
+                ],
+                "T12-53": [
+                    {"id": "p-blesa", "name": "Blesa"},
+                    {"id": "p-muniesa", "name": "Muniesa.  Marquesina C/Los Muros 35"},
+                ],
+            }},
+            "schedule": {
+                "routes": {
+                    "ruta-parcial": {
+                        "short_name": "T13-08",
+                        "long_name": "Calatayud - Tierga",
+                        "a_demanda_paradas": ["p-tierga", "p-purujosa"],
+                        "telefono_reserva": "976 21 93 20",
+                    },
+                    "ruta-nota": {
+                        "short_name": "T12-53",
+                        "long_name": "Blesa - Muniesa",
+                        "a_demanda_paradas": ["p-blesa"],
+                        "telefono_reserva": "976 43 43 04",
+                        "nota_reserva": "Reserva hasta las 13:00 h del miércoles anterior · Tels. 976 43 43 04 / 976 43 43 91",
+                    },
+                },
+                "services": {},
+                "exceptions": [{
+                    "service_id": "servicio-prueba",
+                    "date": fecha.strftime("%Y%m%d"),
+                    "exception_type": "1",
+                }],
+                "stop_times": [
+                    {
+                        "stop_id": "p-calatayud",
+                        "service_id": "servicio-prueba",
+                        "departure_time": "14:00:00",
+                        "arrival_time": "14:00:00",
+                        "route_id": "ruta-parcial",
+                        "headsign": "Purujosa",
+                        "trip_id": "viaje-parcial",
+                        "direction_id": "1",
+                        "stop_sequence": "0",
+                    },
+                    {
+                        "stop_id": "p-mesones",
+                        "service_id": "servicio-prueba",
+                        "departure_time": "14:10:00",
+                        "arrival_time": "14:10:00",
+                        "route_id": "ruta-parcial",
+                        "headsign": "Purujosa",
+                        "trip_id": "viaje-parcial",
+                        "direction_id": "1",
+                        "stop_sequence": "1",
+                    },
+                    {
+                        "stop_id": "p-tierga",
+                        "service_id": "servicio-prueba",
+                        "departure_time": "14:20:00",
+                        "arrival_time": "14:20:00",
+                        "route_id": "ruta-parcial",
+                        "headsign": "Purujosa",
+                        "trip_id": "viaje-parcial",
+                        "direction_id": "1",
+                        "stop_sequence": "2",
+                    },
+                    {
+                        "stop_id": "p-purujosa",
+                        "service_id": "servicio-prueba",
+                        "departure_time": "14:30:00",
+                        "arrival_time": "14:30:00",
+                        "route_id": "ruta-parcial",
+                        "headsign": "Purujosa",
+                        "trip_id": "viaje-parcial",
+                        "direction_id": "1",
+                        "stop_sequence": "3",
+                    },
+                    {
+                        "stop_id": "p-blesa",
+                        "service_id": "servicio-prueba",
+                        "departure_time": "08:30:00",
+                        "arrival_time": "08:30:00",
+                        "route_id": "ruta-nota",
+                        "headsign": "Muniesa",
+                        "trip_id": "viaje-nota",
+                        "direction_id": "0",
+                        "stop_sequence": "0",
+                    },
+                    {
+                        "stop_id": "p-muniesa",
+                        "service_id": "servicio-prueba",
+                        "departure_time": "08:39:00",
+                        "arrival_time": "08:39:00",
+                        "route_id": "ruta-nota",
+                        "headsign": "Muniesa",
+                        "trip_id": "viaje-nota",
+                        "direction_id": "0",
+                        "stop_sequence": "1",
+                    },
+                ],
+            },
+            "has_map": True,
+            "has_schedules": True,
+            "has_realtime": False,
+        }
+        with patch("app.obtener_dataset_gtfs", return_value=dataset):
+            respuesta = self.client.get(
+                "/api/paradas/p-calatayud/horarios?concesion=T13&fecha="
+                + fecha.isoformat()
+            )
+        self.assertEqual(respuesta.status_code, 200)
+        horarios = respuesta.get_json()["horarios"]
+        self.assertEqual(len(horarios), 1)
+        salida = horarios[0]
+        self.assertEqual(salida["linea"], "T13-08")
+        self.assertFalse(salida["a_demanda"])
+        self.assertEqual(salida["nota_reserva"], "")
+        self.assertEqual(
+            [(t["desde"], t["hasta"]) for t in salida["tramo_a_demanda"]],
+            [("Tierga. A-2302 P.K. 47+500", "Purujosa")],
+        )
+        with patch("app.obtener_dataset_gtfs", return_value=dataset):
+            respuesta = self.client.get(
+                "/api/paradas/p-blesa/horarios?concesion=T12&fecha="
+                + fecha.isoformat()
+            )
+        self.assertEqual(respuesta.status_code, 200)
+        horarios = respuesta.get_json()["horarios"]
+        self.assertEqual(len(horarios), 1)
+        salida = horarios[0]
+        self.assertEqual(salida["linea"], "T12-53")
+        self.assertTrue(salida["a_demanda"])
+        self.assertIn("miércoles", salida["nota_reserva"])
+        self.assertIn("976 43 43 91", salida["nota_reserva"])
+
+    def test_t01_sin_tramos_parciales_demanda_por_linea_entera(self):
+        # En la T01 la demanda es por línea entera: ninguna ruta tiene
+        # paradas_a_demanda parciales. El PDF de la T01 no tiene esquema
+        # de puntos por parada: la leyenda "Parada a la demanda" (24 h,
+        # teléfono 607.361.730) aparece en las 2 páginas de cada una de
+        # las 28 líneas, sin ningún tramo parcial.
+        datos = self._mapa("t01")
+        self.assertEqual(
+            len([r for r in datos["routes"] if r["a_demanda"]]), 28
+        )
+        for ruta in datos["routes"]:
+            self.assertEqual(
+                ruta["paradas_a_demanda"], [], ruta["short_name"]
+            )
+            self.assertEqual(ruta["nota_reserva"], "", ruta["short_name"])

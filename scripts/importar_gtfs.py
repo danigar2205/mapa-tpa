@@ -192,7 +192,9 @@ def aplicar_correcciones_gtfs(
     (paradas, horas y días de circulación), añaden las rutas y paradas
     que faltan en el GTFS, eliminan las rutas que no están en el PDF
     oficial (``eliminadas``) y marcan las líneas de servicio a la demanda
-    (por línea en ``a_demanda`` o por parada en ``a_demanda_paradas``).
+    (por línea en ``a_demanda`` o por parada en ``a_demanda_paradas``),
+    y la nota exacta de reserva cuando el PDF no usa el aviso genérico
+    de 24 h (``notas_reserva``, p. ej. la T12-53).
     Las rutas que no están en el PDF no se tocan, salvo las listadas en
     ``eliminadas``. Devuelve un resumen.
     """
@@ -207,6 +209,7 @@ def aplicar_correcciones_gtfs(
     telefono = (correcciones.get("telefonos_demanda") or {}).get(codigo)
     a_demanda = set((correcciones.get("a_demanda") or {}).get(codigo, []))
     a_demanda_paradas = (correcciones.get("a_demanda_paradas") or {}).get(codigo, {})
+    notas_reserva = (correcciones.get("notas_reserva") or {}).get(codigo, {})
     eliminadas = set((correcciones.get("eliminadas") or {}).get(codigo, []))
 
     # Rutas eliminadas: están en el GTFS pero no aparecen en el PDF oficial,
@@ -229,7 +232,7 @@ def aplicar_correcciones_gtfs(
     if rutas_eliminadas or viajes_eliminados:
         vacio["rutas_eliminadas"] = rutas_eliminadas
         vacio["viajes_eliminados"] = viajes_eliminados
-    if not horarios_corr and not eliminadas and not a_demanda and not a_demanda_paradas:
+    if not horarios_corr and not eliminadas and not a_demanda and not a_demanda_paradas and not notas_reserva:
         return vacio
 
     # Paradas nuevas (no existen en el GTFS): se añaden con sus coordenadas.
@@ -285,6 +288,17 @@ def aplicar_correcciones_gtfs(
             info["a_demanda_paradas"] = sorted({str(sid) for sid in stop_ids})
             if telefono:
                 info["telefono_reserva"] = telefono
+
+    # Nota exacta de reserva por línea: solo las líneas cuya leyenda del
+    # PDF no es el aviso genérico de 24 h (p. ej. la T12-53, que exige
+    # reservar hasta las 13:00 h del miércoles anterior). Las demás líneas
+    # no llevan nota y la web muestra el aviso genérico con su teléfono.
+    for short, nota in notas_reserva.items():
+        for info in rutas.values():
+            if info["short_name"] != short:
+                continue
+            if str(nota or "").strip():
+                info["nota_reserva"] = str(nota).strip()
 
     # Servicios del GTFS por etiqueta de día (L/M/X/J/V/S/DF), solo los
     # que usa esta concesión: el calendario del ZIP es común a todas.
