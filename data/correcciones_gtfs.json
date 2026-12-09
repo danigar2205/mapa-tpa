@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "descripcion": "Horarios oficiales en PDF frente al GTFS 2026-12-03. En caso de discrepancia manda el PDF oficial. T13-25 y T13-59 no estan en el PDF oficial y se eliminan (eliminadas). En la T01 la demanda es por linea (a_demanda). En la T13 la demanda es por parada: solo son a la demanda las paradas con punto rojo en el esquema del PDF (a_demanda_paradas); ninguna linea T13 es a la demanda entera. En la T12 la demanda es por parada: solo Blesa en la T12-53 (punto rojo en la tabla Blesa - Muniesa; el resto de paradas y la vuelta son puntos amarillos). T12-04, T12-21, T12-22, T12-52, T12-54 y T12-55 no estan en el PDF oficial y se eliminan. La T12-53 exige reservar hasta las 13:00 h del miércoles anterior, no 24 h genéricas (notas_reserva, con sus dos teléfonos y el correo TAD del PDF). El nombre GTFS \"Vía Hispanidad, 80\" no existe como parada; el PDF oficial la llama \"Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad)\" (renombres_paradas).",
+  "descripcion": "Horarios oficiales en PDF frente al GTFS 2026-12-03. En caso de discrepancia manda el PDF oficial. T13-25 y T13-59 no estan en el PDF oficial y se eliminan (eliminadas). En la T01 la demanda es por linea (a_demanda). En la T13 la demanda es por parada: solo son a la demanda las paradas con punto rojo en el esquema del PDF (a_demanda_paradas); ninguna linea T13 es a la demanda entera. En la T12 la demanda es por parada: solo Blesa en la T12-53 (punto rojo en la tabla Blesa - Muniesa; el resto de paradas y la vuelta son puntos amarillos). T12-04, T12-21, T12-22, T12-52, T12-54 y T12-55 no estan en el PDF oficial y se eliminan. La T12-53 exige reservar hasta las 13:00 h del miércoles anterior, no 24 h genéricas (notas_reserva, con sus dos teléfonos y el correo TAD del PDF). El nombre GTFS \"Vía Hispanidad, 80\" no existe como parada; el PDF oficial la llama \"Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad)\" (renombres_paradas). En la T14 la demanda es por linea (a_demanda) en T14-50, T14-51, T14-58, T14-59 y T14-60; en la T14-53 solo es a la demanda la expedición de las 6:23 desde Añón de Moncayo (notas_reserva), y la T14-60 exige reservar los Domingos y Festivos antes del jueves a las 20:00 h (notas_reserva). La parada «Pradilla de Ebro. Marquesina C/Costa» no esta en los viajes GTFS de la T14 y se añade como parada nueva (paradas_nuevas).",
   "fuentes": {
     "T01": {
       "pdf": "Horarios_T01_0_hour.pdf",
@@ -16,12 +16,18 @@
       "pdf": "Horarios_T12.pdf",
       "titulo": "Horarios oficiales a 6 de noviembre de 2026",
       "telefono_demanda": "976 43 43 04"
+    },
+    "T14": {
+      "pdf": "horarios-t14.pdf",
+      "titulo": "Horarios oficiales a 19 de octubre de 2026",
+      "telefono_demanda": "976 909 147"
     }
   },
   "telefonos_demanda": {
     "T01": "607.361.730",
     "T13": "976 21 93 20",
-    "T12": "976 43 43 04"
+    "T12": "976 43 43 04",
+    "T14": "976 909 147"
   },
   "a_demanda": {
     "T01": [
@@ -53,6 +59,13 @@
       "T01-78",
       "T01-79",
       "T01-80"
+    ],
+    "T14": [
+      "T14-50",
+      "T14-51",
+      "T14-58",
+      "T14-59",
+      "T14-60"
     ]
   },
   "a_demanda_paradas": {
@@ -290,6 +303,12 @@
       "stop_name": "Valtorres. Marquesina",
       "stop_lat": 41.2987043,
       "stop_lon": -1.7407117
+    },
+    {
+      "stop_id": "corr-t14-pradilla-costa",
+      "stop_name": "Pradilla de Ebro. Marquesina C/Costa",
+      "stop_lat": 41.8616393,
+      "stop_lon": -1.2631579
     }
   ],
   "renombres_paradas": [
@@ -29452,11 +29471,4793 @@
         "long_name": "Belchite - Codo",
         "color": "2563EB"
       }
+    },
+    "T14": {
+      "T14-01": {
+        "viajes": [
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "06:35",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "06:36",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "06:47",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              },
+              {
+                "hora": "06:51",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "06:55",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "06:59",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "07:02",
+                "nombre_pdf": "Ainzón. Parada bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "07:04",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "07:07",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "07:08",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "07:55",
+                "nombre_pdf": "Zaragoza. Hospital Clínico",
+                "stop_id": "6b7ce27c-e6c5-4d06-9bfb-070267f6d097"
+              },
+              {
+                "hora": "08:10",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "07:05",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "07:50",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "07:53",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "07:55",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "07:59",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "08:03",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "08:08",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              },
+              {
+                "hora": "08:18",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "08:20",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "09:00",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "09:01",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "09:16",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "09:20",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "09:24",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "09:26",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "09:29",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "10:15",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "DF"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "11:00",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "11:01",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "11:12",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              },
+              {
+                "hora": "11:16",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "11:20",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "11:24",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "11:26",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "11:29",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "12:15",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "11:00",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "11:45",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "11:48",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "11:50",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "11:54",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "11:58",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "12:13",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "12:15",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "12:15",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "12:16",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "12:27",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              },
+              {
+                "hora": "12:31",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "12:35",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "12:39",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "12:41",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "12:44",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "13:30",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "DF"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "12:30",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "13:15",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "13:18",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "13:20",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "13:24",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "13:28",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "13:33",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              },
+              {
+                "hora": "13:43",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "13:45",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "S"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "14:00",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "14:01",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "14:12",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              },
+              {
+                "hora": "14:16",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "14:20",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "14:24",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "14:26",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "14:29",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "15:15",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "14:15",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "15:00",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "15:03",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "15:05",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "15:09",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "15:13",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "15:18",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              },
+              {
+                "hora": "15:28",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "15:30",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "15:20",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "15:21",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "15:36",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "15:40",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "15:44",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "15:46",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "15:49",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "16:35",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "S"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "15:30",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "16:15",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "16:18",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "16:20",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "16:24",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "16:28",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "16:33",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              },
+              {
+                "hora": "16:43",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "16:45",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "16:45",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "17:30",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "17:33",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "17:35",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "17:39",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "17:43",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "17:58",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "18:00",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "DF"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "18:15",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "18:16",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "18:27",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              },
+              {
+                "hora": "18:31",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "18:35",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "18:39",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "18:41",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "18:44",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "19:30",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "18:45",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "18:46",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "19:01",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "19:05",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "19:09",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "19:11",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "19:14",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "20:00",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "DF"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "19:45",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "20:30",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "20:33",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "20:35",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "20:39",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "20:43",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "20:48",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              },
+              {
+                "hora": "20:58",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "21:00",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "20:30",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "21:15",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "21:18",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "21:20",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "21:24",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "21:28",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "21:43",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "21:45",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "S"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "20:50",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "20:51",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "21:02",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              },
+              {
+                "hora": "21:06",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "21:10",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "21:14",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "21:16",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "21:19",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "22:05",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "S"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "22:15",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "23:00",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "23:03",
+                "nombre_pdf": "Albeta. Cruce parada bus N-122",
+                "stop_id": "eb205bc8-bf55-4fa0-852d-780bc3d76f90"
+              },
+              {
+                "hora": "23:05",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "23:09",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "23:13",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "23:18",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              },
+              {
+                "hora": "23:28",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "23:30",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          }
+        ]
+      },
+      "T14-02": {
+        "viajes": [
+          {
+            "dias": [
+              "DF"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "09:15",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "10:01",
+                "nombre_pdf": "Magallón. Parada Bus.",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "10:02",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "10:05",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "10:07",
+                "nombre_pdf": "Ainzón. Parada Bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "10:10",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "10:14",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "10:18",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "10:33",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "10:35",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "11:00",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "11:01",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "11:16",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "11:20",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "11:24",
+                "nombre_pdf": "Borja, Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "11:27",
+                "nombre_pdf": "Ainzón. Parada Bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "11:29",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "11:32",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "11:33",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "12:20",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "S"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "11:00",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "11:01",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "11:16",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "11:20",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "11:24",
+                "nombre_pdf": "Borja, Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "11:27",
+                "nombre_pdf": "Ainzón. Parada Bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "11:29",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "11:32",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "11:33",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "12:20",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "12:30",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "13:16",
+                "nombre_pdf": "Magallón. Parada Bus.",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "13:17",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "13:20",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "13:22",
+                "nombre_pdf": "Ainzón. Parada Bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "13:25",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "13:29",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "13:33",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "13:48",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "13:50",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "S"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "12:30",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "13:16",
+                "nombre_pdf": "Magallón. Parada Bus.",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "13:17",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "13:20",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "13:22",
+                "nombre_pdf": "Ainzón. Parada Bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "13:25",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "13:29",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "13:33",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "13:48",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "13:50",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "14:00",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "14:01",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "14:16",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "14:20",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "14:24",
+                "nombre_pdf": "Borja, Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "14:27",
+                "nombre_pdf": "Ainzón. Parada Bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "14:29",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "14:32",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "14:33",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "15:20",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "DF"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "14:45",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "14:46",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "15:01",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "15:05",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "15:09",
+                "nombre_pdf": "Borja, Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "15:12",
+                "nombre_pdf": "Ainzón. Parada Bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "15:14",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "15:17",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "15:18",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "16:05",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "15:30",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "16:16",
+                "nombre_pdf": "Magallón. Parada Bus.",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "16:17",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "16:20",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "16:22",
+                "nombre_pdf": "Ainzón. Parada Bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "16:25",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "16:29",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "16:33",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "16:48",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "16:50",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "DF"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "16:30",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "17:16",
+                "nombre_pdf": "Magallón. Parada Bus.",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "17:17",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "17:20",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "17:22",
+                "nombre_pdf": "Ainzón. Parada Bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "17:25",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "17:29",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "17:33",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "17:48",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "17:50",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "20:50",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "20:51",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "21:06",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "21:10",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "21:14",
+                "nombre_pdf": "Borja, Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "21:17",
+                "nombre_pdf": "Ainzón. Parada Bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "21:19",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "21:22",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "21:23",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "22:10",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "DF"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "21:15",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "21:16",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "21:31",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "21:35",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "21:39",
+                "nombre_pdf": "Borja, Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "21:42",
+                "nombre_pdf": "Ainzón. Parada Bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "21:44",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "21:47",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "21:48",
+                "nombre_pdf": "Magallón. Parada Bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "22:35",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "22:15",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "23:01",
+                "nombre_pdf": "Magallón. Parada Bus.",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "23:02",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "23:05",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "23:07",
+                "nombre_pdf": "Ainzón. Parada Bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "23:10",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "23:14",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "23:18",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "23:33",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "23:35",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          }
+        ]
+      },
+      "T14-03": {
+        "viajes": [
+          {
+            "dias": [
+              "S"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "07:10",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "07:11",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "07:22",
+                "nombre_pdf": "Vera de Moncayo",
+                "stop_id": "3fb7df31-2764-453d-804f-09d1bfed95d1"
+              },
+              {
+                "hora": "07:32",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "07:36",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "07:41",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "07:44",
+                "nombre_pdf": "Ainzón. Parada bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "07:48",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "07:52",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "07:54",
+                "nombre_pdf": "Magallón. Parada bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "08:14",
+                "nombre_pdf": "Pedrola. Parada bus. C/ Canal 43",
+                "stop_id": "3618a122-0912-4505-89a0-71e1170c75f9"
+              },
+              {
+                "hora": "08:14",
+                "nombre_pdf": "Pedrola. C/ Canal 1",
+                "stop_id": "fcfeb519-c88f-481d-b7f5-a80d3505dff9"
+              },
+              {
+                "hora": "08:23",
+                "nombre_pdf": "Figueruelas. Parada bus",
+                "stop_id": "8ab1eecb-7ad1-4de2-bd34-48b4d4a76104"
+              },
+              {
+                "hora": "08:26",
+                "nombre_pdf": "Opel",
+                "stop_id": "69cdb40d-6846-4cc0-a3c1-3effcac29298"
+              },
+              {
+                "hora": "08:30",
+                "nombre_pdf": "Figueruelas. Casa Beltrán",
+                "stop_id": "796c53fa-9388-422a-8dbf-6c88f72ad191"
+              },
+              {
+                "hora": "08:33",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "08:34",
+                "nombre_pdf": "Alagón. Marquesina esq. C/Mayor-C/Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "08:48",
+                "nombre_pdf": "Casetas. Frente a nº74 de Avda Logroño",
+                "stop_id": "ac55830d-c8f3-46ea-bb09-f1470445849f"
+              },
+              {
+                "hora": "08:52",
+                "nombre_pdf": "Utebo. Empalme Utebo",
+                "stop_id": "6777cc0e-4d81-4547-ae68-b9351a768d73"
+              },
+              {
+                "hora": "09:26",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "07:25",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "07:26",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "07:37",
+                "nombre_pdf": "Vera de Moncayo",
+                "stop_id": "3fb7df31-2764-453d-804f-09d1bfed95d1"
+              },
+              {
+                "hora": "07:47",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "07:51",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "07:56",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "07:59",
+                "nombre_pdf": "Ainzón. Parada bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "08:03",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "08:07",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "08:09",
+                "nombre_pdf": "Magallón. Parada bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "08:29",
+                "nombre_pdf": "Pedrola. Parada bus. C/ Canal 43",
+                "stop_id": "3618a122-0912-4505-89a0-71e1170c75f9"
+              },
+              {
+                "hora": "08:29",
+                "nombre_pdf": "Pedrola. C/ Canal 1",
+                "stop_id": "fcfeb519-c88f-481d-b7f5-a80d3505dff9"
+              },
+              {
+                "hora": "08:38",
+                "nombre_pdf": "Figueruelas. Parada bus",
+                "stop_id": "8ab1eecb-7ad1-4de2-bd34-48b4d4a76104"
+              },
+              {
+                "hora": "08:41",
+                "nombre_pdf": "Opel",
+                "stop_id": "69cdb40d-6846-4cc0-a3c1-3effcac29298"
+              },
+              {
+                "hora": "08:45",
+                "nombre_pdf": "Figueruelas. Casa Beltrán",
+                "stop_id": "796c53fa-9388-422a-8dbf-6c88f72ad191"
+              },
+              {
+                "hora": "08:48",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "08:49",
+                "nombre_pdf": "Alagón. Marquesina esq. C/Mayor-C/Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "09:03",
+                "nombre_pdf": "Casetas. Frente a nº74 de Avda Logroño",
+                "stop_id": "ac55830d-c8f3-46ea-bb09-f1470445849f"
+              },
+              {
+                "hora": "09:07",
+                "nombre_pdf": "Utebo. Empalme Utebo",
+                "stop_id": "6777cc0e-4d81-4547-ae68-b9351a768d73"
+              },
+              {
+                "hora": "09:41",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "S"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "09:35",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "09:47",
+                "nombre_pdf": "Utebo. Empalme Utebo",
+                "stop_id": "6777cc0e-4d81-4547-ae68-b9351a768d73"
+              },
+              {
+                "hora": "09:52",
+                "nombre_pdf": "Casetas. Frente a nº74 de Avda Logroño",
+                "stop_id": "ac55830d-c8f3-46ea-bb09-f1470445849f"
+              },
+              {
+                "hora": "10:04",
+                "nombre_pdf": "Alagón. Marquesina esq. C/Mayor-C/Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "10:05",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "10:10",
+                "nombre_pdf": "Figueruelas. Casa Beltrán",
+                "stop_id": "796c53fa-9388-422a-8dbf-6c88f72ad191"
+              },
+              {
+                "hora": "10:12",
+                "nombre_pdf": "Opel",
+                "stop_id": "69cdb40d-6846-4cc0-a3c1-3effcac29298"
+              },
+              {
+                "hora": "10:16",
+                "nombre_pdf": "Figueruelas. Parada bus",
+                "stop_id": "8ab1eecb-7ad1-4de2-bd34-48b4d4a76104"
+              },
+              {
+                "hora": "10:24",
+                "nombre_pdf": "Pedrola. C/ Canal 1",
+                "stop_id": "fcfeb519-c88f-481d-b7f5-a80d3505dff9"
+              },
+              {
+                "hora": "10:24",
+                "nombre_pdf": "Pedrola. Parada bus. C/ Canal 43",
+                "stop_id": "3618a122-0912-4505-89a0-71e1170c75f9"
+              },
+              {
+                "hora": "10:44",
+                "nombre_pdf": "Magallón. Parada bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "10:45",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "10:48",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "10:50",
+                "nombre_pdf": "Ainzón. Parada bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "10:53",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "10:58",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "11:03",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "11:14",
+                "nombre_pdf": "Vera de Moncayo",
+                "stop_id": "3fb7df31-2764-453d-804f-09d1bfed95d1"
+              },
+              {
+                "hora": "11:48",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "11:51",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "09:45",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "09:57",
+                "nombre_pdf": "Utebo. Empalme Utebo",
+                "stop_id": "6777cc0e-4d81-4547-ae68-b9351a768d73"
+              },
+              {
+                "hora": "10:02",
+                "nombre_pdf": "Casetas. Frente a nº74 de Avda Logroño",
+                "stop_id": "ac55830d-c8f3-46ea-bb09-f1470445849f"
+              },
+              {
+                "hora": "10:14",
+                "nombre_pdf": "Alagón. Marquesina esq. C/Mayor-C/Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "10:15",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "10:20",
+                "nombre_pdf": "Figueruelas. Casa Beltrán",
+                "stop_id": "796c53fa-9388-422a-8dbf-6c88f72ad191"
+              },
+              {
+                "hora": "10:22",
+                "nombre_pdf": "Opel",
+                "stop_id": "69cdb40d-6846-4cc0-a3c1-3effcac29298"
+              },
+              {
+                "hora": "10:26",
+                "nombre_pdf": "Figueruelas. Parada bus",
+                "stop_id": "8ab1eecb-7ad1-4de2-bd34-48b4d4a76104"
+              },
+              {
+                "hora": "10:34",
+                "nombre_pdf": "Pedrola. C/ Canal 1",
+                "stop_id": "fcfeb519-c88f-481d-b7f5-a80d3505dff9"
+              },
+              {
+                "hora": "10:34",
+                "nombre_pdf": "Pedrola. Parada bus. C/ Canal 43",
+                "stop_id": "3618a122-0912-4505-89a0-71e1170c75f9"
+              },
+              {
+                "hora": "10:54",
+                "nombre_pdf": "Magallón. Parada bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "10:55",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "10:58",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "11:00",
+                "nombre_pdf": "Ainzón. Parada bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "11:03",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "11:08",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "11:13",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "11:24",
+                "nombre_pdf": "Vera de Moncayo",
+                "stop_id": "3fb7df31-2764-453d-804f-09d1bfed95d1"
+              },
+              {
+                "hora": "11:58",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "12:01",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "S"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "15:30",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "15:31",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "15:42",
+                "nombre_pdf": "Vera de Moncayo",
+                "stop_id": "3fb7df31-2764-453d-804f-09d1bfed95d1"
+              },
+              {
+                "hora": "15:52",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "15:56",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "16:01",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "16:04",
+                "nombre_pdf": "Ainzón. Parada bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "16:08",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "16:12",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "16:14",
+                "nombre_pdf": "Magallón. Parada bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "16:34",
+                "nombre_pdf": "Pedrola. Parada bus. C/ Canal 43",
+                "stop_id": "3618a122-0912-4505-89a0-71e1170c75f9"
+              },
+              {
+                "hora": "16:34",
+                "nombre_pdf": "Pedrola. C/ Canal 1",
+                "stop_id": "fcfeb519-c88f-481d-b7f5-a80d3505dff9"
+              },
+              {
+                "hora": "16:43",
+                "nombre_pdf": "Figueruelas. Parada bus",
+                "stop_id": "8ab1eecb-7ad1-4de2-bd34-48b4d4a76104"
+              },
+              {
+                "hora": "16:46",
+                "nombre_pdf": "Opel",
+                "stop_id": "69cdb40d-6846-4cc0-a3c1-3effcac29298"
+              },
+              {
+                "hora": "16:50",
+                "nombre_pdf": "Figueruelas. Casa Beltrán",
+                "stop_id": "796c53fa-9388-422a-8dbf-6c88f72ad191"
+              },
+              {
+                "hora": "16:53",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "16:54",
+                "nombre_pdf": "Alagón. Marquesina esq. C/Mayor-C/Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "17:08",
+                "nombre_pdf": "Casetas. Frente a nº74 de Avda Logroño",
+                "stop_id": "ac55830d-c8f3-46ea-bb09-f1470445849f"
+              },
+              {
+                "hora": "17:12",
+                "nombre_pdf": "Utebo. Empalme Utebo",
+                "stop_id": "6777cc0e-4d81-4547-ae68-b9351a768d73"
+              },
+              {
+                "hora": "17:46",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "17:00",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "17:01",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "17:12",
+                "nombre_pdf": "Vera de Moncayo",
+                "stop_id": "3fb7df31-2764-453d-804f-09d1bfed95d1"
+              },
+              {
+                "hora": "17:22",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "17:26",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "17:31",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "17:34",
+                "nombre_pdf": "Ainzón. Parada bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "17:38",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "17:42",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "17:44",
+                "nombre_pdf": "Magallón. Parada bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "18:04",
+                "nombre_pdf": "Pedrola. Parada bus. C/ Canal 43",
+                "stop_id": "3618a122-0912-4505-89a0-71e1170c75f9"
+              },
+              {
+                "hora": "18:04",
+                "nombre_pdf": "Pedrola. C/ Canal 1",
+                "stop_id": "fcfeb519-c88f-481d-b7f5-a80d3505dff9"
+              },
+              {
+                "hora": "18:13",
+                "nombre_pdf": "Figueruelas. Parada bus",
+                "stop_id": "8ab1eecb-7ad1-4de2-bd34-48b4d4a76104"
+              },
+              {
+                "hora": "18:16",
+                "nombre_pdf": "Opel",
+                "stop_id": "69cdb40d-6846-4cc0-a3c1-3effcac29298"
+              },
+              {
+                "hora": "18:20",
+                "nombre_pdf": "Figueruelas. Casa Beltrán",
+                "stop_id": "796c53fa-9388-422a-8dbf-6c88f72ad191"
+              },
+              {
+                "hora": "18:23",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "18:24",
+                "nombre_pdf": "Alagón. Marquesina esq. C/Mayor-C/Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "18:38",
+                "nombre_pdf": "Casetas. Frente a nº74 de Avda Logroño",
+                "stop_id": "ac55830d-c8f3-46ea-bb09-f1470445849f"
+              },
+              {
+                "hora": "18:42",
+                "nombre_pdf": "Utebo. Empalme Utebo",
+                "stop_id": "6777cc0e-4d81-4547-ae68-b9351a768d73"
+              },
+              {
+                "hora": "19:16",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "S"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "17:45",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "17:57",
+                "nombre_pdf": "Utebo. Empalme Utebo",
+                "stop_id": "6777cc0e-4d81-4547-ae68-b9351a768d73"
+              },
+              {
+                "hora": "18:02",
+                "nombre_pdf": "Casetas. Frente a nº74 de Avda Logroño",
+                "stop_id": "ac55830d-c8f3-46ea-bb09-f1470445849f"
+              },
+              {
+                "hora": "18:14",
+                "nombre_pdf": "Alagón. Marquesina esq. C/Mayor-C/Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "18:15",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "18:20",
+                "nombre_pdf": "Figueruelas. Casa Beltrán",
+                "stop_id": "796c53fa-9388-422a-8dbf-6c88f72ad191"
+              },
+              {
+                "hora": "18:22",
+                "nombre_pdf": "Opel",
+                "stop_id": "69cdb40d-6846-4cc0-a3c1-3effcac29298"
+              },
+              {
+                "hora": "18:26",
+                "nombre_pdf": "Figueruelas. Parada bus",
+                "stop_id": "8ab1eecb-7ad1-4de2-bd34-48b4d4a76104"
+              },
+              {
+                "hora": "18:34",
+                "nombre_pdf": "Pedrola. C/ Canal 1",
+                "stop_id": "fcfeb519-c88f-481d-b7f5-a80d3505dff9"
+              },
+              {
+                "hora": "18:34",
+                "nombre_pdf": "Pedrola. Parada bus. C/ Canal 43",
+                "stop_id": "3618a122-0912-4505-89a0-71e1170c75f9"
+              },
+              {
+                "hora": "18:54",
+                "nombre_pdf": "Magallón. Parada bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "18:55",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "18:58",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "19:00",
+                "nombre_pdf": "Ainzón. Parada bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "19:03",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "19:08",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "19:13",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "19:24",
+                "nombre_pdf": "Vera de Moncayo",
+                "stop_id": "3fb7df31-2764-453d-804f-09d1bfed95d1"
+              },
+              {
+                "hora": "19:58",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "20:01",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "18:30",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "18:42",
+                "nombre_pdf": "Utebo. Empalme Utebo",
+                "stop_id": "6777cc0e-4d81-4547-ae68-b9351a768d73"
+              },
+              {
+                "hora": "18:47",
+                "nombre_pdf": "Casetas. Frente a nº74 de Avda Logroño",
+                "stop_id": "ac55830d-c8f3-46ea-bb09-f1470445849f"
+              },
+              {
+                "hora": "18:59",
+                "nombre_pdf": "Alagón. Marquesina esq. C/Mayor-C/Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "19:00",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "19:05",
+                "nombre_pdf": "Figueruelas. Casa Beltrán",
+                "stop_id": "796c53fa-9388-422a-8dbf-6c88f72ad191"
+              },
+              {
+                "hora": "19:07",
+                "nombre_pdf": "Opel",
+                "stop_id": "69cdb40d-6846-4cc0-a3c1-3effcac29298"
+              },
+              {
+                "hora": "19:11",
+                "nombre_pdf": "Figueruelas. Parada bus",
+                "stop_id": "8ab1eecb-7ad1-4de2-bd34-48b4d4a76104"
+              },
+              {
+                "hora": "19:19",
+                "nombre_pdf": "Pedrola. C/ Canal 1",
+                "stop_id": "fcfeb519-c88f-481d-b7f5-a80d3505dff9"
+              },
+              {
+                "hora": "19:19",
+                "nombre_pdf": "Pedrola. Parada bus. C/ Canal 43",
+                "stop_id": "3618a122-0912-4505-89a0-71e1170c75f9"
+              },
+              {
+                "hora": "19:39",
+                "nombre_pdf": "Magallón. Parada bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "19:40",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "19:43",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "19:45",
+                "nombre_pdf": "Ainzón. Parada bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "19:48",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "19:53",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "19:58",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "20:09",
+                "nombre_pdf": "Vera de Moncayo",
+                "stop_id": "3fb7df31-2764-453d-804f-09d1bfed95d1"
+              },
+              {
+                "hora": "20:43",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "20:46",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          }
+        ]
+      },
+      "T14-04": {
+        "viajes": [
+          {
+            "dias": [
+              "L",
+              "V",
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "07:15",
+                "nombre_pdf": "Tabuenca. C/ Pedro Gómez Cuartero",
+                "stop_id": "4a41a42e-fc49-4428-a3c6-e600578106cc"
+              },
+              {
+                "hora": "07:29",
+                "nombre_pdf": "Fuendejalón. C/ Mayor 68",
+                "stop_id": "c8c29e48-61c0-4b1d-9729-0f569efee546"
+              },
+              {
+                "hora": "07:34",
+                "nombre_pdf": "Pozuelo de Aragón. Carretera de Fuendejalón",
+                "stop_id": "9d068ed2-c6cb-4f7b-b5a3-800342939cdf"
+              },
+              {
+                "hora": "07:58",
+                "nombre_pdf": "Pedrola. Parada bus. C/ Canal 43",
+                "stop_id": "3618a122-0912-4505-89a0-71e1170c75f9"
+              },
+              {
+                "hora": "07:58",
+                "nombre_pdf": "Pedrola. C/ Canal 1",
+                "stop_id": "fcfeb519-c88f-481d-b7f5-a80d3505dff9"
+              },
+              {
+                "hora": "08:07",
+                "nombre_pdf": "Figueruelas. Parada bus",
+                "stop_id": "8ab1eecb-7ad1-4de2-bd34-48b4d4a76104"
+              },
+              {
+                "hora": "08:11",
+                "nombre_pdf": "Figueruelas. Casa Beltrán",
+                "stop_id": "796c53fa-9388-422a-8dbf-6c88f72ad191"
+              },
+              {
+                "hora": "08:15",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "08:16",
+                "nombre_pdf": "Alagón. Marquesina esq. C/ Mayor con C/ Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "08:29",
+                "nombre_pdf": "Casetas. Frente a nº74 de Avda Logroño",
+                "stop_id": "ac55830d-c8f3-46ea-bb09-f1470445849f"
+              },
+              {
+                "hora": "08:33",
+                "nombre_pdf": "Utebo. Empalme Utebo",
+                "stop_id": "6777cc0e-4d81-4547-ae68-b9351a768d73"
+              },
+              {
+                "hora": "08:46",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "S"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "07:15",
+                "nombre_pdf": "Tabuenca. C/ Pedro Gómez Cuartero",
+                "stop_id": "4a41a42e-fc49-4428-a3c6-e600578106cc"
+              },
+              {
+                "hora": "07:29",
+                "nombre_pdf": "Fuendejalón. C/ Mayor 68",
+                "stop_id": "c8c29e48-61c0-4b1d-9729-0f569efee546"
+              },
+              {
+                "hora": "07:34",
+                "nombre_pdf": "Pozuelo de Aragón. Carretera de Fuendejalón",
+                "stop_id": "9d068ed2-c6cb-4f7b-b5a3-800342939cdf"
+              },
+              {
+                "hora": "07:58",
+                "nombre_pdf": "Pedrola. Parada bus. C/ Canal 43",
+                "stop_id": "3618a122-0912-4505-89a0-71e1170c75f9"
+              },
+              {
+                "hora": "07:58",
+                "nombre_pdf": "Pedrola. C/ Canal 1",
+                "stop_id": "fcfeb519-c88f-481d-b7f5-a80d3505dff9"
+              },
+              {
+                "hora": "08:07",
+                "nombre_pdf": "Figueruelas. Parada bus",
+                "stop_id": "8ab1eecb-7ad1-4de2-bd34-48b4d4a76104"
+              },
+              {
+                "hora": "08:11",
+                "nombre_pdf": "Figueruelas. Casa Beltrán",
+                "stop_id": "796c53fa-9388-422a-8dbf-6c88f72ad191"
+              },
+              {
+                "hora": "08:15",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "08:16",
+                "nombre_pdf": "Alagón. Marquesina esq. C/ Mayor con C/ Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "08:29",
+                "nombre_pdf": "Casetas. Frente a nº74 de Avda Logroño",
+                "stop_id": "ac55830d-c8f3-46ea-bb09-f1470445849f"
+              },
+              {
+                "hora": "08:33",
+                "nombre_pdf": "Utebo. Empalme Utebo",
+                "stop_id": "6777cc0e-4d81-4547-ae68-b9351a768d73"
+              },
+              {
+                "hora": "08:46",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "L",
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "15:30",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "15:42",
+                "nombre_pdf": "Utebo. Empalme Utebo",
+                "stop_id": "6777cc0e-4d81-4547-ae68-b9351a768d73"
+              },
+              {
+                "hora": "15:46",
+                "nombre_pdf": "Casetas. Frente a nº74 de Avda Logroño",
+                "stop_id": "ac55830d-c8f3-46ea-bb09-f1470445849f"
+              },
+              {
+                "hora": "15:59",
+                "nombre_pdf": "Alagón. Marquesina esq. C/ Mayor con C/ Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "16:00",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "16:04",
+                "nombre_pdf": "Figueruelas. Casa Beltrán",
+                "stop_id": "796c53fa-9388-422a-8dbf-6c88f72ad191"
+              },
+              {
+                "hora": "16:07",
+                "nombre_pdf": "Figueruelas. Parada bus",
+                "stop_id": "8ab1eecb-7ad1-4de2-bd34-48b4d4a76104"
+              },
+              {
+                "hora": "16:14",
+                "nombre_pdf": "Pedrola. C/ Canal 1",
+                "stop_id": "fcfeb519-c88f-481d-b7f5-a80d3505dff9"
+              },
+              {
+                "hora": "16:15",
+                "nombre_pdf": "Pedrola. Parada bus. C/ Canal 43",
+                "stop_id": "3618a122-0912-4505-89a0-71e1170c75f9"
+              },
+              {
+                "hora": "16:40",
+                "nombre_pdf": "Pozuelo de Aragón. Carretera de Fuendejalón",
+                "stop_id": "9d068ed2-c6cb-4f7b-b5a3-800342939cdf"
+              },
+              {
+                "hora": "16:45",
+                "nombre_pdf": "Fuendejalón. C/ Mayor 68",
+                "stop_id": "c8c29e48-61c0-4b1d-9729-0f569efee546"
+              },
+              {
+                "hora": "17:01",
+                "nombre_pdf": "Tabuenca. C/ Pedro Gómez Cuartero",
+                "stop_id": "4a41a42e-fc49-4428-a3c6-e600578106cc"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "S"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "18:00",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "18:12",
+                "nombre_pdf": "Utebo. Empalme Utebo",
+                "stop_id": "6777cc0e-4d81-4547-ae68-b9351a768d73"
+              },
+              {
+                "hora": "18:16",
+                "nombre_pdf": "Casetas. Frente a nº74 de Avda Logroño",
+                "stop_id": "ac55830d-c8f3-46ea-bb09-f1470445849f"
+              },
+              {
+                "hora": "18:29",
+                "nombre_pdf": "Alagón. Marquesina esq. C/ Mayor con C/ Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "18:30",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "18:34",
+                "nombre_pdf": "Figueruelas. Casa Beltrán",
+                "stop_id": "796c53fa-9388-422a-8dbf-6c88f72ad191"
+              },
+              {
+                "hora": "18:37",
+                "nombre_pdf": "Figueruelas. Parada bus",
+                "stop_id": "8ab1eecb-7ad1-4de2-bd34-48b4d4a76104"
+              },
+              {
+                "hora": "18:44",
+                "nombre_pdf": "Pedrola. C/ Canal 1",
+                "stop_id": "fcfeb519-c88f-481d-b7f5-a80d3505dff9"
+              },
+              {
+                "hora": "18:45",
+                "nombre_pdf": "Pedrola. Parada bus. C/ Canal 43",
+                "stop_id": "3618a122-0912-4505-89a0-71e1170c75f9"
+              },
+              {
+                "hora": "19:10",
+                "nombre_pdf": "Pozuelo de Aragón. Carretera de Fuendejalón",
+                "stop_id": "9d068ed2-c6cb-4f7b-b5a3-800342939cdf"
+              },
+              {
+                "hora": "19:15",
+                "nombre_pdf": "Fuendejalón. C/ Mayor 68",
+                "stop_id": "c8c29e48-61c0-4b1d-9729-0f569efee546"
+              },
+              {
+                "hora": "19:31",
+                "nombre_pdf": "Tabuenca. C/ Pedro Gómez Cuartero",
+                "stop_id": "4a41a42e-fc49-4428-a3c6-e600578106cc"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "V"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "18:30",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "18:42",
+                "nombre_pdf": "Utebo. Empalme Utebo",
+                "stop_id": "6777cc0e-4d81-4547-ae68-b9351a768d73"
+              },
+              {
+                "hora": "18:46",
+                "nombre_pdf": "Casetas. Frente a nº74 de Avda Logroño",
+                "stop_id": "ac55830d-c8f3-46ea-bb09-f1470445849f"
+              },
+              {
+                "hora": "18:59",
+                "nombre_pdf": "Alagón. Marquesina esq. C/ Mayor con C/ Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "19:00",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "19:04",
+                "nombre_pdf": "Figueruelas. Casa Beltrán",
+                "stop_id": "796c53fa-9388-422a-8dbf-6c88f72ad191"
+              },
+              {
+                "hora": "19:07",
+                "nombre_pdf": "Figueruelas. Parada bus",
+                "stop_id": "8ab1eecb-7ad1-4de2-bd34-48b4d4a76104"
+              },
+              {
+                "hora": "19:14",
+                "nombre_pdf": "Pedrola. C/ Canal 1",
+                "stop_id": "fcfeb519-c88f-481d-b7f5-a80d3505dff9"
+              },
+              {
+                "hora": "19:15",
+                "nombre_pdf": "Pedrola. Parada bus. C/ Canal 43",
+                "stop_id": "3618a122-0912-4505-89a0-71e1170c75f9"
+              },
+              {
+                "hora": "19:40",
+                "nombre_pdf": "Pozuelo de Aragón. Carretera de Fuendejalón",
+                "stop_id": "9d068ed2-c6cb-4f7b-b5a3-800342939cdf"
+              },
+              {
+                "hora": "19:45",
+                "nombre_pdf": "Fuendejalón. C/ Mayor 68",
+                "stop_id": "c8c29e48-61c0-4b1d-9729-0f569efee546"
+              },
+              {
+                "hora": "20:01",
+                "nombre_pdf": "Tabuenca. C/ Pedro Gómez Cuartero",
+                "stop_id": "4a41a42e-fc49-4428-a3c6-e600578106cc"
+              }
+            ]
+          }
+        ]
+      },
+      "T14-05": {
+        "viajes": [
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "09:00",
+                "nombre_pdf": "Novillas. Camino de Mallén",
+                "stop_id": "e169ea89-90a5-46b7-bf2e-03d751211fb4"
+              },
+              {
+                "hora": "09:04",
+                "nombre_pdf": "Cortes de Navarra. Acceso",
+                "stop_id": "535512dc-49d8-4ff3-a84b-02bfa87b3d42"
+              },
+              {
+                "hora": "09:06",
+                "nombre_pdf": "Mallén",
+                "stop_id": "10b478e0-690d-4103-8e51-580041ac3a4a"
+              },
+              {
+                "hora": "09:18",
+                "nombre_pdf": "Urbanización San Antonio",
+                "stop_id": "d77b8064-8c4a-4ec8-8770-24953308cec6"
+              },
+              {
+                "hora": "09:21",
+                "nombre_pdf": "Gallur. Marquesina",
+                "stop_id": "d79d9db5-5027-4f47-94fa-71fd3c9c6c0f"
+              },
+              {
+                "hora": "09:28",
+                "nombre_pdf": "Pradilla de Ebro. Marquesina C/Costa",
+                "stop_id": "corr-t14-pradilla-costa"
+              },
+              {
+                "hora": "09:36",
+                "nombre_pdf": "Boquiñeni. Marquesina de la Concordia esquina C/Goya",
+                "stop_id": "e14857ce-998d-40f9-8b5b-ec16582cc9e3"
+              },
+              {
+                "hora": "09:43",
+                "nombre_pdf": "Luceni. Plaza de España",
+                "stop_id": "b47be6a9-2afa-4a8f-b342-983e77f2eace"
+              },
+              {
+                "hora": "09:49",
+                "nombre_pdf": "Alcalá de Ebro. Marquesina.",
+                "stop_id": "67cfa379-2af0-4059-9057-bd7bb8930386"
+              },
+              {
+                "hora": "09:55",
+                "nombre_pdf": "Cabañas de Ebro. Marquesina C/Joaquín Costa S/N esquina C/Diputación",
+                "stop_id": "34cd3303-f1f0-4161-aa3a-96a6ad838e35"
+              },
+              {
+                "hora": "10:02",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "10:03",
+                "nombre_pdf": "Alagón. Marquesina esq. C/Mayor con C/Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "10:35",
+                "nombre_pdf": "Zaragoza. Hospital Clínico",
+                "stop_id": "6b7ce27c-e6c5-4d06-9bfb-070267f6d097"
+              },
+              {
+                "hora": "10:50",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "S"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "09:45",
+                "nombre_pdf": "Novillas. Camino de Mallén",
+                "stop_id": "e169ea89-90a5-46b7-bf2e-03d751211fb4"
+              },
+              {
+                "hora": "09:49",
+                "nombre_pdf": "Cortes de Navarra. Acceso",
+                "stop_id": "535512dc-49d8-4ff3-a84b-02bfa87b3d42"
+              },
+              {
+                "hora": "09:51",
+                "nombre_pdf": "Mallén",
+                "stop_id": "10b478e0-690d-4103-8e51-580041ac3a4a"
+              },
+              {
+                "hora": "10:03",
+                "nombre_pdf": "Urbanización San Antonio",
+                "stop_id": "d77b8064-8c4a-4ec8-8770-24953308cec6"
+              },
+              {
+                "hora": "10:10",
+                "nombre_pdf": "Gallur. Marquesina",
+                "stop_id": "d79d9db5-5027-4f47-94fa-71fd3c9c6c0f"
+              },
+              {
+                "hora": "10:17",
+                "nombre_pdf": "Pradilla de Ebro. Marquesina C/Costa",
+                "stop_id": "corr-t14-pradilla-costa"
+              },
+              {
+                "hora": "10:25",
+                "nombre_pdf": "Boquiñeni. Marquesina de la Concordia esquina C/Goya",
+                "stop_id": "e14857ce-998d-40f9-8b5b-ec16582cc9e3"
+              },
+              {
+                "hora": "10:29",
+                "nombre_pdf": "Luceni. Plaza de España",
+                "stop_id": "b47be6a9-2afa-4a8f-b342-983e77f2eace"
+              },
+              {
+                "hora": "10:35",
+                "nombre_pdf": "Alcalá de Ebro. Marquesina.",
+                "stop_id": "67cfa379-2af0-4059-9057-bd7bb8930386"
+              },
+              {
+                "hora": "10:41",
+                "nombre_pdf": "Cabañas de Ebro. Marquesina C/Joaquín Costa S/N esquina C/Diputación",
+                "stop_id": "34cd3303-f1f0-4161-aa3a-96a6ad838e35"
+              },
+              {
+                "hora": "10:48",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "10:49",
+                "nombre_pdf": "Alagón. Marquesina esq. C/Mayor con C/Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "11:20",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "DF"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "09:45",
+                "nombre_pdf": "Novillas. Camino de Mallén",
+                "stop_id": "e169ea89-90a5-46b7-bf2e-03d751211fb4"
+              },
+              {
+                "hora": "09:49",
+                "nombre_pdf": "Cortes de Navarra. Acceso",
+                "stop_id": "535512dc-49d8-4ff3-a84b-02bfa87b3d42"
+              },
+              {
+                "hora": "09:51",
+                "nombre_pdf": "Mallén",
+                "stop_id": "10b478e0-690d-4103-8e51-580041ac3a4a"
+              },
+              {
+                "hora": "10:03",
+                "nombre_pdf": "Urbanización San Antonio",
+                "stop_id": "d77b8064-8c4a-4ec8-8770-24953308cec6"
+              },
+              {
+                "hora": "10:10",
+                "nombre_pdf": "Gallur. Marquesina",
+                "stop_id": "d79d9db5-5027-4f47-94fa-71fd3c9c6c0f"
+              },
+              {
+                "hora": "10:17",
+                "nombre_pdf": "Pradilla de Ebro. Marquesina C/Costa",
+                "stop_id": "corr-t14-pradilla-costa"
+              },
+              {
+                "hora": "10:25",
+                "nombre_pdf": "Boquiñeni. Marquesina de la Concordia esquina C/Goya",
+                "stop_id": "e14857ce-998d-40f9-8b5b-ec16582cc9e3"
+              },
+              {
+                "hora": "10:29",
+                "nombre_pdf": "Luceni. Plaza de España",
+                "stop_id": "b47be6a9-2afa-4a8f-b342-983e77f2eace"
+              },
+              {
+                "hora": "10:35",
+                "nombre_pdf": "Alcalá de Ebro. Marquesina.",
+                "stop_id": "67cfa379-2af0-4059-9057-bd7bb8930386"
+              },
+              {
+                "hora": "10:41",
+                "nombre_pdf": "Cabañas de Ebro. Marquesina C/Joaquín Costa S/N esquina C/Diputación",
+                "stop_id": "34cd3303-f1f0-4161-aa3a-96a6ad838e35"
+              },
+              {
+                "hora": "10:48",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "10:49",
+                "nombre_pdf": "Alagón. Marquesina esq. C/Mayor con C/Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "11:20",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "13:00",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "13:22",
+                "nombre_pdf": "Alagón. Marquesina esq. C/Mayor con C/Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "13:23",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "13:30",
+                "nombre_pdf": "Cabañas de Ebro. Marquesina C/Joaquín Costa S/N esquina C/Diputación",
+                "stop_id": "34cd3303-f1f0-4161-aa3a-96a6ad838e35"
+              },
+              {
+                "hora": "13:36",
+                "nombre_pdf": "Alcalá de Ebro. Marquesina.",
+                "stop_id": "67cfa379-2af0-4059-9057-bd7bb8930386"
+              },
+              {
+                "hora": "13:42",
+                "nombre_pdf": "Luceni. Plaza de España",
+                "stop_id": "b47be6a9-2afa-4a8f-b342-983e77f2eace"
+              },
+              {
+                "hora": "13:45",
+                "nombre_pdf": "Boquiñeni. Marquesina de la Concordia esquina C/Goya",
+                "stop_id": "e14857ce-998d-40f9-8b5b-ec16582cc9e3"
+              },
+              {
+                "hora": "13:53",
+                "nombre_pdf": "Pradilla de Ebro. Marquesina C/Costa",
+                "stop_id": "corr-t14-pradilla-costa"
+              },
+              {
+                "hora": "14:00",
+                "nombre_pdf": "Gallur. Marquesina",
+                "stop_id": "d79d9db5-5027-4f47-94fa-71fd3c9c6c0f"
+              },
+              {
+                "hora": "14:05",
+                "nombre_pdf": "Urbanización San Antonio",
+                "stop_id": "d77b8064-8c4a-4ec8-8770-24953308cec6"
+              },
+              {
+                "hora": "14:15",
+                "nombre_pdf": "Mallén",
+                "stop_id": "10b478e0-690d-4103-8e51-580041ac3a4a"
+              },
+              {
+                "hora": "14:30",
+                "nombre_pdf": "Cortes de Navarra. Acceso",
+                "stop_id": "535512dc-49d8-4ff3-a84b-02bfa87b3d42"
+              },
+              {
+                "hora": "14:35",
+                "nombre_pdf": "Novillas. Camino de Mallén",
+                "stop_id": "e169ea89-90a5-46b7-bf2e-03d751211fb4"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "16:00",
+                "nombre_pdf": "Novillas. Camino de Mallén",
+                "stop_id": "e169ea89-90a5-46b7-bf2e-03d751211fb4"
+              },
+              {
+                "hora": "16:04",
+                "nombre_pdf": "Cortes de Navarra. Acceso",
+                "stop_id": "535512dc-49d8-4ff3-a84b-02bfa87b3d42"
+              },
+              {
+                "hora": "16:06",
+                "nombre_pdf": "Mallén",
+                "stop_id": "10b478e0-690d-4103-8e51-580041ac3a4a"
+              },
+              {
+                "hora": "16:18",
+                "nombre_pdf": "Urbanización San Antonio",
+                "stop_id": "d77b8064-8c4a-4ec8-8770-24953308cec6"
+              },
+              {
+                "hora": "16:25",
+                "nombre_pdf": "Gallur. Marquesina",
+                "stop_id": "d79d9db5-5027-4f47-94fa-71fd3c9c6c0f"
+              },
+              {
+                "hora": "16:32",
+                "nombre_pdf": "Pradilla de Ebro. Marquesina C/Costa",
+                "stop_id": "corr-t14-pradilla-costa"
+              },
+              {
+                "hora": "16:40",
+                "nombre_pdf": "Boquiñeni. Marquesina de la Concordia esquina C/Goya",
+                "stop_id": "e14857ce-998d-40f9-8b5b-ec16582cc9e3"
+              },
+              {
+                "hora": "16:44",
+                "nombre_pdf": "Luceni. Plaza de España",
+                "stop_id": "b47be6a9-2afa-4a8f-b342-983e77f2eace"
+              },
+              {
+                "hora": "16:50",
+                "nombre_pdf": "Alcalá de Ebro. Marquesina.",
+                "stop_id": "67cfa379-2af0-4059-9057-bd7bb8930386"
+              },
+              {
+                "hora": "16:56",
+                "nombre_pdf": "Cabañas de Ebro. Marquesina C/Joaquín Costa S/N esquina C/Diputación",
+                "stop_id": "34cd3303-f1f0-4161-aa3a-96a6ad838e35"
+              },
+              {
+                "hora": "17:03",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "17:04",
+                "nombre_pdf": "Alagón. Marquesina esq. C/Mayor con C/Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "17:35",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "19:30",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "19:52",
+                "nombre_pdf": "Alagón. Marquesina esq. C/Mayor con C/Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "19:53",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "20:00",
+                "nombre_pdf": "Cabañas de Ebro. Marquesina C/Joaquín Costa S/N esquina C/Diputación",
+                "stop_id": "34cd3303-f1f0-4161-aa3a-96a6ad838e35"
+              },
+              {
+                "hora": "20:06",
+                "nombre_pdf": "Alcalá de Ebro. Marquesina.",
+                "stop_id": "67cfa379-2af0-4059-9057-bd7bb8930386"
+              },
+              {
+                "hora": "20:12",
+                "nombre_pdf": "Luceni. Plaza de España",
+                "stop_id": "b47be6a9-2afa-4a8f-b342-983e77f2eace"
+              },
+              {
+                "hora": "20:15",
+                "nombre_pdf": "Boquiñeni. Marquesina de la Concordia esquina C/Goya",
+                "stop_id": "e14857ce-998d-40f9-8b5b-ec16582cc9e3"
+              },
+              {
+                "hora": "20:23",
+                "nombre_pdf": "Pradilla de Ebro. Marquesina C/Costa",
+                "stop_id": "corr-t14-pradilla-costa"
+              },
+              {
+                "hora": "20:30",
+                "nombre_pdf": "Gallur. Marquesina",
+                "stop_id": "d79d9db5-5027-4f47-94fa-71fd3c9c6c0f"
+              },
+              {
+                "hora": "20:35",
+                "nombre_pdf": "Urbanización San Antonio",
+                "stop_id": "d77b8064-8c4a-4ec8-8770-24953308cec6"
+              },
+              {
+                "hora": "20:45",
+                "nombre_pdf": "Mallén",
+                "stop_id": "10b478e0-690d-4103-8e51-580041ac3a4a"
+              },
+              {
+                "hora": "20:55",
+                "nombre_pdf": "Cortes de Navarra. Acceso",
+                "stop_id": "535512dc-49d8-4ff3-a84b-02bfa87b3d42"
+              },
+              {
+                "hora": "21:00",
+                "nombre_pdf": "Novillas. Camino de Mallén",
+                "stop_id": "e169ea89-90a5-46b7-bf2e-03d751211fb4"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "S"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "20:00",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "20:22",
+                "nombre_pdf": "Alagón. Marquesina esq. C/Mayor con C/Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "20:23",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "20:30",
+                "nombre_pdf": "Cabañas de Ebro. Marquesina C/Joaquín Costa S/N esquina C/Diputación",
+                "stop_id": "34cd3303-f1f0-4161-aa3a-96a6ad838e35"
+              },
+              {
+                "hora": "20:36",
+                "nombre_pdf": "Alcalá de Ebro. Marquesina.",
+                "stop_id": "67cfa379-2af0-4059-9057-bd7bb8930386"
+              },
+              {
+                "hora": "20:42",
+                "nombre_pdf": "Luceni. Plaza de España",
+                "stop_id": "b47be6a9-2afa-4a8f-b342-983e77f2eace"
+              },
+              {
+                "hora": "20:45",
+                "nombre_pdf": "Boquiñeni. Marquesina de la Concordia esquina C/Goya",
+                "stop_id": "e14857ce-998d-40f9-8b5b-ec16582cc9e3"
+              },
+              {
+                "hora": "20:53",
+                "nombre_pdf": "Pradilla de Ebro. Marquesina C/Costa",
+                "stop_id": "corr-t14-pradilla-costa"
+              },
+              {
+                "hora": "21:00",
+                "nombre_pdf": "Gallur. Marquesina",
+                "stop_id": "d79d9db5-5027-4f47-94fa-71fd3c9c6c0f"
+              },
+              {
+                "hora": "21:05",
+                "nombre_pdf": "Urbanización San Antonio",
+                "stop_id": "d77b8064-8c4a-4ec8-8770-24953308cec6"
+              },
+              {
+                "hora": "21:15",
+                "nombre_pdf": "Mallén",
+                "stop_id": "10b478e0-690d-4103-8e51-580041ac3a4a"
+              },
+              {
+                "hora": "21:25",
+                "nombre_pdf": "Cortes de Navarra. Acceso",
+                "stop_id": "535512dc-49d8-4ff3-a84b-02bfa87b3d42"
+              },
+              {
+                "hora": "21:30",
+                "nombre_pdf": "Novillas. Camino de Mallén",
+                "stop_id": "e169ea89-90a5-46b7-bf2e-03d751211fb4"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "DF"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "20:00",
+                "nombre_pdf": "Zaragoza. Estación Intermodal",
+                "stop_id": "a8eb32fe-9a1f-4e51-8662-e96f944853bd"
+              },
+              {
+                "hora": "20:22",
+                "nombre_pdf": "Alagón. Marquesina esq. C/Mayor con C/Fernando el Católico",
+                "stop_id": "530c250e-cfbd-49a9-a2f9-4b631527cdbb"
+              },
+              {
+                "hora": "20:23",
+                "nombre_pdf": "Alagón. Plaza Fueros de Aragón",
+                "stop_id": "e33caf67-6572-4654-b3f4-ce17a0e7a5f6"
+              },
+              {
+                "hora": "20:30",
+                "nombre_pdf": "Cabañas de Ebro. Marquesina C/Joaquín Costa S/N esquina C/Diputación",
+                "stop_id": "34cd3303-f1f0-4161-aa3a-96a6ad838e35"
+              },
+              {
+                "hora": "20:36",
+                "nombre_pdf": "Alcalá de Ebro. Marquesina.",
+                "stop_id": "67cfa379-2af0-4059-9057-bd7bb8930386"
+              },
+              {
+                "hora": "20:42",
+                "nombre_pdf": "Luceni. Plaza de España",
+                "stop_id": "b47be6a9-2afa-4a8f-b342-983e77f2eace"
+              },
+              {
+                "hora": "20:45",
+                "nombre_pdf": "Boquiñeni. Marquesina de la Concordia esquina C/Goya",
+                "stop_id": "e14857ce-998d-40f9-8b5b-ec16582cc9e3"
+              },
+              {
+                "hora": "20:53",
+                "nombre_pdf": "Pradilla de Ebro. Marquesina C/Costa",
+                "stop_id": "corr-t14-pradilla-costa"
+              },
+              {
+                "hora": "21:00",
+                "nombre_pdf": "Gallur. Marquesina",
+                "stop_id": "d79d9db5-5027-4f47-94fa-71fd3c9c6c0f"
+              },
+              {
+                "hora": "21:05",
+                "nombre_pdf": "Urbanización San Antonio",
+                "stop_id": "d77b8064-8c4a-4ec8-8770-24953308cec6"
+              },
+              {
+                "hora": "21:15",
+                "nombre_pdf": "Mallén",
+                "stop_id": "10b478e0-690d-4103-8e51-580041ac3a4a"
+              },
+              {
+                "hora": "21:25",
+                "nombre_pdf": "Cortes de Navarra. Acceso",
+                "stop_id": "535512dc-49d8-4ff3-a84b-02bfa87b3d42"
+              },
+              {
+                "hora": "21:30",
+                "nombre_pdf": "Novillas. Camino de Mallén",
+                "stop_id": "e169ea89-90a5-46b7-bf2e-03d751211fb4"
+              }
+            ]
+          }
+        ]
+      },
+      "T14-50": {
+        "viajes": [
+          {
+            "dias": [
+              "J"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "09:15",
+                "nombre_pdf": "Torres de Montecierzo",
+                "stop_id": "9ff21de1-27e6-45fe-8ec5-00bc299844b9"
+              },
+              {
+                "hora": "09:41",
+                "nombre_pdf": "Los Fayos. C/ Huerta del Duque",
+                "stop_id": "afab174e-5a09-45da-931a-e1512fad0244"
+              },
+              {
+                "hora": "09:43",
+                "nombre_pdf": "Torrellas",
+                "stop_id": "01c8e88a-6db6-4932-9a8e-0fbb648e1ed2"
+              },
+              {
+                "hora": "09:49",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "09:50",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "12:00",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "12:01",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "12:06",
+                "nombre_pdf": "Torrellas",
+                "stop_id": "01c8e88a-6db6-4932-9a8e-0fbb648e1ed2"
+              },
+              {
+                "hora": "12:08",
+                "nombre_pdf": "Los Fayos. C/ Huerta del Duque",
+                "stop_id": "afab174e-5a09-45da-931a-e1512fad0244"
+              },
+              {
+                "hora": "12:35",
+                "nombre_pdf": "Torres de Montecierzo",
+                "stop_id": "9ff21de1-27e6-45fe-8ec5-00bc299844b9"
+              }
+            ]
+          }
+        ]
+      },
+      "T14-51": {
+        "viajes": [
+          {
+            "dias": [
+              "J"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "07:40",
+                "nombre_pdf": "El Buste",
+                "stop_id": "aee4a99e-73f2-441a-95a1-58e0d7767b3b"
+              },
+              {
+                "hora": "07:54",
+                "nombre_pdf": "Cunchillos",
+                "stop_id": "68c5f0bb-1180-4fc4-9fb7-896cefaf3826"
+              },
+              {
+                "hora": "07:57",
+                "nombre_pdf": "Vierlas",
+                "stop_id": "c393c9fb-26f2-4bc4-9cbb-b223ab89453f"
+              },
+              {
+                "hora": "08:03",
+                "nombre_pdf": "Malón",
+                "stop_id": "532089aa-129c-43ef-b19b-4d93bfb538b9"
+              },
+              {
+                "hora": "08:07",
+                "nombre_pdf": "Novallas",
+                "stop_id": "df8ad4e6-d61b-45cb-a28a-62a0b06232fd"
+              },
+              {
+                "hora": "08:12",
+                "nombre_pdf": "Tórtoles",
+                "stop_id": "adc3e29b-85fc-4d9e-bf09-84687f33bacc"
+              },
+              {
+                "hora": "08:14",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "08:16",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "13:50",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "13:52",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "13:54",
+                "nombre_pdf": "Tórtoles",
+                "stop_id": "adc3e29b-85fc-4d9e-bf09-84687f33bacc"
+              },
+              {
+                "hora": "13:59",
+                "nombre_pdf": "Novallas",
+                "stop_id": "df8ad4e6-d61b-45cb-a28a-62a0b06232fd"
+              },
+              {
+                "hora": "14:05",
+                "nombre_pdf": "Malón",
+                "stop_id": "532089aa-129c-43ef-b19b-4d93bfb538b9"
+              },
+              {
+                "hora": "14:09",
+                "nombre_pdf": "Vierlas",
+                "stop_id": "c393c9fb-26f2-4bc4-9cbb-b223ab89453f"
+              },
+              {
+                "hora": "14:12",
+                "nombre_pdf": "Cunchillos",
+                "stop_id": "68c5f0bb-1180-4fc4-9fb7-896cefaf3826"
+              },
+              {
+                "hora": "14:26",
+                "nombre_pdf": "El Buste",
+                "stop_id": "aee4a99e-73f2-441a-95a1-58e0d7767b3b"
+              }
+            ]
+          }
+        ]
+      },
+      "T14-52": {
+        "viajes": [
+          {
+            "dias": [
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "07:15",
+                "nombre_pdf": "El Buste",
+                "stop_id": "aee4a99e-73f2-441a-95a1-58e0d7767b3b"
+              },
+              {
+                "hora": "07:29",
+                "nombre_pdf": "Santuario de Misericordia",
+                "stop_id": "33aff908-4c30-42f2-99cd-17fdc6ebd647"
+              },
+              {
+                "hora": "07:44",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "13:00",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "13:14",
+                "nombre_pdf": "Santuario de Misericordia",
+                "stop_id": "33aff908-4c30-42f2-99cd-17fdc6ebd647"
+              },
+              {
+                "hora": "13:29",
+                "nombre_pdf": "El Buste",
+                "stop_id": "aee4a99e-73f2-441a-95a1-58e0d7767b3b"
+              }
+            ]
+          }
+        ]
+      },
+      "T14-53": {
+        "viajes": [
+          {
+            "dias": [
+              "M"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "06:23",
+                "nombre_pdf": "Añón de Moncayo. Plaza de la Cochera",
+                "stop_id": "06916c57-cc6b-49c3-8e77-007d2a38674c"
+              },
+              {
+                "hora": "06:28",
+                "nombre_pdf": "Alcalá de Moncayo",
+                "stop_id": "e0b640cf-23c9-42a2-87d0-2fbee49299a6"
+              },
+              {
+                "hora": "06:34",
+                "nombre_pdf": "Veruela",
+                "stop_id": "ce8a47ad-9463-47d5-8cef-6cd7e37fae22"
+              },
+              {
+                "hora": "06:40",
+                "nombre_pdf": "Vera de Moncayo",
+                "stop_id": "3fb7df31-2764-453d-804f-09d1bfed95d1"
+              },
+              {
+                "hora": "06:43",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              },
+              {
+                "hora": "06:57",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "06:58",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "06:23",
+                "nombre_pdf": "Añón de Moncayo. Plaza de la Cochera",
+                "stop_id": "06916c57-cc6b-49c3-8e77-007d2a38674c"
+              },
+              {
+                "hora": "06:28",
+                "nombre_pdf": "Alcalá de Moncayo",
+                "stop_id": "e0b640cf-23c9-42a2-87d0-2fbee49299a6"
+              },
+              {
+                "hora": "06:34",
+                "nombre_pdf": "Veruela",
+                "stop_id": "ce8a47ad-9463-47d5-8cef-6cd7e37fae22"
+              },
+              {
+                "hora": "06:40",
+                "nombre_pdf": "Vera de Moncayo",
+                "stop_id": "3fb7df31-2764-453d-804f-09d1bfed95d1"
+              },
+              {
+                "hora": "06:43",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              },
+              {
+                "hora": "06:57",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "06:58",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "M"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "07:45",
+                "nombre_pdf": "Añón de Moncayo. Plaza de la Cochera",
+                "stop_id": "06916c57-cc6b-49c3-8e77-007d2a38674c"
+              },
+              {
+                "hora": "07:50",
+                "nombre_pdf": "Alcalá de Moncayo",
+                "stop_id": "e0b640cf-23c9-42a2-87d0-2fbee49299a6"
+              },
+              {
+                "hora": "07:56",
+                "nombre_pdf": "Veruela",
+                "stop_id": "ce8a47ad-9463-47d5-8cef-6cd7e37fae22"
+              },
+              {
+                "hora": "08:02",
+                "nombre_pdf": "Vera de Moncayo",
+                "stop_id": "3fb7df31-2764-453d-804f-09d1bfed95d1"
+              },
+              {
+                "hora": "08:05",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              },
+              {
+                "hora": "08:19",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "08:20",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "09:00",
+                "nombre_pdf": "Añón de Moncayo. Plaza de la Cochera",
+                "stop_id": "06916c57-cc6b-49c3-8e77-007d2a38674c"
+              },
+              {
+                "hora": "09:05",
+                "nombre_pdf": "Alcalá de Moncayo",
+                "stop_id": "e0b640cf-23c9-42a2-87d0-2fbee49299a6"
+              },
+              {
+                "hora": "09:11",
+                "nombre_pdf": "Veruela",
+                "stop_id": "ce8a47ad-9463-47d5-8cef-6cd7e37fae22"
+              },
+              {
+                "hora": "09:17",
+                "nombre_pdf": "Vera de Moncayo",
+                "stop_id": "3fb7df31-2764-453d-804f-09d1bfed95d1"
+              },
+              {
+                "hora": "09:20",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              },
+              {
+                "hora": "09:34",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "09:35",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "M"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "13:50",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "13:51",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "14:05",
+                "nombre_pdf": "Vera de Moncayo",
+                "stop_id": "3fb7df31-2764-453d-804f-09d1bfed95d1"
+              },
+              {
+                "hora": "14:09",
+                "nombre_pdf": "Veruela",
+                "stop_id": "ce8a47ad-9463-47d5-8cef-6cd7e37fae22"
+              },
+              {
+                "hora": "14:15",
+                "nombre_pdf": "Alcalá de Moncayo",
+                "stop_id": "e0b640cf-23c9-42a2-87d0-2fbee49299a6"
+              },
+              {
+                "hora": "14:25",
+                "nombre_pdf": "Añón de Moncayo. Plaza de la Cochera",
+                "stop_id": "06916c57-cc6b-49c3-8e77-007d2a38674c"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "13:50",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "13:51",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "14:05",
+                "nombre_pdf": "Vera de Moncayo",
+                "stop_id": "3fb7df31-2764-453d-804f-09d1bfed95d1"
+              },
+              {
+                "hora": "14:09",
+                "nombre_pdf": "Veruela",
+                "stop_id": "ce8a47ad-9463-47d5-8cef-6cd7e37fae22"
+              },
+              {
+                "hora": "14:15",
+                "nombre_pdf": "Alcalá de Moncayo",
+                "stop_id": "e0b640cf-23c9-42a2-87d0-2fbee49299a6"
+              },
+              {
+                "hora": "14:25",
+                "nombre_pdf": "Añón de Moncayo. Plaza de la Cochera",
+                "stop_id": "06916c57-cc6b-49c3-8e77-007d2a38674c"
+              }
+            ]
+          }
+        ]
+      },
+      "T14-54": {
+        "viajes": [
+          {
+            "dias": [
+              "L",
+              "V"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "06:28",
+                "nombre_pdf": "Talamantes. Carretera",
+                "stop_id": "a6803acf-81b9-4803-b9b1-ec3ae2b01985"
+              },
+              {
+                "hora": "06:44",
+                "nombre_pdf": "Ambel. Marquesina",
+                "stop_id": "5a633dc0-8945-4a44-a6c0-a5eb2ddca51e"
+              },
+              {
+                "hora": "06:48",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "06:53",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "06:55",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "L",
+              "V"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "17:34",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "17:36",
+                "nombre_pdf": "Maleján. N-122. Parada bus",
+                "stop_id": "d4e9a3f4-9331-4b35-a019-9b851ec2dd37"
+              },
+              {
+                "hora": "17:41",
+                "nombre_pdf": "Bulbuente. Parada bus N-122",
+                "stop_id": "f97a10ae-7e9c-4dad-b21c-f3e99224c7b2"
+              },
+              {
+                "hora": "17:45",
+                "nombre_pdf": "Ambel. Marquesina",
+                "stop_id": "5a633dc0-8945-4a44-a6c0-a5eb2ddca51e"
+              },
+              {
+                "hora": "18:01",
+                "nombre_pdf": "Talamantes. Carretera",
+                "stop_id": "a6803acf-81b9-4803-b9b1-ec3ae2b01985"
+              }
+            ]
+          }
+        ]
+      },
+      "T14-55": {
+        "viajes": [
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "07:35",
+                "nombre_pdf": "Tabuenca. C/Pedro Gómez Cuartero",
+                "stop_id": "4a41a42e-fc49-4428-a3c6-e600578106cc"
+              },
+              {
+                "hora": "07:46",
+                "nombre_pdf": "Fuendejalón. C/Mayor 68",
+                "stop_id": "c8c29e48-61c0-4b1d-9729-0f569efee546"
+              },
+              {
+                "hora": "07:50",
+                "nombre_pdf": "Pozuelo de Aragón. Carretera de Fuendejalón",
+                "stop_id": "9d068ed2-c6cb-4f7b-b5a3-800342939cdf"
+              },
+              {
+                "hora": "08:00",
+                "nombre_pdf": "Magallón. Parada bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "08:01",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "08:04",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "08:07",
+                "nombre_pdf": "Ainzón. Parada bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "08:10",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "14:30",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "14:32",
+                "nombre_pdf": "Ainzón. Parada bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "14:35",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "14:38",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "14:40",
+                "nombre_pdf": "Magallón. Parada bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "14:50",
+                "nombre_pdf": "Pozuelo de Aragón. Carretera de Fuendejalón",
+                "stop_id": "9d068ed2-c6cb-4f7b-b5a3-800342939cdf"
+              },
+              {
+                "hora": "14:54",
+                "nombre_pdf": "Fuendejalón. C/Mayor 68",
+                "stop_id": "c8c29e48-61c0-4b1d-9729-0f569efee546"
+              },
+              {
+                "hora": "15:05",
+                "nombre_pdf": "Tabuenca. C/Pedro Gómez Cuartero",
+                "stop_id": "4a41a42e-fc49-4428-a3c6-e600578106cc"
+              }
+            ]
+          }
+        ]
+      },
+      "T14-56": {
+        "viajes": [
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "07:10",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "07:13",
+                "nombre_pdf": "Ainzón. Parada bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "07:16",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "07:20",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "07:21",
+                "nombre_pdf": "Magallón. Parada bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "07:32",
+                "nombre_pdf": "Bisimbre",
+                "stop_id": "4260ff12-86ee-4018-9ccb-d0de31061fbb"
+              },
+              {
+                "hora": "07:33",
+                "nombre_pdf": "Agón",
+                "stop_id": "581a1e19-2bed-4dda-9ede-08aefaf3632a"
+              },
+              {
+                "hora": "07:35",
+                "nombre_pdf": "Fréscano",
+                "stop_id": "1f4147d9-3f95-48b2-bbec-4f70bde2110c"
+              },
+              {
+                "hora": "07:41",
+                "nombre_pdf": "Mallén",
+                "stop_id": "10b478e0-690d-4103-8e51-580041ac3a4a"
+              },
+              {
+                "hora": "07:47",
+                "nombre_pdf": "Cortes de Navarra. Acceso",
+                "stop_id": "535512dc-49d8-4ff3-a84b-02bfa87b3d42"
+              },
+              {
+                "hora": "07:55",
+                "nombre_pdf": "Novillas. Camino de Mallén",
+                "stop_id": "e169ea89-90a5-46b7-bf2e-03d751211fb4"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "08:10",
+                "nombre_pdf": "Novillas. Camino de Mallén",
+                "stop_id": "e169ea89-90a5-46b7-bf2e-03d751211fb4"
+              },
+              {
+                "hora": "08:15",
+                "nombre_pdf": "Cortes de Navarra. Acceso",
+                "stop_id": "535512dc-49d8-4ff3-a84b-02bfa87b3d42"
+              },
+              {
+                "hora": "08:24",
+                "nombre_pdf": "Mallén",
+                "stop_id": "10b478e0-690d-4103-8e51-580041ac3a4a"
+              },
+              {
+                "hora": "08:29",
+                "nombre_pdf": "Fréscano",
+                "stop_id": "1f4147d9-3f95-48b2-bbec-4f70bde2110c"
+              },
+              {
+                "hora": "08:32",
+                "nombre_pdf": "Agón",
+                "stop_id": "581a1e19-2bed-4dda-9ede-08aefaf3632a"
+              },
+              {
+                "hora": "08:33",
+                "nombre_pdf": "Bisimbre",
+                "stop_id": "4260ff12-86ee-4018-9ccb-d0de31061fbb"
+              },
+              {
+                "hora": "08:43",
+                "nombre_pdf": "Magallón. Parada bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "08:45",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "08:49",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "08:52",
+                "nombre_pdf": "Ainzón. Parada bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "08:55",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "12:45",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              },
+              {
+                "hora": "12:48",
+                "nombre_pdf": "Ainzón. Parada bus. A-1303",
+                "stop_id": "34995d88-ba2a-404c-9ee8-4f225a2b1af4"
+              },
+              {
+                "hora": "12:51",
+                "nombre_pdf": "Bureta. Parada bus",
+                "stop_id": "b1ef52be-aef1-4edf-9909-c42bbe309607"
+              },
+              {
+                "hora": "12:55",
+                "nombre_pdf": "Alberite de San Juan. Parada bus. A-121",
+                "stop_id": "22912da0-6ce8-486f-92cc-8ba1dc5dc578"
+              },
+              {
+                "hora": "12:56",
+                "nombre_pdf": "Magallón. Parada bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "13:07",
+                "nombre_pdf": "Bisimbre",
+                "stop_id": "4260ff12-86ee-4018-9ccb-d0de31061fbb"
+              },
+              {
+                "hora": "13:08",
+                "nombre_pdf": "Agón",
+                "stop_id": "581a1e19-2bed-4dda-9ede-08aefaf3632a"
+              },
+              {
+                "hora": "13:10",
+                "nombre_pdf": "Fréscano",
+                "stop_id": "1f4147d9-3f95-48b2-bbec-4f70bde2110c"
+              },
+              {
+                "hora": "13:16",
+                "nombre_pdf": "Mallén",
+                "stop_id": "10b478e0-690d-4103-8e51-580041ac3a4a"
+              },
+              {
+                "hora": "13:22",
+                "nombre_pdf": "Cortes de Navarra. Acceso",
+                "stop_id": "535512dc-49d8-4ff3-a84b-02bfa87b3d42"
+              },
+              {
+                "hora": "13:30",
+                "nombre_pdf": "Novillas. Camino de Mallén",
+                "stop_id": "e169ea89-90a5-46b7-bf2e-03d751211fb4"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "13:30",
+                "nombre_pdf": "Novillas. Camino de Mallén",
+                "stop_id": "e169ea89-90a5-46b7-bf2e-03d751211fb4"
+              },
+              {
+                "hora": "13:35",
+                "nombre_pdf": "Cortes de Navarra. Acceso",
+                "stop_id": "535512dc-49d8-4ff3-a84b-02bfa87b3d42"
+              },
+              {
+                "hora": "13:44",
+                "nombre_pdf": "Mallén",
+                "stop_id": "10b478e0-690d-4103-8e51-580041ac3a4a"
+              },
+              {
+                "hora": "13:49",
+                "nombre_pdf": "Fréscano",
+                "stop_id": "1f4147d9-3f95-48b2-bbec-4f70bde2110c"
+              },
+              {
+                "hora": "13:52",
+                "nombre_pdf": "Agón",
+                "stop_id": "581a1e19-2bed-4dda-9ede-08aefaf3632a"
+              },
+              {
+                "hora": "13:53",
+                "nombre_pdf": "Bisimbre",
+                "stop_id": "4260ff12-86ee-4018-9ccb-d0de31061fbb"
+              },
+              {
+                "hora": "14:03",
+                "nombre_pdf": "Magallón. Parada bus",
+                "stop_id": "3b294ada-3530-459a-855e-f66790b6ebe4"
+              },
+              {
+                "hora": "14:15",
+                "nombre_pdf": "Borja. Av. Jurançon",
+                "stop_id": "b3dae25e-287f-43ed-a52b-62bb3c9bad79"
+              }
+            ]
+          }
+        ]
+      },
+      "T14-57": {
+        "viajes": [
+          {
+            "dias": [
+              "X"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "08:40",
+                "nombre_pdf": "Boquiñeni. Marquesina de la Concordia esquina C/Goya",
+                "stop_id": "e14857ce-998d-40f9-8b5b-ec16582cc9e3"
+              },
+              {
+                "hora": "08:42",
+                "nombre_pdf": "Luceni. Plaza de España",
+                "stop_id": "b47be6a9-2afa-4a8f-b342-983e77f2eace"
+              },
+              {
+                "hora": "08:55",
+                "nombre_pdf": "Urbanización San Antonio",
+                "stop_id": "d77b8064-8c4a-4ec8-8770-24953308cec6"
+              },
+              {
+                "hora": "08:58",
+                "nombre_pdf": "Gallur. Marquesina",
+                "stop_id": "d79d9db5-5027-4f47-94fa-71fd3c9c6c0f"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "X"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "10:00",
+                "nombre_pdf": "Gallur. Marquesina",
+                "stop_id": "d79d9db5-5027-4f47-94fa-71fd3c9c6c0f"
+              },
+              {
+                "hora": "10:02",
+                "nombre_pdf": "Urbanización San Antonio",
+                "stop_id": "d77b8064-8c4a-4ec8-8770-24953308cec6"
+              },
+              {
+                "hora": "10:15",
+                "nombre_pdf": "Luceni. Plaza de España",
+                "stop_id": "b47be6a9-2afa-4a8f-b342-983e77f2eace"
+              },
+              {
+                "hora": "10:18",
+                "nombre_pdf": "Boquiñeni. Marquesina de la Concordia esquina C/Goya",
+                "stop_id": "e14857ce-998d-40f9-8b5b-ec16582cc9e3"
+              }
+            ]
+          }
+        ]
+      },
+      "T14-58": {
+        "viajes": [
+          {
+            "dias": [
+              "L",
+              "V"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "07:40",
+                "nombre_pdf": "Trasmoz",
+                "stop_id": "0420aa39-3969-4508-ae91-3c96889cecc2"
+              },
+              {
+                "hora": "07:45",
+                "nombre_pdf": "Litago",
+                "stop_id": "44b53eb9-869d-4d77-882b-141c1ac033ce"
+              },
+              {
+                "hora": "07:55",
+                "nombre_pdf": "Lituénigo. C/Horno",
+                "stop_id": "946c4450-92d1-4950-acba-03eca0badb0a"
+              },
+              {
+                "hora": "08:06",
+                "nombre_pdf": "San Martín de la Virgen de Moncayo",
+                "stop_id": "9bf9e252-b0b9-40f2-9217-e2ddc441073a"
+              },
+              {
+                "hora": "08:15",
+                "nombre_pdf": "Santa Cruz de Moncayo",
+                "stop_id": "9b2e589c-47b8-448d-bb0d-5f43c8ce81eb"
+              },
+              {
+                "hora": "08:24",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "08:26",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "L",
+              "V"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "14:20",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "14:22",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "14:28",
+                "nombre_pdf": "Santa Cruz de Moncayo",
+                "stop_id": "9b2e589c-47b8-448d-bb0d-5f43c8ce81eb"
+              },
+              {
+                "hora": "14:37",
+                "nombre_pdf": "San Martín de la Virgen de Moncayo",
+                "stop_id": "9bf9e252-b0b9-40f2-9217-e2ddc441073a"
+              },
+              {
+                "hora": "14:48",
+                "nombre_pdf": "Lituénigo. C/Horno",
+                "stop_id": "946c4450-92d1-4950-acba-03eca0badb0a"
+              },
+              {
+                "hora": "14:57",
+                "nombre_pdf": "Litago",
+                "stop_id": "44b53eb9-869d-4d77-882b-141c1ac033ce"
+              },
+              {
+                "hora": "15:06",
+                "nombre_pdf": "Trasmoz",
+                "stop_id": "0420aa39-3969-4508-ae91-3c96889cecc2"
+              }
+            ]
+          }
+        ]
+      },
+      "T14-59": {
+        "viajes": [
+          {
+            "dias": [
+              "L",
+              "V"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "08:10",
+                "nombre_pdf": "Grisel",
+                "stop_id": "becffac8-a616-422f-b9b9-570121e78aa5"
+              },
+              {
+                "hora": "08:17",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "08:19",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "L",
+              "V"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "14:30",
+                "nombre_pdf": "Tarazona. Estación de Autobuses",
+                "stop_id": "ec38688e-1814-4323-a1d9-1063e734143e"
+              },
+              {
+                "hora": "14:32",
+                "nombre_pdf": "Tarazona. Teresa Cajal",
+                "stop_id": "06af5ac6-b527-4997-9b4c-04ce0b9b1ec3"
+              },
+              {
+                "hora": "14:39",
+                "nombre_pdf": "Grisel",
+                "stop_id": "becffac8-a616-422f-b9b9-570121e78aa5"
+              }
+            ]
+          }
+        ]
+      },
+      "T14-60": {
+        "viajes": [
+          {
+            "dias": [
+              "DF"
+            ],
+            "direccion": 1,
+            "paradas": [
+              {
+                "hora": "17:05",
+                "nombre_pdf": "Santa Cruz de Moncayo",
+                "stop_id": "9b2e589c-47b8-448d-bb0d-5f43c8ce81eb"
+              },
+              {
+                "hora": "17:05",
+                "nombre_pdf": "San Martín de la Virgen Moncayo.",
+                "stop_id": "9bf9e252-b0b9-40f2-9217-e2ddc441073a"
+              },
+              {
+                "hora": "17:05",
+                "nombre_pdf": "Lituénigo. C/Horno.",
+                "stop_id": "946c4450-92d1-4950-acba-03eca0badb0a"
+              },
+              {
+                "hora": "17:05",
+                "nombre_pdf": "Litago",
+                "stop_id": "44b53eb9-869d-4d77-882b-141c1ac033ce"
+              },
+              {
+                "hora": "17:05",
+                "nombre_pdf": "Trasmoz",
+                "stop_id": "0420aa39-3969-4508-ae91-3c96889cecc2"
+              },
+              {
+                "hora": "17:05",
+                "nombre_pdf": "Añón de Moncayo. Plaza de la Cochera.",
+                "stop_id": "06916c57-cc6b-49c3-8e77-007d2a38674c"
+              },
+              {
+                "hora": "17:05",
+                "nombre_pdf": "Alcalá de Moncayo",
+                "stop_id": "e0b640cf-23c9-42a2-87d0-2fbee49299a6"
+              },
+              {
+                "hora": "17:05",
+                "nombre_pdf": "Veruela",
+                "stop_id": "ce8a47ad-9463-47d5-8cef-6cd7e37fae22"
+              },
+              {
+                "hora": "17:05",
+                "nombre_pdf": "Vera de Moncayo",
+                "stop_id": "3fb7df31-2764-453d-804f-09d1bfed95d1"
+              },
+              {
+                "hora": "18:05",
+                "nombre_pdf": "Empalme Vera de Moncayo",
+                "stop_id": "806d59be-4148-4f78-bc62-6f53b71927e8"
+              }
+            ]
+          },
+          {
+            "dias": [
+              "L",
+              "V"
+            ],
+            "direccion": 0,
+            "paradas": [
+              {
+                "hora": "20:30",
+                "nombre_pdf": "Vera de Moncayo",
+                "stop_id": "3fb7df31-2764-453d-804f-09d1bfed95d1"
+              },
+              {
+                "hora": "21:05",
+                "nombre_pdf": "Veruela",
+                "stop_id": "ce8a47ad-9463-47d5-8cef-6cd7e37fae22"
+              },
+              {
+                "hora": "21:05",
+                "nombre_pdf": "Alcalá de Moncayo",
+                "stop_id": "e0b640cf-23c9-42a2-87d0-2fbee49299a6"
+              },
+              {
+                "hora": "21:05",
+                "nombre_pdf": "Añón de Moncayo. Plaza de la Cochera",
+                "stop_id": "06916c57-cc6b-49c3-8e77-007d2a38674c"
+              },
+              {
+                "hora": "21:05",
+                "nombre_pdf": "Trasmoz",
+                "stop_id": "0420aa39-3969-4508-ae91-3c96889cecc2"
+              },
+              {
+                "hora": "21:05",
+                "nombre_pdf": "Litago",
+                "stop_id": "44b53eb9-869d-4d77-882b-141c1ac033ce"
+              },
+              {
+                "hora": "21:05",
+                "nombre_pdf": "Lituénigo. C/Horno",
+                "stop_id": "946c4450-92d1-4950-acba-03eca0badb0a"
+              },
+              {
+                "hora": "21:05",
+                "nombre_pdf": "San Martín de la Virgen de Moncayo",
+                "stop_id": "9bf9e252-b0b9-40f2-9217-e2ddc441073a"
+              },
+              {
+                "hora": "21:05",
+                "nombre_pdf": "Santa Cruz de Moncayo",
+                "stop_id": "9b2e589c-47b8-448d-bb0d-5f43c8ce81eb"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   "notas_reserva": {
     "T12": {
       "T12-53": "Reserva hasta las 13:00 h del miércoles anterior · Tels. 976 43 43 04 / 976 43 43 91 · tad@autobusescampodebelchite.es · Atención: L–V 09:00–13:00 y 15:30–19:30"
+    },
+    "T14": {
+      "T14-53": "La expedición con salida a las 6:23 desde Añón de Moncayo es un servicio a la demanda · Tel. 976 909 147 · Atención: L–V 9h–20h · Reservas con al menos 24h de antelación",
+      "T14-60": "Las reservas de plaza del transporte a la demanda de Domingos y Festivos deben hacerse antes del Jueves a las 20:00h, llamando al teléfono 976 909 147"
     }
   }
 }

@@ -41,6 +41,12 @@ CATALOGO_CONCESIONES: dict[str, dict[str, str]] = {
 # No se debe inferir disponibilidad RT de la mera existencia de un feed GTFS.
 CONCESIONES_CON_TIEMPO_REAL = frozenset({"T05"})
 
+# Concesiones revisadas contra sus horarios oficiales en PDF (o en servicio,
+# como T05, la de tiempo real): solo estas se pueden seleccionar en el menú
+# de inicio. Las demás quedan bloqueadas («En preparación») hasta que se
+# revisen; al revisar una concesión nueva basta con añadirla aquí.
+CONCESIONES_REVISADAS = frozenset({"T01", "T05", "T12", "T13", "T14"})
+
 # Coordenadas verificadas por el usuario para las dos paradas de la N-II.
 # Se aplican al cargar el mapa para que también sobrevivan a futuras
 # reimportaciones del GTFS mientras el proveedor mantenga mal sus coordenadas.
@@ -307,7 +313,9 @@ def construir_catalogo_publico(
             "horarios": bool(dataset.get("has_schedules")),
             "tiempo_real": bool(dataset.get("has_realtime")),
         }
-        disponible = funciones["paradas"]
+        disponible = (
+            codigo in CONCESIONES_REVISADAS and funciones["paradas"]
+        )
         if disponible:
             estado = (
                 "Paradas · horarios · seguimiento en tiempo real"
@@ -316,6 +324,8 @@ def construir_catalogo_publico(
                 if funciones["horarios"]
                 else "Paradas disponibles"
             )
+        elif codigo not in CONCESIONES_REVISADAS:
+            estado = "En preparación"
         else:
             estado = "Pendiente de incorporar datos GTFS"
         catalogo.append({

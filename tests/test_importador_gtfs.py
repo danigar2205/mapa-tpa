@@ -441,6 +441,36 @@ class ImportadorGTFSTests(unittest.TestCase):
             ("T12", "T12-53", 0, "08:30"): [(["J"], 2)],
             ("T12", "T12-53", 1, "14:00"): [(["J"], 2)],
             ("T12", "T12-56", 0, "19:45"): [(["J", "L", "M", "V", "X"], 2)],
+            # T14: últimas salidas LMXJV junto a columnas S/DF, la
+            # columna DF 14:45 de la T14-02 (el GTFS trae 15:00), los
+            # días LXV/V de la T14-04 (el GTFS trae J en su lugar y no
+            # tiene la vuelta de las 18:30 del viernes), las columnas
+            # M y J con la misma salida de la T14-53 y la T14-60.
+            ("T14", "T14-01", 0, "06:35"): [(["J", "L", "M", "V", "X"], 12)],
+            ("T14", "T14-01", 0, "18:45"): [(["J", "L", "M", "V", "X"], 8)],
+            ("T14", "T14-01", 0, "20:50"): [(["S"], 9)],
+            ("T14", "T14-01", 0, "18:15"): [(["DF"], 9)],
+            ("T14", "T14-01", 1, "20:30"): [(["J", "L", "M", "V", "X"], 8)],
+            ("T14", "T14-01", 1, "22:15"): [(["S"], 9)],
+            ("T14", "T14-01", 1, "19:45"): [(["DF"], 9)],
+            ("T14", "T14-02", 0, "14:45"): [(["DF"], 10)],
+            ("T14", "T14-02", 1, "09:15"): [(["DF"], 10)],
+            ("T14", "T14-04", 0, "07:15"): [
+                (["L", "V", "X"], 12),
+                (["S"], 12),
+            ],
+            ("T14", "T14-04", 1, "15:30"): [(["L", "X"], 12)],
+            ("T14", "T14-04", 1, "18:30"): [(["V"], 12)],
+            ("T14", "T14-05", 0, "09:00"): [(["J", "L", "M", "V", "X"], 14)],
+            ("T14", "T14-05", 0, "09:45"): [
+                (["DF"], 13),
+                (["S"], 13),
+            ],
+            ("T14", "T14-53", 0, "06:23"): [(["J"], 7), (["M"], 7)],
+            ("T14", "T14-53", 0, "09:00"): [(["J"], 7)],
+            ("T14", "T14-53", 1, "13:50"): [(["J"], 6), (["M"], 6)],
+            ("T14", "T14-60", 0, "20:30"): [(["L", "V"], 9)],
+            ("T14", "T14-60", 1, "17:05"): [(["DF"], 10)],
         }
         for (concesion, linea, direccion, hora), casos in esperados.items():
             viajes = [
@@ -513,6 +543,166 @@ class ImportadorGTFSTests(unittest.TestCase):
                         info.get("nota_reserva", ""), "",
                         info["short_name"],
                     )
+
+    def test_reimporta_t14_real_aplicando_correcciones_del_pdf(self):
+        # Reimportar la T14 desde el ZIP GTFS real con el registro
+        # duradero (data/correcciones_gtfs.json) reconstruye las 16
+        # rutas del PDF oficial (Horarios_T14.pdf, a 19 de octubre de
+        # 2026) con sus horas (el GTFS trae las intermedias
+        # interpoladas), marca las 5 líneas a la demanda con el
+        # teléfono 976 909 147 y añade la parada de Pradilla de Ebro
+        # (C/Costa), que no está en los viajes GTFS de la T14. Las 16
+        # rutas GTFS están en el PDF: ninguna se elimina. Si el ZIP
+        # real no está, se salta.
+        import shutil
+
+        repo = Path(__file__).resolve().parents[1]
+        zip_real = (
+            repo.parent / "user" / "files" /
+            "20261203_050107_AUTOBUSES_DEL_GOBIERNO_DE_ARAGON_0_746c.zip"
+        )
+        if not zip_real.is_file():
+            self.skipTest("ZIP GTFS real no disponible")
+        with tempfile.TemporaryDirectory() as temporal:
+            data_dir = Path(temporal) / "data"
+            data_dir.mkdir()
+            shutil.copy(
+                repo / "data" / "correcciones_gtfs.json",
+                data_dir / "correcciones_gtfs.json",
+            )
+            resumen = convertir_gtfs("T14", zip_real, data_dir)
+            t14 = cargar_datasets_gtfs(data_dir)["T14"]
+
+            self.assertEqual(resumen["rutas"], 16)
+            self.assertEqual(resumen["rutas_corregidas"], 16)
+            # 79 expediciones del PDF expandidas por día de servicio.
+            self.assertEqual(resumen["viajes"], 209)
+            self.assertEqual(resumen["rutas_eliminadas"], 0)
+            self.assertEqual(resumen["viajes_eliminados"], 0)
+            self.assertEqual(resumen["paradas_nuevas"], 1)
+            self.assertEqual(
+                {info["short_name"] for info in t14["map"]["routes"].values()},
+                {"T14-{:02d}".format(n) for n in (1, 2, 3, 4, 5)}
+                | {"T14-{}".format(n) for n in range(50, 61)},
+            )
+            # Demanda por línea entera con su teléfono; las demás
+            # líneas no son a la demanda.
+            for info in t14["map"]["routes"].values():
+                if info["short_name"] in (
+                    "T14-50", "T14-51", "T14-58", "T14-59", "T14-60",
+                ):
+                    self.assertTrue(info["a_demanda"], info["short_name"])
+                    self.assertEqual(
+                        info["telefono_reserva"], "976 909 147",
+                        info["short_name"],
+                    )
+                else:
+                    self.assertFalse(
+                        info.get("a_demanda", False), info["short_name"]
+                    )
+            # Notas exactas de reserva: la T14-53 solo tiene a la
+            # demanda la expedición de las 6:23 desde Añón, y la
+            # T14-60 exige reservar los DF antes del jueves 20:00.
+            ruta_53 = next(
+                info for info in t14["map"]["routes"].values()
+                if info["short_name"] == "T14-53"
+            )
+            self.assertIn("6:23", ruta_53["nota_reserva"])
+            self.assertIn("Añón de Moncayo", ruta_53["nota_reserva"])
+            self.assertIn("976 909 147", ruta_53["nota_reserva"])
+            ruta_60 = next(
+                info for info in t14["map"]["routes"].values()
+                if info["short_name"] == "T14-60"
+            )
+            self.assertIn("Jueves a las 20:00h", ruta_60["nota_reserva"])
+            self.assertIn("976 909 147", ruta_60["nota_reserva"])
+            for info in t14["map"]["routes"].values():
+                if info["short_name"] not in ("T14-53", "T14-60"):
+                    self.assertEqual(
+                        info.get("nota_reserva", ""), "",
+                        info["short_name"],
+                    )
+            # Parada nueva: Pradilla de Ebro (C/Costa) en la T14-05,
+            # con las horas del PDF (9:28 y 16:32 en la ida).
+            paradas_t14_05 = t14["map"]["stops"]["T14-05"]
+            pradilla = next(
+                p for p in paradas_t14_05
+                if p["id"] == "corr-t14-pradilla-costa"
+            )
+            self.assertEqual(
+                pradilla["name"], "Pradilla de Ebro. Marquesina C/Costa"
+            )
+            self.assertAlmostEqual(pradilla["lat"], 41.8616393)
+            self.assertAlmostEqual(pradilla["lon"], -1.2631579)
+            horas_pradilla = {
+                paso["departure_time"][:5]
+                for paso in t14["schedule"]["stop_times"]
+                if paso["stop_id"] == "corr-t14-pradilla-costa"
+                and paso["direction_id"] == "0"
+            }
+            self.assertEqual(horas_pradilla, {"09:28", "10:17", "16:32"})
+            # Las expediciones que solo existen en el GTFS (horas
+            # distintas a las del PDF) ya no se sirven; las del PDF sí.
+            salidas = {}
+            por_trip = {}
+            for paso in t14["schedule"]["stop_times"]:
+                por_trip.setdefault(paso["trip_id"], []).append(paso)
+            rutas_horario = t14["schedule"]["routes"]
+            for trip_id, pasos in por_trip.items():
+                primero = min(pasos, key=lambda p: int(p["stop_sequence"]))
+                nombre = rutas_horario[primero["route_id"]]["short_name"]
+                salidas.setdefault(
+                    (nombre, primero["direction_id"]), set()
+                ).add(primero["departure_time"][:5])
+            self.assertEqual(
+                salidas[("T14-02", "0")],
+                {"11:00", "14:00", "14:45", "20:50", "21:15"},
+            )
+            self.assertEqual(salidas[("T14-50", "0")], {"09:15"})
+            self.assertEqual(salidas[("T14-50", "1")], {"12:00"})
+            self.assertEqual(salidas[("T14-57", "0")], {"08:40"})
+            self.assertEqual(
+                salidas[("T14-04", "1")], {"15:30", "18:00", "18:30"}
+            )
+
+    def test_reimporta_t14_real_dias_t14_04_viernes_no_jueves(self):
+        # Regresión (diciembre 2026): el GTFS trae la T14-04 en jueves
+        # y no en viernes (ida 7:15 y vuelta 15:30), pero el PDF oficial
+        # dice LXV en la ida (lunes, miércoles y viernes) y V 18:30 en
+        # la vuelta. Tras la corrección, la ida de las 7:15 y la vuelta
+        # de las 18:30 salen el viernes 2026-12-11 y NO el jueves
+        # 2026-12-10. Si el ZIP real no está, se salta.
+        import shutil
+
+        repo = Path(__file__).resolve().parents[1]
+        zip_real = (
+            repo.parent / "user" / "files" /
+            "20261203_050107_AUTOBUSES_DEL_GOBIERNO_DE_ARAGON_0_746c.zip"
+        )
+        if not zip_real.is_file():
+            self.skipTest("ZIP GTFS real no disponible")
+        with tempfile.TemporaryDirectory() as temporal:
+            data_dir = Path(temporal) / "data"
+            data_dir.mkdir()
+            shutil.copy(
+                repo / "data" / "correcciones_gtfs.json",
+                data_dir / "correcciones_gtfs.json",
+            )
+            convertir_gtfs("T14", zip_real, data_dir)
+            t14 = cargar_datasets_gtfs(data_dir)["T14"]
+            horario = t14["schedule"]
+            for prefijo, hora in (
+                ("corr-T14-T14-04-0-000", "07:15"),
+                ("corr-T14-T14-04-1-004", "18:30"),
+            ):
+                activas_viernes = self._instancias_activas(
+                    horario, prefijo, hora, date(2026, 12, 11)
+                )
+                activas_jueves = self._instancias_activas(
+                    horario, prefijo, hora, date(2026, 12, 10)
+                )
+                self.assertTrue(activas_viernes, (prefijo, hora))
+                self.assertEqual(activas_jueves, [], (prefijo, hora))
 
 
 if __name__ == "__main__":

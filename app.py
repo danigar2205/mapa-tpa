@@ -1268,7 +1268,8 @@ def get_recorrido_linea(concesion, linea):
 
 @app.route('/api/concesiones')
 def get_concesiones():
-    """Catálogo público: activa solo concesiones que tengan datos estáticos cargados."""
+    """Catálogo público: activa solo las concesiones revisadas (ver
+    CONCESIONES_REVISADAS en gtfs_datasets.py) que tengan datos cargados."""
     return jsonify({"concesiones": construir_catalogo_publico(GTFS_DATASETS)})
 
 

@@ -9081,10 +9081,11 @@
           if (!configuracion) return;
           const subtitulo = boton.querySelector('.btn-subtitle');
 
-          // Todas las concesiones con datos GTFS estáticos se habilitan
-          // en el menú: paradas, líneas y horarios oficiales. El tiempo
-          // real solo existe en T05, y eso lo decide funciones.tiempo_real
-          // en cada vista (mapa, llegadas y flota), no este menú.
+          // Solo las concesiones revisadas (T01, T05, T12, T13 y T14)
+          // se habilitan en el menú: paradas, líneas y horarios
+          // oficiales. El tiempo real solo existe en T05, y eso lo
+          // decide funciones.tiempo_real en cada vista (mapa, llegadas
+          // y flota), no este menú.
           const disponible = !!configuracion.disponible;
           const estadoInterfaz = configuracion.estado || 'Disponible';
 
@@ -9094,8 +9095,8 @@
           else boton.setAttribute('aria-disabled', 'true');
           boton.classList.toggle('btn-deshabilitado', !disponible);
           boton.classList.toggle('is-available', disponible);
-          // El icono acompaña al estado: candado solo si la concesión no
-          // tiene datos; si está disponible, flecha como en T05.
+          // El icono acompaña al estado: candado si la concesión no está
+          // revisada; si está disponible, flecha como en T05.
           const iconoCandado = boton.querySelector('.concession-arrow i');
           if (iconoCandado) {
             iconoCandado.classList.toggle('fa-lock', !disponible);
@@ -9857,9 +9858,14 @@
       const telefono = String(datos.telefono_reserva || '');
       const hayDemanda = Boolean(datos.a_demanda) ||
         (datos.sentidos || []).some(s => (s.paradas || []).some(p => p.a_demanda));
+      // Una línea puede llevar solo una nota exacta de reserva sin ser
+      // a la demanda ni tener paradas a la demanda (p. ej. T14-53: solo
+      // la expedición de las 6:23 desde Añón de Moncayo): el aviso se
+      // muestra igualmente, con la nota tal cual.
+      const hayAvisoReserva = hayDemanda || String(datos.nota_reserva || '');
       if (aviso) {
-        aviso.hidden = !hayDemanda;
-        if (hayDemanda) {
+        aviso.hidden = !hayAvisoReserva;
+        if (hayAvisoReserva) {
           // Nota exacta de reserva de la línea cuando el PDF no usa el
           // aviso genérico (p. ej. T12-53: hasta las 13:00 h del
           // miércoles anterior); si no hay nota, el genérico de 24 h.
@@ -9867,7 +9873,9 @@
             ('Reserva con 24 h: ' + telefono);
           aviso.textContent = datos.a_demanda
             ? 'Línea a la demanda · ' + textoReserva
-            : 'Servicio a la demanda en algunas paradas · ' + textoReserva;
+            : hayDemanda
+              ? 'Servicio a la demanda en algunas paradas · ' + textoReserva
+              : textoReserva;
         }
       }
       if (sentidos) {
@@ -10517,6 +10525,13 @@
               primerItem.tramo_a_demanda.map(tramo =>
                 escaparHTML(textoTramoDemanda(tramo))
               ).join('; ') + ' · ' + escaparHTML(textoReserva) + '</div>';
+          } else if (primerItem.nota_reserva) {
+            // Línea con nota exacta de reserva pero sin demanda de línea
+            // ni de parada (p. ej. T14-53: solo la expedición de las
+            // 6:23 desde Añón de Moncayo): la nota dice a qué
+            // expedición se aplica.
+            notaDemanda = '<div class="stop-schedule-demanda">Aviso de reserva · ' +
+              escaparHTML(textoReserva) + '</div>';
           }
 
           return '<section class="stop-schedule-group">' +
