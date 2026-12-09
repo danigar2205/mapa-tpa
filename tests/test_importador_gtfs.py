@@ -253,9 +253,10 @@ class ImportadorGTFSTests(unittest.TestCase):
         # duradero (data/correcciones_gtfs.json) renombra la parada
         # "Vía Hispanidad, 80" (nombre GTFS que no existe) a
         # "Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad)", nombre
-        # del PDF oficial. Solo cambia el nombre: las coordenadas y
-        # los horarios (T13-01 ida 06:30 pasa a las 07:25) no se tocan.
-        # Si el ZIP real no está, se salta.
+        # del PDF oficial, y corrige sus coordenadas a 41.646449,
+        # -0.922940 (las del GTFS, 41.6474829, -0.9174902, tampoco
+        # eran correctas). Los horarios (T13-01 ida 06:30 pasa a las
+        # 07:25) no se tocan. Si el ZIP real no está, se salta.
         import shutil
 
         repo = Path(__file__).resolve().parents[1]
@@ -294,7 +295,7 @@ class ImportadorGTFSTests(unittest.TestCase):
             self.assertTrue(paradas_mapa)
             self.assertTrue(all(
                 (p["name"], p["lat"], p["lon"]) ==
-                (nombre, 41.6474829, -0.9174902)
+                (nombre, 41.646449, -0.92294)
                 for p in paradas_mapa
             ))
 

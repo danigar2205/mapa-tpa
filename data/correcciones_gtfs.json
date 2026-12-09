@@ -297,7 +297,13 @@
       "stop_id": "e57975a6-1f9f-429c-a6b0-e998dc9608da",
       "nombre": "Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad)",
       "nombre_anterior_gtfs": "Vía Hispanidad, 80",
-      "fuente": "Horarios oficiales T13 (Monbus): la parada no existe con el nombre del GTFS; el PDF la llama Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad). Solo cambia el nombre; coordenadas y horarios no se tocan. La parada de Enlaces es otra distinta y no se toca aquí."
+      "fuente": "Horarios oficiales T13 (Monbus): la parada no existe con el nombre del GTFS; el PDF la llama Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad). Sus coordenadas GTFS (41.6474829, -0.9174902) tampoco son correctas; la ubicación correcta es 41.646449, -0.922940. Los horarios no se tocan. La parada de Enlaces es otra distinta y no se toca aquí.",
+      "stop_lat": 41.646449,
+      "stop_lon": -0.92294,
+      "coordenadas_anteriores_gtfs": [
+        41.6474829,
+        -0.9174902
+      ]
     }
   ],
   "horarios": {

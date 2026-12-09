@@ -197,8 +197,9 @@ def aplicar_correcciones_gtfs(
     de 24 h (``notas_reserva``, p. ej. la T12-53). Los renombres de
     ``renombres_paradas`` corrigen nombres de parada del GTFS que no
     existen (p. ej. "Vía Hispanidad, 80", que el PDF oficial llama
-    "Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad)"): solo cambia el
-    nombre, las coordenadas y los horarios no se tocan.
+    "Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad)"): cambia el
+    nombre y, si el renombre trae coordenadas, también la ubicación;
+    los horarios no se tocan.
     Las rutas que no están en el PDF no se tocan, salvo las listadas en
     ``eliminadas``. Devuelve un resumen.
     """
@@ -241,13 +242,21 @@ def aplicar_correcciones_gtfs(
     # Renombres de paradas: el nombre del GTFS no existe como nombre de
     # parada y el PDF oficial usa otro. Solo cambia el nombre visible
     # (mapa, listado, horarios y popup); las coordenadas y los viajes
-    # no se tocan. Se aplica a cualquier concesión que use la parada.
+    # no se tocan, salvo que el renombre traiga stop_lat/stop_lon
+    # (p. ej. la parada de Vía Hispanidad, cuyas coordenadas GTFS
+    # tampoco son correctas). Se aplica a cualquier concesión que
+    # use la parada.
     renombradas = 0
     for renombre in correcciones.get("renombres_paradas") or []:
         stop_id = renombre.get("stop_id")
         nombre = str(renombre.get("nombre") or "").strip()
         if stop_id in paradas and nombre:
             paradas[stop_id]["name"] = nombre
+            lat = numero(str(renombre.get("stop_lat", "")))
+            lon = numero(str(renombre.get("stop_lon", "")))
+            if lat is not None and lon is not None:
+                paradas[stop_id]["lat"] = lat
+                paradas[stop_id]["lon"] = lon
             renombradas += 1
     if renombradas:
         vacio["paradas_renombradas"] = renombradas
