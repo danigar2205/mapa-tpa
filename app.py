@@ -1198,6 +1198,118 @@ def get_mapa_lineas(linea):
     })
 
 
+@app.route('/api/recorrido/<concesion>/<linea>')
+def get_recorrido_linea(concesion, linea):
+    """Recorrido ordenado de una línea, con las paradas a la demanda.
+
+    Vista de la línea: las paradas en el orden del recorrido (no
+    alfabético), por sentido, marcando las que son a la demanda
+    (línea entera o solo algunas paradas, según el PDF oficial) y el
+    teléfono de reserva. El orden se obtiene de los viajes del horario:
+    se parte del viaje más largo de cada sentido y se insertan las
+    paradas que solo aparecen en otros viajes (desvíos por variante,
+    p. ej. Moneva/Plenas en la T12-20) entre sus vecinas de ese viaje.
+    """
+    codigo = str(concesion or "").upper()
+    if codigo not in CATALOGO_CONCESIONES:
+        return jsonify({"error": "Concesión no reconocida"}), 404
+    dataset = obtener_dataset_gtfs(codigo)
+    mapa = dataset["map"]
+    horario = dataset["schedule"]
+    nombre_buscado = str(linea or "").upper()
+    info_ruta = None
+    route_id = None
+    for rid, info in mapa.get("routes", {}).items():
+        if str(info.get("short_name", "")).upper() == nombre_buscado:
+            info_ruta = info
+            route_id = rid
+            break
+    if info_ruta is None:
+        return jsonify({"error": "Línea no encontrada"}), 404
+
+    nombres = dict(dataset["lookup"].get("stops", {}) or {})
+    for paradas in mapa.get("stops", {}).values():
+        for parada in paradas:
+            sid = str(parada.get("id") or parada.get("stop_id") or "")
+            if sid and sid not in nombres:
+                nombres[sid] = parada.get("name", sid)
+
+    # Viajes agrupados por trip_id, con sus pasos en orden de secuencia.
+    viajes: dict[str, tuple[int, list[tuple[int, str]]]] = {}
+    for registro in horario.get("stop_times", []):
+        if registro.get("route_id") != route_id:
+            continue
+        try:
+            direccion = int(registro.get("direction_id"))
+            secuencia = int(registro.get("stop_sequence") or 0)
+        except (TypeError, ValueError):
+            continue
+        if direccion not in (0, 1):
+            continue
+        trip_id = str(registro.get("trip_id") or "")
+        stop_id = str(registro.get("stop_id") or "")
+        if not trip_id or not stop_id:
+            continue
+        viajes.setdefault(trip_id, (direccion, []))[1].append((secuencia, stop_id))
+
+    sentidos = []
+    for direccion in (0, 1):
+        listas = []
+        for _, (dir_viaje, pasos) in viajes.items():
+            if dir_viaje != direccion:
+                continue
+            pasos_ordenados = [sid for _, sid in sorted(pasos)]
+            if pasos_ordenados:
+                listas.append(pasos_ordenados)
+        if not listas:
+            continue
+        listas.sort(key=len, reverse=True)
+        orden = list(listas[0])
+        for lista in listas[1:]:
+            for sid in lista:
+                if sid in orden:
+                    continue
+                # Insertar entre sus vecinas de este viaje.
+                indice = lista.index(sid)
+                insertado = False
+                for siguiente in lista[indice + 1:]:
+                    if siguiente in orden:
+                        orden.insert(orden.index(siguiente), sid)
+                        insertado = True
+                        break
+                if insertado:
+                    continue
+                for anterior in reversed(lista[:indice]):
+                    if anterior in orden:
+                        orden.insert(orden.index(anterior) + 1, sid)
+                        insertado = True
+                        break
+                if not insertado:
+                    orden.append(sid)
+        sentidos.append({
+            "direccion": direccion,
+            "destino": nombres.get(orden[-1], orden[-1]) if orden else "",
+            "paradas": [
+                {
+                    "id": sid,
+                    "name": nombres.get(sid, sid),
+                    "a_demanda": parada_a_la_demanda(info_ruta, sid),
+                }
+                for sid in orden
+            ],
+        })
+
+    return jsonify({
+        "concesion": codigo,
+        "linea": info_ruta.get("short_name", nombre_buscado),
+        "long_name": info_ruta.get("long_name", ""),
+        "a_demanda": bool(info_ruta.get("a_demanda")),
+        "telefono_reserva": info_ruta.get("telefono_reserva", "") or "",
+        "paradas_a_demanda": list(info_ruta.get("a_demanda_paradas") or []),
+        "sentidos": sentidos,
+    })
+
+
 @app.route('/api/concesiones')
 def get_concesiones():
     """Catálogo público: activa solo concesiones que tengan datos estáticos cargados."""

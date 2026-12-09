@@ -1903,18 +1903,24 @@ class CapasMapaGTFSTests(unittest.TestCase):
             "T{:02d}".format(numero) for numero in range(6, 16)
         ]
         for codigo in codigos:
-            boton = html.split('data-concesion="' + codigo + '"', 1)[0].rsplit("<button", 1)[-1]
-            # El HTML estático arranca bloqueado hasta que el catálogo
-            # (/api/concesiones) lo habilita; sigue siendo enfocable
-            # (aria-disabled, no disabled) con el motivo visible.
-            self.assertIn('aria-disabled="true"', boton, codigo)
-            self.assertIn("btn-deshabilitado", boton, codigo)
+            posicion = html.index('data-concesion="' + codigo + '"')
+            boton = html[html.rfind("<button", 0, posicion):html.index("</button>", posicion)]
+            # Las 15 concesiones tienen datos GTFS y salen disponibles en
+            # el menú: sin candado (flecha, como T05), sin aria-disabled y
+            # con el estado visible "Disponible". El candado solo aparece
+            # si el catálogo (/api/concesiones) dice que una concesión no
+            # tiene datos, y el JS cambia el icono al habilitarla.
+            self.assertNotIn("btn-deshabilitado", boton, codigo)
+            self.assertNotIn('aria-disabled="true"', boton, codigo)
+            self.assertNotIn("fa-lock", boton, codigo)
+            self.assertNotIn("En preparación", boton, codigo)
+            self.assertIn("fa-arrow-right", boton, codigo)
+            self.assertIn("Disponible", boton, codigo)
 
-        boton_t05 = html.split('data-concesion="T05"', 1)[0].rsplit("<button", 1)[-1]
+        posicion_t05 = html.index('data-concesion="T05"')
+        boton_t05 = html[html.rfind("<button", 0, posicion_t05):html.index("</button>", posicion_t05)]
         self.assertNotIn("disabled", boton_t05)
         self.assertNotIn("btn-deshabilitado", boton_t05)
-        # A9/B15: el estado bloqueado se lee "En preparación" en texto visible.
-        self.assertIn("En preparación", html)
 
         # El catálogo dinámico habilita cualquier concesión con datos
         # GTFS, no solo T05: paradas y horarios oficiales en las 15, y
@@ -1922,6 +1928,13 @@ class CapasMapaGTFSTests(unittest.TestCase):
         self.assertNotIn("codigo === 'T05' && !!configuracion.disponible", html)
         self.assertIn("const disponible = !!configuracion.disponible;", html)
         self.assertIn("const estadoInterfaz = configuracion.estado || 'Disponible';", html)
+        # Al habilitar, el JS quita el candado y pone la flecha; al
+        # deshabilitar, vuelve el candado.
+        self.assertIn("iconoCandado.classList.toggle('fa-lock', !disponible);", html)
+        self.assertIn("iconoCandado.classList.toggle('fa-arrow-right', disponible);", html)
+        # Si el catálogo falla, solo T05 queda disponible y el resto
+        # vuelve a mostrar el candado.
+        self.assertIn("icono.classList.toggle('fa-lock', !esT05);", html)
 
     def test_concesiones_sin_tiempo_real_muestran_paradas_y_horarios(self):
         # Las 14 concesiones sin feed en tiempo real ofrecen mapa y
@@ -2521,7 +2534,11 @@ class CorreccionesPdfT01T13Tests(unittest.TestCase):
         self.assertIn("T13-56", correcciones["horarios"]["T13"])
         # Rutas del GTFS que no están en el PDF oficial: eliminadas.
         self.assertEqual(
-            correcciones["eliminadas"], {"T13": ["T13-25", "T13-59"]}
+            correcciones["eliminadas"],
+            {
+                "T12": ["T12-04", "T12-21", "T12-22", "T12-52", "T12-54", "T12-55"],
+                "T13": ["T13-25", "T13-59"],
+            },
         )
         # Demanda por parada de la T13: 21 líneas y 80 pares (línea, parada).
         demanda_paradas = correcciones["a_demanda_paradas"]["T13"]
@@ -2752,3 +2769,471 @@ class CorreccionesPdfT01T13Tests(unittest.TestCase):
         self.assertIn("· algunas paradas a la demanda", html)
         self.assertIn("paradas_a_demanda", html)
         self.assertIn("grupo.items[0]?.a_demanda", html)
+
+
+class CorreccionesPdfT12Tests(unittest.TestCase):
+    """Horarios oficiales en PDF de la T12 (6 de noviembre de 2026).
+
+    Las correcciones viven en data/correcciones_gtfs.json y las aplica
+    scripts/importar_gtfs.py al regenerar los .b64; el PDF oficial manda
+    sobre el GTFS. Las horas citadas son las del PDF (páginas 2-14).
+    El PDF no tiene capa de texto: se extrajo por OCR y se verificó
+    página a página; los puntos de color, con PyMuPDF.
+    """
+
+    def setUp(self):
+        self.client = app.test_client()
+
+    def _horario(self, codigo):
+        return GTFS_DATASETS[codigo]["schedule"]
+
+    def _etiquetas(self, codigo):
+        horario = self._horario(codigo)
+        calendario = [
+            {"service_id": sid, **servicio}
+            for sid, servicio in horario["services"].items()
+        ]
+        excepciones = [
+            {
+                "service_id": e["service_id"],
+                "date": e["date"],
+                "exception_type": e["exception_type"],
+            }
+            for e in horario["exceptions"]
+        ]
+        return etiquetas_de_servicio(calendario, excepciones)
+
+    def _viajes_ruta(self, codigo, short, direction_id=None, etiqueta=None):
+        horario = self._horario(codigo)
+        route_id = next(
+            rid
+            for rid, info in horario["routes"].items()
+            if info["short_name"] == short
+        )
+        service_ids = None
+        if etiqueta:
+            etiquetas = self._etiquetas(codigo)
+            service_ids = {
+                sid for sid, lab in etiquetas.items() if lab == etiqueta
+            }
+        viajes = {}
+        for registro in horario["stop_times"]:
+            if registro["route_id"] != route_id:
+                continue
+            if service_ids is not None and registro["service_id"] not in service_ids:
+                continue
+            if direction_id is not None and str(
+                registro.get("direction_id")
+            ) != str(direction_id):
+                continue
+            viajes.setdefault(registro["trip_id"], []).append(registro)
+        resultado = []
+        for pasos in viajes.values():
+            pasos.sort(key=lambda r: int(r.get("stop_sequence") or 0))
+            resultado.append(pasos)
+        nombres = GTFS_DATASETS[codigo]["lookup"]["stops"]
+        return resultado, nombres
+
+    def _horas(self, pasos, nombres):
+        return [
+            (
+                " ".join((nombres.get(p["stop_id"]) or "").split()),
+                p["departure_time"],
+            )
+            for p in pasos
+        ]
+
+    def _viaje_por_salida(self, codigo, short, direction_id, etiqueta, salida):
+        viajes, nombres = self._viajes_ruta(
+            codigo, short, direction_id=direction_id, etiqueta=etiqueta
+        )
+        for pasos in viajes:
+            if pasos and pasos[0]["departure_time"] == salida:
+                return pasos, nombres
+        self.fail(
+            f"No hay viaje {short} dir {direction_id} {etiqueta} "
+            f"con salida {salida}"
+        )
+
+    # ---- Rutas reconstruidas desde el PDF ----
+
+    def test_t12_01_horas_intermedias_son_las_del_pdf(self):
+        # Ida LMXJV 6:45 Utrillas - Zaragoza (PDF, pág. 2): el GTFS
+        # interpolaba las intermedias (Montalbán 06:51, Lécera 07:45,
+        # Belchite 07:59); el PDF dice 06:50, 07:39 y 07:52.
+        pasos, lookup = self._viaje_por_salida(
+            "T12", "T12-01", "0", "L", "06:45:00"
+        )
+        self.assertEqual(
+            self._horas(pasos, lookup),
+            [
+                ("Utrillas. C/ San Vicente de Paul", "06:45:00"),
+                ("Montalbán", "06:50:00"),
+                ("Armillas. Cruce", "06:59:00"),
+                ("La Hoz de la Vieja", "07:05:00"),
+                ("Cortes de Aragón. Carretera A-2514", "07:11:00"),
+                ("Muniesa. Marquesina C/Los Muros 35", "07:18:00"),
+                ("Lécera", "07:39:00"),
+                ("Belchite. Marquesinas", "07:52:00"),
+                ("Belchite C/Mayor 78", "07:52:00"),
+                ("El Burgo de Ebro. Avda. Ramón y Cajal, 58", "08:26:00"),
+                ("Cartuja Baja", "08:34:00"),
+                ("Av. Cesáreo Alierta, 95", "08:43:00"),
+                ("Av. Cesáreo Alierta, 15", "08:45:00"),
+                ("Zaragoza. Estación Intermodal", "08:55:00"),
+            ],
+        )
+
+    def test_t12_02_cambia_el_orden_en_la_expedicion_de_las_11_45(self):
+        # Ida LMXJV 11:45 Lécera - Zaragoza (PDF, pág. 4): la nota (*)
+        # dice que en esta expedición cambia el orden de tránsito de
+        # Belchite y Codo: Belchite 78 a las 11:55, Belchite 18 a las
+        # 11:56 y Codo a las 12:02. El GTFS ponía Codo antes.
+        pasos, lookup = self._viaje_por_salida(
+            "T12", "T12-02", "0", "L", "11:45:00"
+        )
+        self.assertEqual(
+            self._horas(pasos, lookup),
+            [
+                ("Lécera", "11:45:00"),
+                ("Belchite C/Mayor 78", "11:55:00"),
+                ("Belchite. Marquesinas", "11:56:00"),
+                ("Codo. Marquesina", "12:02:00"),
+                ("El Burgo de Ebro. Avda. Ramón y Cajal, 58", "12:25:00"),
+                ("Cartuja Baja", "12:32:00"),
+                ("Av. Cesáreo Alierta, 95", "12:40:00"),
+                ("Av. Cesáreo Alierta, 15", "12:43:00"),
+                ("Zaragoza. Estación Intermodal", "13:00:00"),
+            ],
+        )
+        # La parada del IES (**) solo se sirve en la expedición de las
+        # 7:45 (8:15) y en la vuelta de las 13:20 (14:15): días lectivos.
+        pasos, lookup = self._viaje_por_salida(
+            "T12", "T12-02", "0", "L", "07:45:00"
+        )
+        horas = dict(self._horas(pasos, lookup))
+        self.assertEqual(
+            horas["Belchite. C/ Mayor, 134 (IES Benjamín Jarnés)"], "08:15:00"
+        )
+        pasos, lookup = self._viaje_por_salida(
+            "T12", "T12-02", "1", "L", "13:20:00"
+        )
+        horas = dict(self._horas(pasos, lookup))
+        self.assertEqual(
+            horas["Belchite. C/ Mayor, 134 (IES Benjamín Jarnés)"], "14:15:00"
+        )
+
+    def test_t12_20_desvios_por_moneva_y_por_plenas_segun_el_dia(self):
+        # La tabla T12-20 (PDF, pág. 8) funde en una sola línea los
+        # desvíos: el lunes la expedición de las 6:45 pasa por Plenas
+        # (7:15); L/X/V la de las 14:00 pasa por Moneva (14:27) y M/J
+        # por Plenas (14:30). El GTFS los tenía en rutas separadas
+        # (T12-21/T12-22) y con las horas interpoladas.
+        pasos, lookup = self._viaje_por_salida(
+            "T12", "T12-20", "0", "L", "06:45:00"
+        )
+        horas = dict(self._horas(pasos, lookup))
+        self.assertEqual(horas["Plenas. Marquesina carretera de entrada"], "07:15:00")
+        self.assertNotIn("Moneva. C/ Tablao", horas)
+        pasos, lookup = self._viaje_por_salida(
+            "T12", "T12-20", "0", "X", "14:00:00"
+        )
+        horas = dict(self._horas(pasos, lookup))
+        self.assertEqual(horas["Moneva. C/ Tablao"], "14:27:00")
+        self.assertNotIn("Plenas. Marquesina carretera de entrada", horas)
+        pasos, lookup = self._viaje_por_salida(
+            "T12", "T12-20", "0", "J", "14:00:00"
+        )
+        horas = dict(self._horas(pasos, lookup))
+        self.assertEqual(horas["Plenas. Marquesina carretera de entrada"], "14:30:00")
+        self.assertNotIn("Moneva. C/ Tablao", horas)
+
+    def test_t12_51_fusiona_las_variantes_del_gtfs(self):
+        # Fuendetodos - Zaragoza (PDF, pág. 10) es una sola línea: el
+        # GTFS la partía en T12-52 (LMXJV), T12-54 (mañana, con IES) y
+        # T12-55 (SDF). Las SDF salen de Azuara (8:15), no de Fuendetodos.
+        pasos, lookup = self._viaje_por_salida(
+            "T12", "T12-51", "0", "S", "08:15:00"
+        )
+        horas = self._horas(pasos, lookup)
+        self.assertEqual(horas[0], ("Azuara. Marquesina Ctra. Zaragoza (El Portal)", "08:15:00"))
+        self.assertEqual(horas[-1], ("Zaragoza. Estación Intermodal", "09:45:00"))
+        self.assertNotIn("Fuendetodos", dict(horas))
+        # La LMXJV de las 7:25 sí sale de Fuendetodos y para en el IES.
+        pasos, lookup = self._viaje_por_salida(
+            "T12", "T12-51", "0", "L", "07:25:00"
+        )
+        horas = dict(self._horas(pasos, lookup))
+        self.assertEqual(horas["Fuendetodos"], "07:25:00")
+        self.assertEqual(
+            horas["Belchite. C/ Mayor, 134 (IES Benjamín Jarnés)"], "08:14:00"
+        )
+
+    def test_t12_53_y_t12_56_rutas_del_pdf(self):
+        # T12-53 Blesa - Muniesa (PDF, pág. 12): solo los jueves, ida
+        # 8:30 y vuelta 14:00. T12-56 Belchite - Codo (PDF, pág. 14):
+        # solo ida LMXJV 19:45, con vehículo VTC; no existía en el GTFS.
+        pasos, lookup = self._viaje_por_salida(
+            "T12", "T12-53", "0", "J", "08:30:00"
+        )
+        self.assertEqual(
+            self._horas(pasos, lookup),
+            [
+                ("Blesa", "08:30:00"),
+                ("Muniesa. Marquesina C/Los Muros 35", "08:39:00"),
+            ],
+        )
+        pasos, lookup = self._viaje_por_salida(
+            "T12", "T12-53", "1", "J", "14:00:00"
+        )
+        self.assertEqual(
+            self._horas(pasos, lookup),
+            [
+                ("Muniesa. Marquesina C/Los Muros 35", "14:00:00"),
+                ("Blesa", "14:09:00"),
+            ],
+        )
+        pasos, lookup = self._viaje_por_salida(
+            "T12", "T12-56", "0", "L", "19:45:00"
+        )
+        self.assertEqual(
+            self._horas(pasos, lookup),
+            [
+                ("Belchite. Marquesinas", "19:45:00"),
+                ("Codo. Marquesina", "20:00:00"),
+            ],
+        )
+        # Todos los viajes de T12-51 y T12-56 son los reconstruidos
+        # desde el PDF (no quedan viajes GTFS con sus horas viejas).
+        horario = self._horario("T12")
+        for short in ("T12-51", "T12-56"):
+            route_id = next(
+                rid
+                for rid, info in horario["routes"].items()
+                if info["short_name"] == short
+            )
+            viajes = {
+                r["trip_id"] for r in horario["stop_times"]
+                if r["route_id"] == route_id
+            }
+            self.assertTrue(viajes, short)
+            self.assertTrue(all(t.startswith("corr-") for t in viajes), short)
+
+    # ---- Rutas eliminadas: no están en el PDF ----
+
+    def test_rutas_sin_pdf_eliminadas_de_la_t12(self):
+        # El GTFS partía el servicio en rutas que el PDF no recoge como
+        # líneas propias: T12-04 (Lécera, duplicado de T12-02 con IES),
+        # T12-21/T12-22 (variantes de Muniesa, fundidas en T12-20) y
+        # T12-52/T12-54/T12-55 (variantes de Fuendetodos, fundidas en
+        # T12-51). Quedan registradas en correcciones_gtfs.json.
+        horario = self._horario("T12")
+        rutas = {info["short_name"] for info in horario["routes"].values()}
+        self.assertEqual(
+            rutas,
+            {"T12-01", "T12-02", "T12-03", "T12-20", "T12-51", "T12-53", "T12-56"},
+        )
+        self.assertFalse([
+            r for r in horario["stop_times"]
+            if r.get("route_id") not in horario["routes"]
+        ])
+        datos = self.client.get("/api/mapa/t12").get_json()
+        rutas_api = {r["short_name"]: r for r in datos["routes"]}
+        self.assertEqual(set(rutas_api), rutas)
+        for eliminada in ("T12-04", "T12-21", "T12-22", "T12-52", "T12-54", "T12-55"):
+            self.assertNotIn(eliminada, rutas_api)
+        # Moneva y Plenas siguen, pero solo por la T12-20 del PDF.
+        for nombre in ("Moneva. C/ Tablao", "Plenas. Marquesina carretera de entrada"):
+            paradas = [p for p in datos["stops"] if p["name"] == nombre]
+            self.assertEqual(len(paradas), 1, nombre)
+            self.assertEqual(paradas[0]["lineas"], ["T12-20"], nombre)
+        # Blesa la sirven la T12-20 y la T12-53.
+        blesa = [p for p in datos["stops"] if p["name"] == "Blesa"]
+        self.assertEqual(len(blesa), 1)
+        self.assertEqual(blesa[0]["lineas"], ["T12-20", "T12-53"])
+
+    # ---- Servicio a la demanda ----
+
+    def test_registro_de_correcciones_cubre_la_t12(self):
+        import json
+
+        with open("data/correcciones_gtfs.json", encoding="utf-8") as fichero:
+            correcciones = json.load(fichero)
+        self.assertEqual(
+            sorted(correcciones["horarios"]["T12"]),
+            ["T12-01", "T12-02", "T12-03", "T12-20", "T12-51", "T12-53", "T12-56"],
+        )
+        self.assertEqual(
+            correcciones["eliminadas"]["T12"],
+            ["T12-04", "T12-21", "T12-22", "T12-52", "T12-54", "T12-55"],
+        )
+        self.assertEqual(correcciones["telefonos_demanda"]["T12"], "976 43 43 04")
+        self.assertEqual(
+            correcciones["fuentes"]["T12"]["titulo"],
+            "Horarios oficiales a 6 de noviembre de 2026",
+        )
+        # Demanda por parada: solo Blesa en la T12-53 (punto rojo en la
+        # tabla Blesa - Muniesa; la vuelta y el resto, amarillos).
+        self.assertEqual(
+            correcciones["a_demanda_paradas"]["T12"],
+            {"T12-53": ["7b38f4ef-3681-46bb-b54f-cfa6259869e2"]},
+        )
+        self.assertNotIn("T12", correcciones["a_demanda"])
+
+    def test_lineas_a_la_demanda_t12_en_api_mapa(self):
+        datos = self.client.get("/api/mapa/t12").get_json()
+        rutas = {r["short_name"]: r for r in datos["routes"]}
+        # Ninguna línea de la T12 es a la demanda entera.
+        self.assertFalse(any(r["a_demanda"] for r in rutas.values()))
+        self.assertEqual(
+            rutas["T12-53"]["paradas_a_demanda"],
+            ["7b38f4ef-3681-46bb-b54f-cfa6259869e2"],  # Blesa
+        )
+        self.assertEqual(rutas["T12-53"]["telefono_reserva"], "976 43 43 04")
+        for short in ("T12-01", "T12-02", "T12-03", "T12-20", "T12-51", "T12-56"):
+            self.assertEqual(rutas[short]["paradas_a_demanda"], [], short)
+            self.assertEqual(rutas[short]["telefono_reserva"], "", short)
+
+    def test_horarios_parada_demanda_por_parada_t12_53(self):
+        # Blesa tiene el punto rojo en la T12-53 (a la demanda) y
+        # Muniesa no: el flag depende de la parada, no de la línea.
+        # La T12-53 solo circula los jueves: se busca el primer jueves
+        # con servicio dentro de la vigencia del GTFS.
+        blesa_id = "7b38f4ef-3681-46bb-b54f-cfa6259869e2"
+        muniesa_id = "a2beda4c-a111-48f0-840c-527a9ca63f4f"
+        fecha = date.today() + timedelta(days=1)
+        while fecha <= date(2026, 12, 24):
+            respuesta = self.client.get(
+                "/api/paradas/" + blesa_id +
+                "/horarios?concesion=T12&fecha=" + fecha.isoformat()
+            )
+            self.assertEqual(respuesta.status_code, 200)
+            blesa = [
+                h for h in respuesta.get_json()["horarios"]
+                if h["linea"] == "T12-53"
+            ]
+            if blesa:
+                break
+            fecha += timedelta(days=1)
+        self.assertTrue(blesa)
+        self.assertTrue(all(h["a_demanda"] for h in blesa))
+        self.assertTrue(all(
+            h["telefono_reserva"] == "976 43 43 04" for h in blesa
+        ))
+        respuesta = self.client.get(
+            "/api/paradas/" + muniesa_id +
+            "/horarios?concesion=T12&fecha=" + fecha.isoformat()
+        )
+        self.assertEqual(respuesta.status_code, 200)
+        muniesa = [
+            h for h in respuesta.get_json()["horarios"]
+            if h["linea"] == "T12-53"
+        ]
+        self.assertTrue(muniesa)
+        self.assertFalse(any(h["a_demanda"] for h in muniesa))
+
+
+class RecorridoLineaTests(unittest.TestCase):
+    """Vista de la línea: recorrido ordenado con el tramo a la demanda.
+
+    /api/recorrido sirve las paradas en el orden del itinerario (no
+    alfabético), por sentido, con el flag a la demanda por parada y el
+    teléfono de reserva; la interfaz lo muestra cuando hay una sola
+    línea activa, marcando el tramo parada a parada.
+    """
+
+    def setUp(self):
+        self.client = app.test_client()
+
+    def test_recorrido_t13_07_muestra_tramo_a_la_demanda_en_orden(self):
+        datos = self.client.get("/api/recorrido/t13/T13-07").get_json()
+        self.assertEqual(datos["linea"], "T13-07")
+        self.assertFalse(datos["a_demanda"])
+        self.assertEqual(datos["telefono_reserva"], "976 21 93 20")
+        ida = next(s for s in datos["sentidos"] if s["direccion"] == 0)
+        self.assertEqual(ida["destino"], "Zaragoza.  Estación Intermodal")
+        nombres = [p["name"] for p in ida["paradas"]]
+        self.assertEqual(
+            nombres[:4],
+            [
+                "Purujosa",
+                "Calcena. A-2302 P.K. 63",
+                "Trasobares. Parada bus A-2302",
+                "Tierga. A-2302 P.K. 47+500",
+            ],
+        )
+        # El tramo a la demanda son las 4 primeras paradas; el resto no.
+        self.assertEqual(
+            [p["a_demanda"] for p in ida["paradas"]],
+            [True, True, True, True] + [False] * 9,
+        )
+        self.assertEqual(nombres[4], "Mesones de Isuela. A-2302 P.K. 57")
+        # En la vuelta, el mismo tramo queda al final, en orden inverso.
+        vuelta = next(s for s in datos["sentidos"] if s["direccion"] == 1)
+        self.assertEqual(vuelta["destino"], "Purujosa")
+        self.assertEqual(
+            [p["a_demanda"] for p in vuelta["paradas"]],
+            [False] * 9 + [True, True, True, True],
+        )
+        self.assertEqual(
+            [p["name"] for p in vuelta["paradas"]][-4:],
+            [
+                "Tierga. A-2302 P.K. 47+500",
+                "Trasobares. Parada bus A-2302",
+                "Calcena. A-2302 P.K. 63",
+                "Purujosa",
+            ],
+        )
+
+    def test_recorrido_t12_53_solo_blesa_a_la_demanda(self):
+        datos = self.client.get("/api/recorrido/t12/T12-53").get_json()
+        self.assertEqual(datos["linea"], "T12-53")
+        self.assertFalse(datos["a_demanda"])
+        self.assertEqual(datos["telefono_reserva"], "976 43 43 04")
+        ida = next(s for s in datos["sentidos"] if s["direccion"] == 0)
+        self.assertEqual(
+            [(p["name"], p["a_demanda"]) for p in ida["paradas"]],
+            [
+                ("Blesa", True),
+                ("Muniesa.  Marquesina C/Los Muros 35", False),
+            ],
+        )
+        vuelta = next(s for s in datos["sentidos"] if s["direccion"] == 1)
+        self.assertEqual(
+            [(p["name"], p["a_demanda"]) for p in vuelta["paradas"]],
+            [
+                ("Muniesa.  Marquesina C/Los Muros 35", False),
+                ("Blesa", True),
+            ],
+        )
+
+    def test_recorrido_t01_12_linea_entera_a_la_demanda(self):
+        datos = self.client.get("/api/recorrido/t01/T01-12").get_json()
+        self.assertTrue(datos["a_demanda"])
+        self.assertEqual(datos["telefono_reserva"], "607.361.730")
+        for sentido in datos["sentidos"]:
+            self.assertTrue(sentido["paradas"])
+            self.assertTrue(all(p["a_demanda"] for p in sentido["paradas"]))
+
+    def test_recorrido_linea_o_concesion_desconocida_404(self):
+        self.assertEqual(
+            self.client.get("/api/recorrido/t13/T13-99").status_code, 404
+        )
+        self.assertEqual(
+            self.client.get("/api/recorrido/t99/T13-07").status_code, 404
+        )
+
+    def test_interfaz_muestra_recorrido_y_marca_demanda_en_mapa(self):
+        html = self.client.get("/").get_data(as_text=True)
+        # Panel del recorrido, visible con una sola línea activa.
+        self.assertIn('id="recorrido-linea"', html)
+        self.assertIn("actualizarRecorridoLinea", html)
+        self.assertIn("mostrarRecorridoLinea", html)
+        self.assertIn("'/api/recorrido/'", html)
+        # El tramo a la demanda se marca parada a parada y se nombra.
+        self.assertIn("Tramo a la demanda", html)
+        self.assertIn("recorrido-marca-demanda", html)
+        self.assertIn("recorrido-parada-demanda", html)
+        # Las paradas a la demanda también se marcan en rojo en el mapa.
+        self.assertIn("paradasADemanda", html)
+        self.assertIn("Parada a la demanda", html)

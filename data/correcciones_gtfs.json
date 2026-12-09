@@ -1,6 +1,6 @@
 {
  "version": 1,
- "descripcion": "Horarios oficiales en PDF frente al GTFS 2026-12-03. En caso de discrepancia manda el PDF oficial. T13-25 y T13-59 no estan en el PDF oficial y se eliminan (eliminadas). En la T01 la demanda es por linea (a_demanda). En la T13 la demanda es por parada: solo son a la demanda las paradas con punto rojo en el esquema del PDF (a_demanda_paradas); ninguna linea T13 es a la demanda entera.",
+ "descripcion": "Horarios oficiales en PDF frente al GTFS 2026-12-03. En caso de discrepancia manda el PDF oficial. T13-25 y T13-59 no estan en el PDF oficial y se eliminan (eliminadas). En la T01 la demanda es por linea (a_demanda). En la T13 la demanda es por parada: solo son a la demanda las paradas con punto rojo en el esquema del PDF (a_demanda_paradas); ninguna linea T13 es a la demanda entera. En la T12 la demanda es por parada: solo Blesa en la T12-53 (punto rojo en la tabla Blesa - Muniesa; el resto de paradas y la vuelta son puntos amarillos). T12-04, T12-21, T12-22, T12-52, T12-54 y T12-55 no estan en el PDF oficial y se eliminan.",
  "fuentes": {
   "T01": {
    "pdf": "Horarios_T01_0_hour.pdf",
@@ -11,11 +11,17 @@
    "pdf": "Horarios_T13__1__1_s2p2.pdf",
    "titulo": "Horarios oficiales (Monbus)",
    "telefono_demanda": "976 21 93 20"
+  },
+  "T12": {
+   "pdf": "Horarios_T12.pdf",
+   "titulo": "Horarios oficiales a 6 de noviembre de 2026",
+   "telefono_demanda": "976 43 43 04"
   }
  },
  "telefonos_demanda": {
   "T01": "607.361.730",
-  "T13": "976 21 93 20"
+  "T13": "976 21 93 20",
+  "T12": "976 43 43 04"
  },
  "a_demanda": {
   "T01": [
@@ -173,12 +179,25 @@
     "06405a80-4de5-4f1d-94d0-1cd635472ebb",
     "2e9df172-3660-40db-83fa-a03da770073c"
    ]
+  },
+  "T12": {
+   "T12-53": [
+    "7b38f4ef-3681-46bb-b54f-cfa6259869e2"
+   ]
   }
  },
  "eliminadas": {
   "T13": [
    "T13-25",
    "T13-59"
+  ],
+  "T12": [
+   "T12-04",
+   "T12-21",
+   "T12-22",
+   "T12-52",
+   "T12-54",
+   "T12-55"
   ]
  },
  "paradas_nuevas": [
@@ -26589,6 +26608,2827 @@
       ]
      }
     ]
+   }
+  },
+  "T12": {
+   "T12-01": {
+    "viajes": [
+     {
+      "direccion": 0,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "36d884ce-3db7-449a-993f-a692a5f77e87",
+        "hora": "06:45",
+        "nombre_pdf": "Utrillas. C/ San Vicente de Paul"
+       },
+       {
+        "stop_id": "aa229687-a7a7-4937-9279-88837ed1eefb",
+        "hora": "06:50",
+        "nombre_pdf": "Montalban"
+       },
+       {
+        "stop_id": "c06b3145-57b8-4f90-be07-93df28c0aed9",
+        "hora": "06:59",
+        "nombre_pdf": "Armillas. Cruce"
+       },
+       {
+        "stop_id": "97d70cc0-d42c-4d46-bb08-7c9592108501",
+        "hora": "07:05",
+        "nombre_pdf": "La Hoz de la Vieja"
+       },
+       {
+        "stop_id": "dcd76d9a-4b9f-4f0d-b41c-b08e2d5dfcdd",
+        "hora": "07:11",
+        "nombre_pdf": "Cortes de Aragon.Carretera A-2514"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "07:18",
+        "nombre_pdf": "Muniesa.Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "07:39",
+        "nombre_pdf": "Lécera"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "07:52",
+        "nombre_pdf": "Belchite. C/Mayor, 18"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "07:52",
+        "nombre_pdf": "Belchite. C/Mayor, 78"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "08:26",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "e032bac6-cd79-4936-8c41-56c7f24ed0a2",
+        "hora": "08:34",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "85af9e0c-62d0-4acb-a425-d1d0e5874449",
+        "hora": "08:43",
+        "nombre_pdf": "Zaragoza.Av. Cesareo Alierta, 95"
+       },
+       {
+        "stop_id": "40f4f9d0-1519-4e23-8ea1-2e827e0e1f1c",
+        "hora": "08:45",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 15"
+       },
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "08:55",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 0,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "36d884ce-3db7-449a-993f-a692a5f77e87",
+        "hora": "10:30",
+        "nombre_pdf": "Utrillas. C/ San Vicente de Paul"
+       },
+       {
+        "stop_id": "aa229687-a7a7-4937-9279-88837ed1eefb",
+        "hora": "10:35",
+        "nombre_pdf": "Montalban"
+       },
+       {
+        "stop_id": "c06b3145-57b8-4f90-be07-93df28c0aed9",
+        "hora": "10:44",
+        "nombre_pdf": "Armillas. Cruce"
+       },
+       {
+        "stop_id": "97d70cc0-d42c-4d46-bb08-7c9592108501",
+        "hora": "10:50",
+        "nombre_pdf": "La Hoz de la Vieja"
+       },
+       {
+        "stop_id": "dcd76d9a-4b9f-4f0d-b41c-b08e2d5dfcdd",
+        "hora": "10:56",
+        "nombre_pdf": "Cortes de Aragon.Carretera A-2514"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "11:03",
+        "nombre_pdf": "Muniesa.Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "11:24",
+        "nombre_pdf": "Lécera"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "11:37",
+        "nombre_pdf": "Belchite. C/Mayor, 18"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "11:37",
+        "nombre_pdf": "Belchite. C/Mayor, 78"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "12:11",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "e032bac6-cd79-4936-8c41-56c7f24ed0a2",
+        "hora": "12:19",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "85af9e0c-62d0-4acb-a425-d1d0e5874449",
+        "hora": "12:27",
+        "nombre_pdf": "Zaragoza.Av. Cesareo Alierta, 95"
+       },
+       {
+        "stop_id": "40f4f9d0-1519-4e23-8ea1-2e827e0e1f1c",
+        "hora": "12:28",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 15"
+       },
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "12:38",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 0,
+      "dias": [
+       "DF",
+       "S"
+      ],
+      "paradas": [
+       {
+        "stop_id": "36d884ce-3db7-449a-993f-a692a5f77e87",
+        "hora": "10:30",
+        "nombre_pdf": "Utrillas. C/ San Vicente de Paul"
+       },
+       {
+        "stop_id": "aa229687-a7a7-4937-9279-88837ed1eefb",
+        "hora": "10:35",
+        "nombre_pdf": "Montalban"
+       },
+       {
+        "stop_id": "c06b3145-57b8-4f90-be07-93df28c0aed9",
+        "hora": "10:44",
+        "nombre_pdf": "Armillas. Cruce"
+       },
+       {
+        "stop_id": "97d70cc0-d42c-4d46-bb08-7c9592108501",
+        "hora": "10:50",
+        "nombre_pdf": "La Hoz de la Vieja"
+       },
+       {
+        "stop_id": "dcd76d9a-4b9f-4f0d-b41c-b08e2d5dfcdd",
+        "hora": "10:56",
+        "nombre_pdf": "Cortes de Aragon.Carretera A-2514"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "11:03",
+        "nombre_pdf": "Muniesa.Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "11:24",
+        "nombre_pdf": "Lécera"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "11:37",
+        "nombre_pdf": "Belchite. C/Mayor, 18"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "11:37",
+        "nombre_pdf": "Belchite. C/Mayor, 78"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "12:11",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "e032bac6-cd79-4936-8c41-56c7f24ed0a2",
+        "hora": "12:19",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "85af9e0c-62d0-4acb-a425-d1d0e5874449",
+        "hora": "12:27",
+        "nombre_pdf": "Zaragoza.Av. Cesareo Alierta, 95"
+       },
+       {
+        "stop_id": "40f4f9d0-1519-4e23-8ea1-2e827e0e1f1c",
+        "hora": "12:28",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 15"
+       },
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "12:38",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 0,
+      "dias": [
+       "DF",
+       "S"
+      ],
+      "paradas": [
+       {
+        "stop_id": "36d884ce-3db7-449a-993f-a692a5f77e87",
+        "hora": "12:00",
+        "nombre_pdf": "Utrillas. C/ San Vicente de Paul"
+       },
+       {
+        "stop_id": "aa229687-a7a7-4937-9279-88837ed1eefb",
+        "hora": "12:05",
+        "nombre_pdf": "Montalban"
+       },
+       {
+        "stop_id": "c06b3145-57b8-4f90-be07-93df28c0aed9",
+        "hora": "12:14",
+        "nombre_pdf": "Armillas. Cruce"
+       },
+       {
+        "stop_id": "97d70cc0-d42c-4d46-bb08-7c9592108501",
+        "hora": "12:20",
+        "nombre_pdf": "La Hoz de la Vieja"
+       },
+       {
+        "stop_id": "dcd76d9a-4b9f-4f0d-b41c-b08e2d5dfcdd",
+        "hora": "12:26",
+        "nombre_pdf": "Cortes de Aragon.Carretera A-2514"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "12:33",
+        "nombre_pdf": "Muniesa.Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "12:54",
+        "nombre_pdf": "Lécera"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "13:07",
+        "nombre_pdf": "Belchite. C/Mayor, 18"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "13:07",
+        "nombre_pdf": "Belchite. C/Mayor, 78"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "13:41",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "e032bac6-cd79-4936-8c41-56c7f24ed0a2",
+        "hora": "13:49",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "85af9e0c-62d0-4acb-a425-d1d0e5874449",
+        "hora": "13:57",
+        "nombre_pdf": "Zaragoza.Av. Cesareo Alierta, 95"
+       },
+       {
+        "stop_id": "40f4f9d0-1519-4e23-8ea1-2e827e0e1f1c",
+        "hora": "13:58",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 15"
+       },
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "14:08",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 0,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "36d884ce-3db7-449a-993f-a692a5f77e87",
+        "hora": "14:00",
+        "nombre_pdf": "Utrillas. C/ San Vicente de Paul"
+       },
+       {
+        "stop_id": "aa229687-a7a7-4937-9279-88837ed1eefb",
+        "hora": "14:05",
+        "nombre_pdf": "Montalban"
+       },
+       {
+        "stop_id": "c06b3145-57b8-4f90-be07-93df28c0aed9",
+        "hora": "14:14",
+        "nombre_pdf": "Armillas. Cruce"
+       },
+       {
+        "stop_id": "97d70cc0-d42c-4d46-bb08-7c9592108501",
+        "hora": "14:20",
+        "nombre_pdf": "La Hoz de la Vieja"
+       },
+       {
+        "stop_id": "dcd76d9a-4b9f-4f0d-b41c-b08e2d5dfcdd",
+        "hora": "14:26",
+        "nombre_pdf": "Cortes de Aragon.Carretera A-2514"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "14:31",
+        "nombre_pdf": "Muniesa.Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "14:52",
+        "nombre_pdf": "Lécera"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "15:05",
+        "nombre_pdf": "Belchite. C/Mayor, 18"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "15:05",
+        "nombre_pdf": "Belchite. C/Mayor, 78"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "15:39",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "e032bac6-cd79-4936-8c41-56c7f24ed0a2",
+        "hora": "15:47",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "85af9e0c-62d0-4acb-a425-d1d0e5874449",
+        "hora": "15:55",
+        "nombre_pdf": "Zaragoza.Av. Cesareo Alierta, 95"
+       },
+       {
+        "stop_id": "40f4f9d0-1519-4e23-8ea1-2e827e0e1f1c",
+        "hora": "15:56",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 15"
+       },
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "16:06",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 0,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "36d884ce-3db7-449a-993f-a692a5f77e87",
+        "hora": "17:30",
+        "nombre_pdf": "Utrillas. C/ San Vicente de Paul"
+       },
+       {
+        "stop_id": "aa229687-a7a7-4937-9279-88837ed1eefb",
+        "hora": "17:35",
+        "nombre_pdf": "Montalban"
+       },
+       {
+        "stop_id": "c06b3145-57b8-4f90-be07-93df28c0aed9",
+        "hora": "17:44",
+        "nombre_pdf": "Armillas. Cruce"
+       },
+       {
+        "stop_id": "97d70cc0-d42c-4d46-bb08-7c9592108501",
+        "hora": "17:50",
+        "nombre_pdf": "La Hoz de la Vieja"
+       },
+       {
+        "stop_id": "dcd76d9a-4b9f-4f0d-b41c-b08e2d5dfcdd",
+        "hora": "17:56",
+        "nombre_pdf": "Cortes de Aragon.Carretera A-2514"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "18:03",
+        "nombre_pdf": "Muniesa.Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "18:24",
+        "nombre_pdf": "Lécera"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "18:37",
+        "nombre_pdf": "Belchite. C/Mayor, 18"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "18:37",
+        "nombre_pdf": "Belchite. C/Mayor, 78"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "19:11",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "e032bac6-cd79-4936-8c41-56c7f24ed0a2",
+        "hora": "19:19",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "85af9e0c-62d0-4acb-a425-d1d0e5874449",
+        "hora": "19:27",
+        "nombre_pdf": "Zaragoza.Av. Cesareo Alierta, 95"
+       },
+       {
+        "stop_id": "40f4f9d0-1519-4e23-8ea1-2e827e0e1f1c",
+        "hora": "19:28",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 15"
+       },
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "19:38",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 0,
+      "dias": [
+       "DF",
+       "S"
+      ],
+      "paradas": [
+       {
+        "stop_id": "36d884ce-3db7-449a-993f-a692a5f77e87",
+        "hora": "18:30",
+        "nombre_pdf": "Utrillas. C/ San Vicente de Paul"
+       },
+       {
+        "stop_id": "aa229687-a7a7-4937-9279-88837ed1eefb",
+        "hora": "18:35",
+        "nombre_pdf": "Montalban"
+       },
+       {
+        "stop_id": "c06b3145-57b8-4f90-be07-93df28c0aed9",
+        "hora": "18:44",
+        "nombre_pdf": "Armillas. Cruce"
+       },
+       {
+        "stop_id": "97d70cc0-d42c-4d46-bb08-7c9592108501",
+        "hora": "18:50",
+        "nombre_pdf": "La Hoz de la Vieja"
+       },
+       {
+        "stop_id": "dcd76d9a-4b9f-4f0d-b41c-b08e2d5dfcdd",
+        "hora": "18:56",
+        "nombre_pdf": "Cortes de Aragon.Carretera A-2514"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "19:03",
+        "nombre_pdf": "Muniesa.Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "19:24",
+        "nombre_pdf": "Lécera"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "19:37",
+        "nombre_pdf": "Belchite. C/Mayor, 18"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "19:37",
+        "nombre_pdf": "Belchite. C/Mayor, 78"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "20:11",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "e032bac6-cd79-4936-8c41-56c7f24ed0a2",
+        "hora": "20:19",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "85af9e0c-62d0-4acb-a425-d1d0e5874449",
+        "hora": "20:27",
+        "nombre_pdf": "Zaragoza.Av. Cesareo Alierta, 95"
+       },
+       {
+        "stop_id": "40f4f9d0-1519-4e23-8ea1-2e827e0e1f1c",
+        "hora": "20:28",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 15"
+       },
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "20:38",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "07:30",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "e3165e6d-b3c7-4d1a-abf5-01840d56e079",
+        "hora": "07:33",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 36"
+       },
+       {
+        "stop_id": "1b24105e-a12e-47d8-8241-c120392f23cb",
+        "hora": "07:33",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 72"
+       },
+       {
+        "stop_id": "11706977-ea8f-4615-a805-882c42abe3e6",
+        "hora": "07:39",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "07:46",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "08:19",
+        "nombre_pdf": "Belchite.C/Mayor,78"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "08:20",
+        "nombre_pdf": "Belchite. C/Mayor, 18"
+       },
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "08:33",
+        "nombre_pdf": "Lécera"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "08:54",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "dcd76d9a-4b9f-4f0d-b41c-b08e2d5dfcdd",
+        "hora": "09:01",
+        "nombre_pdf": "Cortes de Aragon. Carretera A-2514"
+       },
+       {
+        "stop_id": "97d70cc0-d42c-4d46-bb08-7c9592108501",
+        "hora": "09:07",
+        "nombre_pdf": "La Hoz de la Vieja"
+       },
+       {
+        "stop_id": "c06b3145-57b8-4f90-be07-93df28c0aed9",
+        "hora": "09:13",
+        "nombre_pdf": "Armillas. Cruce"
+       },
+       {
+        "stop_id": "aa229687-a7a7-4937-9279-88837ed1eefb",
+        "hora": "09:22",
+        "nombre_pdf": "Montalban"
+       },
+       {
+        "stop_id": "36d884ce-3db7-449a-993f-a692a5f77e87",
+        "hora": "09:28",
+        "nombre_pdf": "Utrillas. C/ San Vicente de Paul"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "DF",
+       "S"
+      ],
+      "paradas": [
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "08:00",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "e3165e6d-b3c7-4d1a-abf5-01840d56e079",
+        "hora": "08:03",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 36"
+       },
+       {
+        "stop_id": "1b24105e-a12e-47d8-8241-c120392f23cb",
+        "hora": "08:03",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 72"
+       },
+       {
+        "stop_id": "11706977-ea8f-4615-a805-882c42abe3e6",
+        "hora": "08:09",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "08:16",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "08:49",
+        "nombre_pdf": "Belchite.C/Mayor,78"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "08:50",
+        "nombre_pdf": "Belchite. C/Mayor, 18"
+       },
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "09:03",
+        "nombre_pdf": "Lécera"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "09:24",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "dcd76d9a-4b9f-4f0d-b41c-b08e2d5dfcdd",
+        "hora": "09:31",
+        "nombre_pdf": "Cortes de Aragon. Carretera A-2514"
+       },
+       {
+        "stop_id": "97d70cc0-d42c-4d46-bb08-7c9592108501",
+        "hora": "09:37",
+        "nombre_pdf": "La Hoz de la Vieja"
+       },
+       {
+        "stop_id": "c06b3145-57b8-4f90-be07-93df28c0aed9",
+        "hora": "09:43",
+        "nombre_pdf": "Armillas. Cruce"
+       },
+       {
+        "stop_id": "aa229687-a7a7-4937-9279-88837ed1eefb",
+        "hora": "09:52",
+        "nombre_pdf": "Montalban"
+       },
+       {
+        "stop_id": "36d884ce-3db7-449a-993f-a692a5f77e87",
+        "hora": "09:58",
+        "nombre_pdf": "Utrillas. C/ San Vicente de Paul"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "10:00",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "e3165e6d-b3c7-4d1a-abf5-01840d56e079",
+        "hora": "10:03",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 36"
+       },
+       {
+        "stop_id": "1b24105e-a12e-47d8-8241-c120392f23cb",
+        "hora": "10:03",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 72"
+       },
+       {
+        "stop_id": "11706977-ea8f-4615-a805-882c42abe3e6",
+        "hora": "10:09",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "10:16",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "10:49",
+        "nombre_pdf": "Belchite.C/Mayor,78"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "10:50",
+        "nombre_pdf": "Belchite. C/Mayor, 18"
+       },
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "11:03",
+        "nombre_pdf": "Lécera"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "11:24",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "dcd76d9a-4b9f-4f0d-b41c-b08e2d5dfcdd",
+        "hora": "11:31",
+        "nombre_pdf": "Cortes de Aragon. Carretera A-2514"
+       },
+       {
+        "stop_id": "97d70cc0-d42c-4d46-bb08-7c9592108501",
+        "hora": "11:37",
+        "nombre_pdf": "La Hoz de la Vieja"
+       },
+       {
+        "stop_id": "c06b3145-57b8-4f90-be07-93df28c0aed9",
+        "hora": "11:43",
+        "nombre_pdf": "Armillas. Cruce"
+       },
+       {
+        "stop_id": "aa229687-a7a7-4937-9279-88837ed1eefb",
+        "hora": "11:52",
+        "nombre_pdf": "Montalban"
+       },
+       {
+        "stop_id": "36d884ce-3db7-449a-993f-a692a5f77e87",
+        "hora": "11:58",
+        "nombre_pdf": "Utrillas. C/ San Vicente de Paul"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "DF",
+       "S"
+      ],
+      "paradas": [
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "14:30",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "e3165e6d-b3c7-4d1a-abf5-01840d56e079",
+        "hora": "14:33",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 36"
+       },
+       {
+        "stop_id": "1b24105e-a12e-47d8-8241-c120392f23cb",
+        "hora": "14:33",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 72"
+       },
+       {
+        "stop_id": "11706977-ea8f-4615-a805-882c42abe3e6",
+        "hora": "14:39",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "14:46",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "15:19",
+        "nombre_pdf": "Belchite.C/Mayor,78"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "15:20",
+        "nombre_pdf": "Belchite. C/Mayor, 18"
+       },
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "15:33",
+        "nombre_pdf": "Lécera"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "15:54",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "dcd76d9a-4b9f-4f0d-b41c-b08e2d5dfcdd",
+        "hora": "16:01",
+        "nombre_pdf": "Cortes de Aragon. Carretera A-2514"
+       },
+       {
+        "stop_id": "97d70cc0-d42c-4d46-bb08-7c9592108501",
+        "hora": "16:07",
+        "nombre_pdf": "La Hoz de la Vieja"
+       },
+       {
+        "stop_id": "c06b3145-57b8-4f90-be07-93df28c0aed9",
+        "hora": "16:13",
+        "nombre_pdf": "Armillas. Cruce"
+       },
+       {
+        "stop_id": "aa229687-a7a7-4937-9279-88837ed1eefb",
+        "hora": "16:22",
+        "nombre_pdf": "Montalban"
+       },
+       {
+        "stop_id": "36d884ce-3db7-449a-993f-a692a5f77e87",
+        "hora": "16:28",
+        "nombre_pdf": "Utrillas. C/ San Vicente de Paul"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "15:00",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "e3165e6d-b3c7-4d1a-abf5-01840d56e079",
+        "hora": "15:03",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 36"
+       },
+       {
+        "stop_id": "1b24105e-a12e-47d8-8241-c120392f23cb",
+        "hora": "15:03",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 72"
+       },
+       {
+        "stop_id": "11706977-ea8f-4615-a805-882c42abe3e6",
+        "hora": "15:09",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "15:16",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "15:49",
+        "nombre_pdf": "Belchite.C/Mayor,78"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "15:50",
+        "nombre_pdf": "Belchite. C/Mayor, 18"
+       },
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "16:03",
+        "nombre_pdf": "Lécera"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "16:24",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "dcd76d9a-4b9f-4f0d-b41c-b08e2d5dfcdd",
+        "hora": "16:31",
+        "nombre_pdf": "Cortes de Aragon. Carretera A-2514"
+       },
+       {
+        "stop_id": "97d70cc0-d42c-4d46-bb08-7c9592108501",
+        "hora": "16:37",
+        "nombre_pdf": "La Hoz de la Vieja"
+       },
+       {
+        "stop_id": "c06b3145-57b8-4f90-be07-93df28c0aed9",
+        "hora": "16:43",
+        "nombre_pdf": "Armillas. Cruce"
+       },
+       {
+        "stop_id": "aa229687-a7a7-4937-9279-88837ed1eefb",
+        "hora": "16:52",
+        "nombre_pdf": "Montalban"
+       },
+       {
+        "stop_id": "36d884ce-3db7-449a-993f-a692a5f77e87",
+        "hora": "16:58",
+        "nombre_pdf": "Utrillas. C/ San Vicente de Paul"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "DF",
+       "S"
+      ],
+      "paradas": [
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "16:00",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "e3165e6d-b3c7-4d1a-abf5-01840d56e079",
+        "hora": "16:03",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 36"
+       },
+       {
+        "stop_id": "1b24105e-a12e-47d8-8241-c120392f23cb",
+        "hora": "16:03",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 72"
+       },
+       {
+        "stop_id": "11706977-ea8f-4615-a805-882c42abe3e6",
+        "hora": "16:09",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "16:16",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "16:49",
+        "nombre_pdf": "Belchite.C/Mayor,78"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "16:50",
+        "nombre_pdf": "Belchite. C/Mayor, 18"
+       },
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "17:03",
+        "nombre_pdf": "Lécera"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "17:24",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "dcd76d9a-4b9f-4f0d-b41c-b08e2d5dfcdd",
+        "hora": "17:31",
+        "nombre_pdf": "Cortes de Aragon. Carretera A-2514"
+       },
+       {
+        "stop_id": "97d70cc0-d42c-4d46-bb08-7c9592108501",
+        "hora": "17:37",
+        "nombre_pdf": "La Hoz de la Vieja"
+       },
+       {
+        "stop_id": "c06b3145-57b8-4f90-be07-93df28c0aed9",
+        "hora": "17:43",
+        "nombre_pdf": "Armillas. Cruce"
+       },
+       {
+        "stop_id": "aa229687-a7a7-4937-9279-88837ed1eefb",
+        "hora": "17:52",
+        "nombre_pdf": "Montalban"
+       },
+       {
+        "stop_id": "36d884ce-3db7-449a-993f-a692a5f77e87",
+        "hora": "17:58",
+        "nombre_pdf": "Utrillas. C/ San Vicente de Paul"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "17:00",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "e3165e6d-b3c7-4d1a-abf5-01840d56e079",
+        "hora": "17:03",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 36"
+       },
+       {
+        "stop_id": "1b24105e-a12e-47d8-8241-c120392f23cb",
+        "hora": "17:03",
+        "nombre_pdf": "Zaragoza. Av. Cesareo Alierta, 72"
+       },
+       {
+        "stop_id": "11706977-ea8f-4615-a805-882c42abe3e6",
+        "hora": "17:09",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "17:16",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "17:49",
+        "nombre_pdf": "Belchite.C/Mayor,78"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "17:50",
+        "nombre_pdf": "Belchite. C/Mayor, 18"
+       },
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "18:03",
+        "nombre_pdf": "Lécera"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "18:24",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "dcd76d9a-4b9f-4f0d-b41c-b08e2d5dfcdd",
+        "hora": "18:31",
+        "nombre_pdf": "Cortes de Aragon. Carretera A-2514"
+       },
+       {
+        "stop_id": "97d70cc0-d42c-4d46-bb08-7c9592108501",
+        "hora": "18:37",
+        "nombre_pdf": "La Hoz de la Vieja"
+       },
+       {
+        "stop_id": "c06b3145-57b8-4f90-be07-93df28c0aed9",
+        "hora": "18:43",
+        "nombre_pdf": "Armillas. Cruce"
+       },
+       {
+        "stop_id": "aa229687-a7a7-4937-9279-88837ed1eefb",
+        "hora": "18:52",
+        "nombre_pdf": "Montalban"
+       },
+       {
+        "stop_id": "36d884ce-3db7-449a-993f-a692a5f77e87",
+        "hora": "18:58",
+        "nombre_pdf": "Utrillas. C/ San Vicente de Paul"
+       }
+      ]
+     }
+    ]
+   },
+   "T12-02": {
+    "viajes": [
+     {
+      "direccion": 0,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "07:45",
+        "nombre_pdf": "Lecera"
+       },
+       {
+        "stop_id": "5cf5d2ef-2a29-434d-a49d-7fdaff144d3b",
+        "hora": "08:05",
+        "nombre_pdf": "Codo. Marquesina"
+       },
+       {
+        "stop_id": "843cb4c8-d570-491d-a883-63ffdab5edd4",
+        "hora": "08:15",
+        "nombre_pdf": "Belchite. C/ Mayor, 134 (IES Benjamin Jarnés)"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "08:18",
+        "nombre_pdf": "Belchite. C/ Mayor, 78"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "08:20",
+        "nombre_pdf": "Belchite. C/ Mayor, 18"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "08:51",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "e032bac6-cd79-4936-8c41-56c7f24ed0a2",
+        "hora": "09:00",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "85af9e0c-62d0-4acb-a425-d1d0e5874449",
+        "hora": "09:07",
+        "nombre_pdf": "Zaragoza. Avda. Cesareo Alierta, 95"
+       },
+       {
+        "stop_id": "40f4f9d0-1519-4e23-8ea1-2e827e0e1f1c",
+        "hora": "09:10",
+        "nombre_pdf": "Zaragoza.Avda.Cesareo Alierta, 15"
+       },
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "09:20",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 0,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "11:45",
+        "nombre_pdf": "Lecera"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "11:55",
+        "nombre_pdf": "Belchite. C/ Mayor, 78"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "11:56",
+        "nombre_pdf": "Belchite. C/ Mayor, 18"
+       },
+       {
+        "stop_id": "5cf5d2ef-2a29-434d-a49d-7fdaff144d3b",
+        "hora": "12:02",
+        "nombre_pdf": "Codo. Marquesina"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "12:25",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "e032bac6-cd79-4936-8c41-56c7f24ed0a2",
+        "hora": "12:32",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "85af9e0c-62d0-4acb-a425-d1d0e5874449",
+        "hora": "12:40",
+        "nombre_pdf": "Zaragoza. Avda. Cesareo Alierta, 95"
+       },
+       {
+        "stop_id": "40f4f9d0-1519-4e23-8ea1-2e827e0e1f1c",
+        "hora": "12:43",
+        "nombre_pdf": "Zaragoza.Avda.Cesareo Alierta, 15"
+       },
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "13:00",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "09:45",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "e3165e6d-b3c7-4d1a-abf5-01840d56e079",
+        "hora": "09:55",
+        "nombre_pdf": "Zaragoza.Avda. Cesareo Alierta, 36"
+       },
+       {
+        "stop_id": "1b24105e-a12e-47d8-8241-c120392f23cb",
+        "hora": "09:56",
+        "nombre_pdf": "Zaragoza. Avda. Cesareo Alierta, 72"
+       },
+       {
+        "stop_id": "11706977-ea8f-4615-a805-882c42abe3e6",
+        "hora": "10:01",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "10:09",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "5cf5d2ef-2a29-434d-a49d-7fdaff144d3b",
+        "hora": "10:34",
+        "nombre_pdf": "Codo. Marquesina"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "10:44",
+        "nombre_pdf": "Belchite. C/ Mayor, 18"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "10:45",
+        "nombre_pdf": "Belchite.C/ Mayor, 78"
+       },
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "11:02",
+        "nombre_pdf": "Lécera"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "13:20",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "e3165e6d-b3c7-4d1a-abf5-01840d56e079",
+        "hora": "13:33",
+        "nombre_pdf": "Zaragoza.Avda. Cesareo Alierta, 36"
+       },
+       {
+        "stop_id": "1b24105e-a12e-47d8-8241-c120392f23cb",
+        "hora": "13:34",
+        "nombre_pdf": "Zaragoza. Avda. Cesareo Alierta, 72"
+       },
+       {
+        "stop_id": "11706977-ea8f-4615-a805-882c42abe3e6",
+        "hora": "13:39",
+        "nombre_pdf": "Cartuja Baja"
+       },
+       {
+        "stop_id": "b785f9c7-8366-49e0-8402-dc78ceef591e",
+        "hora": "13:48",
+        "nombre_pdf": "El Burgo de Ebro"
+       },
+       {
+        "stop_id": "843cb4c8-d570-491d-a883-63ffdab5edd4",
+        "hora": "14:15",
+        "nombre_pdf": "Belchite. C/ Mayor, 134(IES Benjamin Jarnés)"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "14:21",
+        "nombre_pdf": "Belchite.C/ Mayor, 78"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "14:21",
+        "nombre_pdf": "Belchite. C/ Mayor, 18"
+       },
+       {
+        "stop_id": "5cf5d2ef-2a29-434d-a49d-7fdaff144d3b",
+        "hora": "14:31",
+        "nombre_pdf": "Codo. Marquesina"
+       },
+       {
+        "stop_id": "b0735ff3-c30c-47c0-9e52-266ada8d3ea4",
+        "hora": "14:50",
+        "nombre_pdf": "Lécera"
+       }
+      ]
+     }
+    ]
+   },
+   "T12-03": {
+    "viajes": [
+     {
+      "direccion": 0,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "07:15",
+        "nombre_pdf": "Belchite C/Mayor, 18"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "07:15",
+        "nombre_pdf": "Belchite C/Mayor, 78"
+       },
+       {
+        "stop_id": "7c144113-86e2-4181-8d32-5411ade42d8b",
+        "hora": "07:30",
+        "nombre_pdf": "LaPuebladeAlborton"
+       },
+       {
+        "stop_id": "7e28c6f6-3d7b-4811-990f-e3f5c62c4fc5",
+        "hora": "07:42",
+        "nombre_pdf": "Valmadrid.Entrada"
+       },
+       {
+        "stop_id": "e6a3b46c-7bef-4082-9481-7c22226ae88c",
+        "hora": "07:50",
+        "nombre_pdf": "Torrecilla deValmadrid"
+       },
+       {
+        "stop_id": "85af9e0c-62d0-4acb-a425-d1d0e5874449",
+        "hora": "08:13",
+        "nombre_pdf": "Zaragoza. Avda. Cesareo Alierta, 95"
+       },
+       {
+        "stop_id": "33c439d3-2da6-4575-b5b1-4a9df9e36d8c",
+        "hora": "08:23",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 0,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "13:00",
+        "nombre_pdf": "Belchite C/Mayor, 18"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "13:00",
+        "nombre_pdf": "Belchite C/Mayor, 78"
+       },
+       {
+        "stop_id": "7c144113-86e2-4181-8d32-5411ade42d8b",
+        "hora": "13:15",
+        "nombre_pdf": "LaPuebladeAlborton"
+       },
+       {
+        "stop_id": "7e28c6f6-3d7b-4811-990f-e3f5c62c4fc5",
+        "hora": "13:27",
+        "nombre_pdf": "Valmadrid.Entrada"
+       },
+       {
+        "stop_id": "e6a3b46c-7bef-4082-9481-7c22226ae88c",
+        "hora": "13:35",
+        "nombre_pdf": "Torrecilla deValmadrid"
+       },
+       {
+        "stop_id": "85af9e0c-62d0-4acb-a425-d1d0e5874449",
+        "hora": "13:55",
+        "nombre_pdf": "Zaragoza. Avda. Cesareo Alierta, 95"
+       },
+       {
+        "stop_id": "33c439d3-2da6-4575-b5b1-4a9df9e36d8c",
+        "hora": "14:05",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "33c439d3-2da6-4575-b5b1-4a9df9e36d8c",
+        "hora": "09:30",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "1b24105e-a12e-47d8-8241-c120392f23cb",
+        "hora": "09:40",
+        "nombre_pdf": "Zaragoza. Avda. Cesareo Alierta, 72"
+       },
+       {
+        "stop_id": "e6a3b46c-7bef-4082-9481-7c22226ae88c",
+        "hora": "10:00",
+        "nombre_pdf": "Torrecilla de Valmadrid"
+       },
+       {
+        "stop_id": "7e28c6f6-3d7b-4811-990f-e3f5c62c4fc5",
+        "hora": "10:08",
+        "nombre_pdf": "Valmadrid. Entrada"
+       },
+       {
+        "stop_id": "7c144113-86e2-4181-8d32-5411ade42d8b",
+        "hora": "10:20",
+        "nombre_pdf": "La Puebla de Alborton"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "10:35",
+        "nombre_pdf": "Belchite. C/ Mayor 78"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "10:35",
+        "nombre_pdf": "Belchite. C/ Mayor 18"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "33c439d3-2da6-4575-b5b1-4a9df9e36d8c",
+        "hora": "14:30",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "1b24105e-a12e-47d8-8241-c120392f23cb",
+        "hora": "14:40",
+        "nombre_pdf": "Zaragoza. Avda. Cesareo Alierta, 72"
+       },
+       {
+        "stop_id": "e6a3b46c-7bef-4082-9481-7c22226ae88c",
+        "hora": "15:00",
+        "nombre_pdf": "Torrecilla de Valmadrid"
+       },
+       {
+        "stop_id": "7e28c6f6-3d7b-4811-990f-e3f5c62c4fc5",
+        "hora": "15:08",
+        "nombre_pdf": "Valmadrid. Entrada"
+       },
+       {
+        "stop_id": "7c144113-86e2-4181-8d32-5411ade42d8b",
+        "hora": "15:20",
+        "nombre_pdf": "La Puebla de Alborton"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "15:35",
+        "nombre_pdf": "Belchite. C/ Mayor 78"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "15:35",
+        "nombre_pdf": "Belchite. C/ Mayor 18"
+       }
+      ]
+     }
+    ]
+   },
+   "T12-20": {
+    "viajes": [
+     {
+      "direccion": 0,
+      "dias": [
+       "L"
+      ],
+      "paradas": [
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "06:45",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "7b38f4ef-3681-46bb-b54f-cfa6259869e2",
+        "hora": "06:55",
+        "nombre_pdf": "Blesa"
+       },
+       {
+        "stop_id": "8b48f028-0480-4885-b138-ff78b4bfda18",
+        "hora": "07:10",
+        "nombre_pdf": "Moyuela.Marquesina A-2306"
+       },
+       {
+        "stop_id": "5212b1ce-180e-4cca-8287-c37089503b44",
+        "hora": "07:15",
+        "nombre_pdf": "Plenas. Marquesina carretera de entrada"
+       },
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "07:30",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza(El Portal)"
+       },
+       {
+        "stop_id": "202fa483-72d9-4433-94a6-ac6b8bea973d",
+        "hora": "07:40",
+        "nombre_pdf": "Fuendetodos"
+       },
+       {
+        "stop_id": "8433e28b-6aae-4052-b523-21525af6e44f",
+        "hora": "08:00",
+        "nombre_pdf": "Jaulin"
+       },
+       {
+        "stop_id": "4ef7cfc8-1b8d-4eba-a109-165e7a581946",
+        "hora": "08:10",
+        "nombre_pdf": "Botorrita. Marquesina C/ Zaragoza S/N"
+       },
+       {
+        "stop_id": "bc435794-168d-41c7-8499-77774804f112",
+        "hora": "08:30",
+        "nombre_pdf": "Avda. Gomez Laguna, 15 (marquesina)"
+       },
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "08:45",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 0,
+      "dias": [
+       "J",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "06:45",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "7b38f4ef-3681-46bb-b54f-cfa6259869e2",
+        "hora": "06:55",
+        "nombre_pdf": "Blesa"
+       },
+       {
+        "stop_id": "8b48f028-0480-4885-b138-ff78b4bfda18",
+        "hora": "07:10",
+        "nombre_pdf": "Moyuela.Marquesina A-2306"
+       },
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "07:30",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza(El Portal)"
+       },
+       {
+        "stop_id": "202fa483-72d9-4433-94a6-ac6b8bea973d",
+        "hora": "07:40",
+        "nombre_pdf": "Fuendetodos"
+       },
+       {
+        "stop_id": "8433e28b-6aae-4052-b523-21525af6e44f",
+        "hora": "08:00",
+        "nombre_pdf": "Jaulin"
+       },
+       {
+        "stop_id": "4ef7cfc8-1b8d-4eba-a109-165e7a581946",
+        "hora": "08:10",
+        "nombre_pdf": "Botorrita. Marquesina C/ Zaragoza S/N"
+       },
+       {
+        "stop_id": "bc435794-168d-41c7-8499-77774804f112",
+        "hora": "08:30",
+        "nombre_pdf": "Avda. Gomez Laguna, 15 (marquesina)"
+       },
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "08:45",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 0,
+      "dias": [
+       "L",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "14:00",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "7b38f4ef-3681-46bb-b54f-cfa6259869e2",
+        "hora": "14:10",
+        "nombre_pdf": "Blesa"
+       },
+       {
+        "stop_id": "8b48f028-0480-4885-b138-ff78b4bfda18",
+        "hora": "14:25",
+        "nombre_pdf": "Moyuela.Marquesina A-2306"
+       },
+       {
+        "stop_id": "7fb2a16e-2625-46bb-8ff2-81ab0e36c8cc",
+        "hora": "14:27",
+        "nombre_pdf": "Moneva.C/ Tablao"
+       },
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "15:00",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza(El Portal)"
+       },
+       {
+        "stop_id": "202fa483-72d9-4433-94a6-ac6b8bea973d",
+        "hora": "15:10",
+        "nombre_pdf": "Fuendetodos"
+       },
+       {
+        "stop_id": "8433e28b-6aae-4052-b523-21525af6e44f",
+        "hora": "15:30",
+        "nombre_pdf": "Jaulin"
+       },
+       {
+        "stop_id": "4ef7cfc8-1b8d-4eba-a109-165e7a581946",
+        "hora": "15:40",
+        "nombre_pdf": "Botorrita. Marquesina C/ Zaragoza S/N"
+       },
+       {
+        "stop_id": "bc435794-168d-41c7-8499-77774804f112",
+        "hora": "16:00",
+        "nombre_pdf": "Avda. Gomez Laguna, 15 (marquesina)"
+       },
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "16:18",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 0,
+      "dias": [
+       "J",
+       "M"
+      ],
+      "paradas": [
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "14:00",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "7b38f4ef-3681-46bb-b54f-cfa6259869e2",
+        "hora": "14:10",
+        "nombre_pdf": "Blesa"
+       },
+       {
+        "stop_id": "8b48f028-0480-4885-b138-ff78b4bfda18",
+        "hora": "14:25",
+        "nombre_pdf": "Moyuela.Marquesina A-2306"
+       },
+       {
+        "stop_id": "5212b1ce-180e-4cca-8287-c37089503b44",
+        "hora": "14:30",
+        "nombre_pdf": "Plenas. Marquesina carretera de entrada"
+       },
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "15:00",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza(El Portal)"
+       },
+       {
+        "stop_id": "202fa483-72d9-4433-94a6-ac6b8bea973d",
+        "hora": "15:10",
+        "nombre_pdf": "Fuendetodos"
+       },
+       {
+        "stop_id": "8433e28b-6aae-4052-b523-21525af6e44f",
+        "hora": "15:30",
+        "nombre_pdf": "Jaulin"
+       },
+       {
+        "stop_id": "4ef7cfc8-1b8d-4eba-a109-165e7a581946",
+        "hora": "15:40",
+        "nombre_pdf": "Botorrita. Marquesina C/ Zaragoza S/N"
+       },
+       {
+        "stop_id": "bc435794-168d-41c7-8499-77774804f112",
+        "hora": "16:00",
+        "nombre_pdf": "Avda. Gomez Laguna, 15 (marquesina)"
+       },
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "16:18",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 0,
+      "dias": [
+       "DF",
+       "S"
+      ],
+      "paradas": [
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "18:00",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "7b38f4ef-3681-46bb-b54f-cfa6259869e2",
+        "hora": "18:07",
+        "nombre_pdf": "Blesa"
+       },
+       {
+        "stop_id": "8b48f028-0480-4885-b138-ff78b4bfda18",
+        "hora": "18:20",
+        "nombre_pdf": "Moyuela.Marquesina A-2306"
+       },
+       {
+        "stop_id": "5212b1ce-180e-4cca-8287-c37089503b44",
+        "hora": "18:30",
+        "nombre_pdf": "Plenas. Marquesina carretera de entrada"
+       },
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "19:00",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza(El Portal)"
+       },
+       {
+        "stop_id": "202fa483-72d9-4433-94a6-ac6b8bea973d",
+        "hora": "19:10",
+        "nombre_pdf": "Fuendetodos"
+       },
+       {
+        "stop_id": "8433e28b-6aae-4052-b523-21525af6e44f",
+        "hora": "19:30",
+        "nombre_pdf": "Jaulin"
+       },
+       {
+        "stop_id": "4ef7cfc8-1b8d-4eba-a109-165e7a581946",
+        "hora": "19:40",
+        "nombre_pdf": "Botorrita. Marquesina C/ Zaragoza S/N"
+       },
+       {
+        "stop_id": "bc435794-168d-41c7-8499-77774804f112",
+        "hora": "20:00",
+        "nombre_pdf": "Avda. Gomez Laguna, 15 (marquesina)"
+       },
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "20:18",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "DF",
+       "S"
+      ],
+      "paradas": [
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "08:30",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "cafa38b2-d843-44e3-b072-b9dd835736de",
+        "hora": "08:35",
+        "nombre_pdf": "Pso. Isabel la Catolica, 2 (parada Camara de Comercio)"
+       },
+       {
+        "stop_id": "4ef7cfc8-1b8d-4eba-a109-165e7a581946",
+        "hora": "09:07",
+        "nombre_pdf": "Botorrita. Marquesina C/ Zaragoza S/N"
+       },
+       {
+        "stop_id": "8433e28b-6aae-4052-b523-21525af6e44f",
+        "hora": "09:15",
+        "nombre_pdf": "Jaulin"
+       },
+       {
+        "stop_id": "202fa483-72d9-4433-94a6-ac6b8bea973d",
+        "hora": "09:32",
+        "nombre_pdf": "Fuendetodos"
+       },
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "09:45",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza (El Portal)"
+       },
+       {
+        "stop_id": "8b48f028-0480-4885-b138-ff78b4bfda18",
+        "hora": "10:05",
+        "nombre_pdf": "Moyuela. Marquesina A-2306"
+       },
+       {
+        "stop_id": "7b38f4ef-3681-46bb-b54f-cfa6259869e2",
+        "hora": "10:35",
+        "nombre_pdf": "Blesa"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "10:45",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "J",
+       "M"
+      ],
+      "paradas": [
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "10:00",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "cafa38b2-d843-44e3-b072-b9dd835736de",
+        "hora": "10:10",
+        "nombre_pdf": "Pso. Isabel la Catolica, 2 (parada Camara de Comercio)"
+       },
+       {
+        "stop_id": "4ef7cfc8-1b8d-4eba-a109-165e7a581946",
+        "hora": "10:37",
+        "nombre_pdf": "Botorrita. Marquesina C/ Zaragoza S/N"
+       },
+       {
+        "stop_id": "8433e28b-6aae-4052-b523-21525af6e44f",
+        "hora": "10:45",
+        "nombre_pdf": "Jaulin"
+       },
+       {
+        "stop_id": "202fa483-72d9-4433-94a6-ac6b8bea973d",
+        "hora": "11:02",
+        "nombre_pdf": "Fuendetodos"
+       },
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "11:15",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza (El Portal)"
+       },
+       {
+        "stop_id": "5212b1ce-180e-4cca-8287-c37089503b44",
+        "hora": "11:28",
+        "nombre_pdf": "Plenas. Marquesina carretera de entrada"
+       },
+       {
+        "stop_id": "8b48f028-0480-4885-b138-ff78b4bfda18",
+        "hora": "11:32",
+        "nombre_pdf": "Moyuela. Marquesina A-2306"
+       },
+       {
+        "stop_id": "7b38f4ef-3681-46bb-b54f-cfa6259869e2",
+        "hora": "12:00",
+        "nombre_pdf": "Blesa"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "12:20",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "L",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "10:00",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "cafa38b2-d843-44e3-b072-b9dd835736de",
+        "hora": "10:10",
+        "nombre_pdf": "Pso. Isabel la Catolica, 2 (parada Camara de Comercio)"
+       },
+       {
+        "stop_id": "4ef7cfc8-1b8d-4eba-a109-165e7a581946",
+        "hora": "10:37",
+        "nombre_pdf": "Botorrita. Marquesina C/ Zaragoza S/N"
+       },
+       {
+        "stop_id": "8433e28b-6aae-4052-b523-21525af6e44f",
+        "hora": "10:45",
+        "nombre_pdf": "Jaulin"
+       },
+       {
+        "stop_id": "202fa483-72d9-4433-94a6-ac6b8bea973d",
+        "hora": "11:02",
+        "nombre_pdf": "Fuendetodos"
+       },
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "11:15",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza (El Portal)"
+       },
+       {
+        "stop_id": "8b48f028-0480-4885-b138-ff78b4bfda18",
+        "hora": "11:32",
+        "nombre_pdf": "Moyuela. Marquesina A-2306"
+       },
+       {
+        "stop_id": "7fb2a16e-2625-46bb-8ff2-81ab0e36c8cc",
+        "hora": "11:42",
+        "nombre_pdf": "Moneva.C/ Tablao"
+       },
+       {
+        "stop_id": "7b38f4ef-3681-46bb-b54f-cfa6259869e2",
+        "hora": "12:00",
+        "nombre_pdf": "Blesa"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "12:20",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "L",
+       "V"
+      ],
+      "paradas": [
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "17:00",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "cafa38b2-d843-44e3-b072-b9dd835736de",
+        "hora": "17:10",
+        "nombre_pdf": "Pso. Isabel la Catolica, 2 (parada Camara de Comercio)"
+       },
+       {
+        "stop_id": "4ef7cfc8-1b8d-4eba-a109-165e7a581946",
+        "hora": "17:37",
+        "nombre_pdf": "Botorrita. Marquesina C/ Zaragoza S/N"
+       },
+       {
+        "stop_id": "8433e28b-6aae-4052-b523-21525af6e44f",
+        "hora": "17:45",
+        "nombre_pdf": "Jaulin"
+       },
+       {
+        "stop_id": "202fa483-72d9-4433-94a6-ac6b8bea973d",
+        "hora": "18:02",
+        "nombre_pdf": "Fuendetodos"
+       },
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "18:15",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza (El Portal)"
+       },
+       {
+        "stop_id": "5212b1ce-180e-4cca-8287-c37089503b44",
+        "hora": "18:28",
+        "nombre_pdf": "Plenas. Marquesina carretera de entrada"
+       },
+       {
+        "stop_id": "8b48f028-0480-4885-b138-ff78b4bfda18",
+        "hora": "18:32",
+        "nombre_pdf": "Moyuela. Marquesina A-2306"
+       },
+       {
+        "stop_id": "7b38f4ef-3681-46bb-b54f-cfa6259869e2",
+        "hora": "18:50",
+        "nombre_pdf": "Blesa"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "19:10",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "J",
+       "M",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "299433fa-77ca-4396-b354-190c54442375",
+        "hora": "17:00",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "cafa38b2-d843-44e3-b072-b9dd835736de",
+        "hora": "17:10",
+        "nombre_pdf": "Pso. Isabel la Catolica, 2 (parada Camara de Comercio)"
+       },
+       {
+        "stop_id": "4ef7cfc8-1b8d-4eba-a109-165e7a581946",
+        "hora": "17:37",
+        "nombre_pdf": "Botorrita. Marquesina C/ Zaragoza S/N"
+       },
+       {
+        "stop_id": "8433e28b-6aae-4052-b523-21525af6e44f",
+        "hora": "17:45",
+        "nombre_pdf": "Jaulin"
+       },
+       {
+        "stop_id": "202fa483-72d9-4433-94a6-ac6b8bea973d",
+        "hora": "18:02",
+        "nombre_pdf": "Fuendetodos"
+       },
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "18:15",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza (El Portal)"
+       },
+       {
+        "stop_id": "8b48f028-0480-4885-b138-ff78b4bfda18",
+        "hora": "18:32",
+        "nombre_pdf": "Moyuela. Marquesina A-2306"
+       },
+       {
+        "stop_id": "7b38f4ef-3681-46bb-b54f-cfa6259869e2",
+        "hora": "18:50",
+        "nombre_pdf": "Blesa"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "19:10",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       }
+      ]
+     }
+    ]
+   },
+   "T12-51": {
+    "viajes": [
+     {
+      "direccion": 0,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "202fa483-72d9-4433-94a6-ac6b8bea973d",
+        "hora": "07:25",
+        "nombre_pdf": "Fuendetodos"
+       },
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "07:39",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza(El Portal)"
+       },
+       {
+        "stop_id": "da5506fc-59cb-43ba-852b-617259c0759f",
+        "hora": "07:46",
+        "nombre_pdf": "Letux"
+       },
+       {
+        "stop_id": "01724ffe-dfae-4809-8334-acaac55a9da9",
+        "hora": "07:48",
+        "nombre_pdf": "Lagata. Marquesina"
+       },
+       {
+        "stop_id": "bd2d6aac-3f09-420f-b023-505d2b73127c",
+        "hora": "07:50",
+        "nombre_pdf": "Samper del Salz. Carretera"
+       },
+       {
+        "stop_id": "47aaf381-78b2-45da-85d4-7087b32910a9",
+        "hora": "08:00",
+        "nombre_pdf": "Almonacid de la Cuba(cruce)"
+       },
+       {
+        "stop_id": "47aaf381-78b2-45da-85d4-7087b32910a9",
+        "hora": "08:00",
+        "nombre_pdf": "Almonacid de la Cuba"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "08:12",
+        "nombre_pdf": "Belchite. C/ Mayor, 18"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "08:13",
+        "nombre_pdf": "Belchite. C/ Mayor, 78"
+       },
+       {
+        "stop_id": "843cb4c8-d570-491d-a883-63ffdab5edd4",
+        "hora": "08:14",
+        "nombre_pdf": "Belchite. C/ Mayor, 134 (IES Benjamin Jarnés)"
+       },
+       {
+        "stop_id": "d1ee03fb-0cd4-4a30-aaa2-e74eceb6f70c",
+        "hora": "08:34",
+        "nombre_pdf": "Mediana de Aragon. Calle Mayor"
+       },
+       {
+        "stop_id": "942bb6d9-41a8-4fbe-8f0d-1bc2091cbd81",
+        "hora": "08:49",
+        "nombre_pdf": "Fuentes de Ebro.Estacion de Autobuses"
+       },
+       {
+        "stop_id": "85af9e0c-62d0-4acb-a425-d1d0e5874449",
+        "hora": "09:19",
+        "nombre_pdf": "Zaragoza.Avda. Cesareo Alierta, 95"
+       },
+       {
+        "stop_id": "40f4f9d0-1519-4e23-8ea1-2e827e0e1f1c",
+        "hora": "09:20",
+        "nombre_pdf": "Zaragoza. Avda. Cesareo Alierta, 15"
+       },
+       {
+        "stop_id": "33c439d3-2da6-4575-b5b1-4a9df9e36d8c",
+        "hora": "09:30",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 0,
+      "dias": [
+       "DF",
+       "S"
+      ],
+      "paradas": [
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "08:15",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza(El Portal)"
+       },
+       {
+        "stop_id": "da5506fc-59cb-43ba-852b-617259c0759f",
+        "hora": "08:22",
+        "nombre_pdf": "Letux"
+       },
+       {
+        "stop_id": "01724ffe-dfae-4809-8334-acaac55a9da9",
+        "hora": "08:24",
+        "nombre_pdf": "Lagata. Marquesina"
+       },
+       {
+        "stop_id": "bd2d6aac-3f09-420f-b023-505d2b73127c",
+        "hora": "08:26",
+        "nombre_pdf": "Samper del Salz. Carretera"
+       },
+       {
+        "stop_id": "47aaf381-78b2-45da-85d4-7087b32910a9",
+        "hora": "08:36",
+        "nombre_pdf": "Almonacid de la Cuba(cruce)"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "08:48",
+        "nombre_pdf": "Belchite. C/ Mayor, 18"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "08:49",
+        "nombre_pdf": "Belchite. C/ Mayor, 78"
+       },
+       {
+        "stop_id": "d1ee03fb-0cd4-4a30-aaa2-e74eceb6f70c",
+        "hora": "09:06",
+        "nombre_pdf": "Mediana de Aragon. Calle Mayor"
+       },
+       {
+        "stop_id": "85af9e0c-62d0-4acb-a425-d1d0e5874449",
+        "hora": "09:34",
+        "nombre_pdf": "Zaragoza.Avda. Cesareo Alierta, 95"
+       },
+       {
+        "stop_id": "40f4f9d0-1519-4e23-8ea1-2e827e0e1f1c",
+        "hora": "09:35",
+        "nombre_pdf": "Zaragoza. Avda. Cesareo Alierta, 15"
+       },
+       {
+        "stop_id": "33c439d3-2da6-4575-b5b1-4a9df9e36d8c",
+        "hora": "09:45",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 0,
+      "dias": [
+       "DF",
+       "S"
+      ],
+      "paradas": [
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "15:45",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza(El Portal)"
+       },
+       {
+        "stop_id": "da5506fc-59cb-43ba-852b-617259c0759f",
+        "hora": "15:52",
+        "nombre_pdf": "Letux"
+       },
+       {
+        "stop_id": "01724ffe-dfae-4809-8334-acaac55a9da9",
+        "hora": "15:54",
+        "nombre_pdf": "Lagata. Marquesina"
+       },
+       {
+        "stop_id": "bd2d6aac-3f09-420f-b023-505d2b73127c",
+        "hora": "15:56",
+        "nombre_pdf": "Samper del Salz. Carretera"
+       },
+       {
+        "stop_id": "47aaf381-78b2-45da-85d4-7087b32910a9",
+        "hora": "16:11",
+        "nombre_pdf": "Almonacid de la Cuba(cruce)"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "16:23",
+        "nombre_pdf": "Belchite. C/ Mayor, 18"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "16:24",
+        "nombre_pdf": "Belchite. C/ Mayor, 78"
+       },
+       {
+        "stop_id": "d1ee03fb-0cd4-4a30-aaa2-e74eceb6f70c",
+        "hora": "16:36",
+        "nombre_pdf": "Mediana de Aragon. Calle Mayor"
+       },
+       {
+        "stop_id": "85af9e0c-62d0-4acb-a425-d1d0e5874449",
+        "hora": "17:04",
+        "nombre_pdf": "Zaragoza.Avda. Cesareo Alierta, 95"
+       },
+       {
+        "stop_id": "40f4f9d0-1519-4e23-8ea1-2e827e0e1f1c",
+        "hora": "17:05",
+        "nombre_pdf": "Zaragoza. Avda. Cesareo Alierta, 15"
+       },
+       {
+        "stop_id": "33c439d3-2da6-4575-b5b1-4a9df9e36d8c",
+        "hora": "17:15",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 0,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "202fa483-72d9-4433-94a6-ac6b8bea973d",
+        "hora": "15:50",
+        "nombre_pdf": "Fuendetodos"
+       },
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "16:04",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza(El Portal)"
+       },
+       {
+        "stop_id": "da5506fc-59cb-43ba-852b-617259c0759f",
+        "hora": "16:11",
+        "nombre_pdf": "Letux"
+       },
+       {
+        "stop_id": "01724ffe-dfae-4809-8334-acaac55a9da9",
+        "hora": "16:13",
+        "nombre_pdf": "Lagata. Marquesina"
+       },
+       {
+        "stop_id": "bd2d6aac-3f09-420f-b023-505d2b73127c",
+        "hora": "16:15",
+        "nombre_pdf": "Samper del Salz. Carretera"
+       },
+       {
+        "stop_id": "47aaf381-78b2-45da-85d4-7087b32910a9",
+        "hora": "16:25",
+        "nombre_pdf": "Almonacid de la Cuba(cruce)"
+       },
+       {
+        "stop_id": "47aaf381-78b2-45da-85d4-7087b32910a9",
+        "hora": "16:25",
+        "nombre_pdf": "Almonacid de la Cuba"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "16:37",
+        "nombre_pdf": "Belchite. C/ Mayor, 18"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "16:38",
+        "nombre_pdf": "Belchite. C/ Mayor, 78"
+       },
+       {
+        "stop_id": "d1ee03fb-0cd4-4a30-aaa2-e74eceb6f70c",
+        "hora": "16:58",
+        "nombre_pdf": "Mediana de Aragon. Calle Mayor"
+       },
+       {
+        "stop_id": "942bb6d9-41a8-4fbe-8f0d-1bc2091cbd81",
+        "hora": "17:13",
+        "nombre_pdf": "Fuentes de Ebro.Estacion de Autobuses"
+       },
+       {
+        "stop_id": "85af9e0c-62d0-4acb-a425-d1d0e5874449",
+        "hora": "17:43",
+        "nombre_pdf": "Zaragoza.Avda. Cesareo Alierta, 95"
+       },
+       {
+        "stop_id": "40f4f9d0-1519-4e23-8ea1-2e827e0e1f1c",
+        "hora": "17:44",
+        "nombre_pdf": "Zaragoza. Avda. Cesareo Alierta, 15"
+       },
+       {
+        "stop_id": "33c439d3-2da6-4575-b5b1-4a9df9e36d8c",
+        "hora": "17:54",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "DF",
+       "S"
+      ],
+      "paradas": [
+       {
+        "stop_id": "33c439d3-2da6-4575-b5b1-4a9df9e36d8c",
+        "hora": "10:15",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "e3165e6d-b3c7-4d1a-abf5-01840d56e079",
+        "hora": "10:25",
+        "nombre_pdf": "Zaragoza.Avda.Cesareo Alierta, 36"
+       },
+       {
+        "stop_id": "1b24105e-a12e-47d8-8241-c120392f23cb",
+        "hora": "10:26",
+        "nombre_pdf": "Zaragoza. Avda. Cesareo Alierta, 72"
+       },
+       {
+        "stop_id": "d1ee03fb-0cd4-4a30-aaa2-e74eceb6f70c",
+        "hora": "10:51",
+        "nombre_pdf": "Mediana de Aragon. Calle Mayor"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "11:09",
+        "nombre_pdf": "Belchite. C/ Mayor, 78"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "11:10",
+        "nombre_pdf": "Belchite. C/ Mayor, 18"
+       },
+       {
+        "stop_id": "47aaf381-78b2-45da-85d4-7087b32910a9",
+        "hora": "11:21",
+        "nombre_pdf": "Almonacid de la Cuba(cruce)"
+       },
+       {
+        "stop_id": "01724ffe-dfae-4809-8334-acaac55a9da9",
+        "hora": "11:26",
+        "nombre_pdf": "Lagata. Marquesina"
+       },
+       {
+        "stop_id": "bd2d6aac-3f09-420f-b023-505d2b73127c",
+        "hora": "11:31",
+        "nombre_pdf": "Samper del Salz. Carretera"
+       },
+       {
+        "stop_id": "da5506fc-59cb-43ba-852b-617259c0759f",
+        "hora": "11:35",
+        "nombre_pdf": "Letux"
+       },
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "11:41",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza(El Portal)"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "33c439d3-2da6-4575-b5b1-4a9df9e36d8c",
+        "hora": "13:00",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "e3165e6d-b3c7-4d1a-abf5-01840d56e079",
+        "hora": "13:10",
+        "nombre_pdf": "Zaragoza.Avda.Cesareo Alierta, 36"
+       },
+       {
+        "stop_id": "1b24105e-a12e-47d8-8241-c120392f23cb",
+        "hora": "13:11",
+        "nombre_pdf": "Zaragoza. Avda. Cesareo Alierta, 72"
+       },
+       {
+        "stop_id": "942bb6d9-41a8-4fbe-8f0d-1bc2091cbd81",
+        "hora": "13:40",
+        "nombre_pdf": "Fuentes de Ebro.Estacion de Autobuses"
+       },
+       {
+        "stop_id": "d1ee03fb-0cd4-4a30-aaa2-e74eceb6f70c",
+        "hora": "13:55",
+        "nombre_pdf": "Mediana de Aragon. Calle Mayor"
+       },
+       {
+        "stop_id": "843cb4c8-d570-491d-a883-63ffdab5edd4",
+        "hora": "14:20",
+        "nombre_pdf": "Belchite. C/ Mayor, 134 (IES Benjamin Jarnés)"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "14:21",
+        "nombre_pdf": "Belchite. C/ Mayor, 78"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "14:21",
+        "nombre_pdf": "Belchite. C/ Mayor, 18"
+       },
+       {
+        "stop_id": "47aaf381-78b2-45da-85d4-7087b32910a9",
+        "hora": "14:32",
+        "nombre_pdf": "Almonacid de la Cuba"
+       },
+       {
+        "stop_id": "47aaf381-78b2-45da-85d4-7087b32910a9",
+        "hora": "14:32",
+        "nombre_pdf": "Almonacid de la Cuba(cruce)"
+       },
+       {
+        "stop_id": "01724ffe-dfae-4809-8334-acaac55a9da9",
+        "hora": "14:37",
+        "nombre_pdf": "Lagata. Marquesina"
+       },
+       {
+        "stop_id": "bd2d6aac-3f09-420f-b023-505d2b73127c",
+        "hora": "14:42",
+        "nombre_pdf": "Samper del Salz. Carretera"
+       },
+       {
+        "stop_id": "da5506fc-59cb-43ba-852b-617259c0759f",
+        "hora": "14:46",
+        "nombre_pdf": "Letux"
+       },
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "14:52",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza(El Portal)"
+       },
+       {
+        "stop_id": "202fa483-72d9-4433-94a6-ac6b8bea973d",
+        "hora": "15:03",
+        "nombre_pdf": "Fuendetodos"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "DF",
+       "S"
+      ],
+      "paradas": [
+       {
+        "stop_id": "33c439d3-2da6-4575-b5b1-4a9df9e36d8c",
+        "hora": "18:00",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "e3165e6d-b3c7-4d1a-abf5-01840d56e079",
+        "hora": "18:10",
+        "nombre_pdf": "Zaragoza.Avda.Cesareo Alierta, 36"
+       },
+       {
+        "stop_id": "1b24105e-a12e-47d8-8241-c120392f23cb",
+        "hora": "18:11",
+        "nombre_pdf": "Zaragoza. Avda. Cesareo Alierta, 72"
+       },
+       {
+        "stop_id": "d1ee03fb-0cd4-4a30-aaa2-e74eceb6f70c",
+        "hora": "18:36",
+        "nombre_pdf": "Mediana de Aragon. Calle Mayor"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "18:54",
+        "nombre_pdf": "Belchite. C/ Mayor, 78"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "18:55",
+        "nombre_pdf": "Belchite. C/ Mayor, 18"
+       },
+       {
+        "stop_id": "47aaf381-78b2-45da-85d4-7087b32910a9",
+        "hora": "19:06",
+        "nombre_pdf": "Almonacid de la Cuba(cruce)"
+       },
+       {
+        "stop_id": "01724ffe-dfae-4809-8334-acaac55a9da9",
+        "hora": "19:11",
+        "nombre_pdf": "Lagata. Marquesina"
+       },
+       {
+        "stop_id": "bd2d6aac-3f09-420f-b023-505d2b73127c",
+        "hora": "19:16",
+        "nombre_pdf": "Samper del Salz. Carretera"
+       },
+       {
+        "stop_id": "da5506fc-59cb-43ba-852b-617259c0759f",
+        "hora": "19:20",
+        "nombre_pdf": "Letux"
+       },
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "19:26",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza(El Portal)"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "33c439d3-2da6-4575-b5b1-4a9df9e36d8c",
+        "hora": "18:15",
+        "nombre_pdf": "Zaragoza. Estacion Intermodal"
+       },
+       {
+        "stop_id": "e3165e6d-b3c7-4d1a-abf5-01840d56e079",
+        "hora": "18:25",
+        "nombre_pdf": "Zaragoza.Avda.Cesareo Alierta, 36"
+       },
+       {
+        "stop_id": "1b24105e-a12e-47d8-8241-c120392f23cb",
+        "hora": "18:26",
+        "nombre_pdf": "Zaragoza. Avda. Cesareo Alierta, 72"
+       },
+       {
+        "stop_id": "942bb6d9-41a8-4fbe-8f0d-1bc2091cbd81",
+        "hora": "18:55",
+        "nombre_pdf": "Fuentes de Ebro.Estacion de Autobuses"
+       },
+       {
+        "stop_id": "d1ee03fb-0cd4-4a30-aaa2-e74eceb6f70c",
+        "hora": "19:10",
+        "nombre_pdf": "Mediana de Aragon. Calle Mayor"
+       },
+       {
+        "stop_id": "2b84c61a-3c05-4a37-aac9-6bec510db6bc",
+        "hora": "19:36",
+        "nombre_pdf": "Belchite. C/ Mayor, 78"
+       },
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "19:37",
+        "nombre_pdf": "Belchite. C/ Mayor, 18"
+       },
+       {
+        "stop_id": "47aaf381-78b2-45da-85d4-7087b32910a9",
+        "hora": "19:48",
+        "nombre_pdf": "Almonacid de la Cuba"
+       },
+       {
+        "stop_id": "47aaf381-78b2-45da-85d4-7087b32910a9",
+        "hora": "19:48",
+        "nombre_pdf": "Almonacid de la Cuba(cruce)"
+       },
+       {
+        "stop_id": "01724ffe-dfae-4809-8334-acaac55a9da9",
+        "hora": "19:53",
+        "nombre_pdf": "Lagata. Marquesina"
+       },
+       {
+        "stop_id": "bd2d6aac-3f09-420f-b023-505d2b73127c",
+        "hora": "19:58",
+        "nombre_pdf": "Samper del Salz. Carretera"
+       },
+       {
+        "stop_id": "da5506fc-59cb-43ba-852b-617259c0759f",
+        "hora": "20:02",
+        "nombre_pdf": "Letux"
+       },
+       {
+        "stop_id": "2eb31114-7bef-4b4e-8fd0-e095c86144ec",
+        "hora": "20:08",
+        "nombre_pdf": "Azuara. Marquesina Ctra. Zaragoza(El Portal)"
+       },
+       {
+        "stop_id": "202fa483-72d9-4433-94a6-ac6b8bea973d",
+        "hora": "20:19",
+        "nombre_pdf": "Fuendetodos"
+       }
+      ]
+     }
+    ],
+    "long_name": "Fuendetodos - Zaragoza",
+    "color": "2563EB"
+   },
+   "T12-53": {
+    "viajes": [
+     {
+      "direccion": 0,
+      "dias": [
+       "J"
+      ],
+      "paradas": [
+       {
+        "stop_id": "7b38f4ef-3681-46bb-b54f-cfa6259869e2",
+        "hora": "08:30",
+        "nombre_pdf": "Blesa"
+       },
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "08:39",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       }
+      ]
+     },
+     {
+      "direccion": 1,
+      "dias": [
+       "J"
+      ],
+      "paradas": [
+       {
+        "stop_id": "a2beda4c-a111-48f0-840c-527a9ca63f4f",
+        "hora": "14:00",
+        "nombre_pdf": "Muniesa. Marquesina C/Los Muros 35"
+       },
+       {
+        "stop_id": "7b38f4ef-3681-46bb-b54f-cfa6259869e2",
+        "hora": "14:09",
+        "nombre_pdf": "Blesa"
+       }
+      ]
+     }
+    ]
+   },
+   "T12-56": {
+    "viajes": [
+     {
+      "direccion": 0,
+      "dias": [
+       "J",
+       "L",
+       "M",
+       "V",
+       "X"
+      ],
+      "paradas": [
+       {
+        "stop_id": "041e4009-78d1-41b1-8772-7c098e612805",
+        "hora": "19:45",
+        "nombre_pdf": "Belchite Marquesinas"
+       },
+       {
+        "stop_id": "5cf5d2ef-2a29-434d-a49d-7fdaff144d3b",
+        "hora": "20:00",
+        "nombre_pdf": "Codo Marquesina"
+       }
+      ]
+     }
+    ],
+    "long_name": "Belchite - Codo",
+    "color": "2563EB"
    }
   }
  }
