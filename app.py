@@ -1164,7 +1164,9 @@ def get_mapa_lineas(linea):
             "route_id": route_id,
             "short_name": info.get("short_name", concesion),
             "long_name": info.get("long_name", ""),
-            "color": "#" + str(info.get("color", "2563EB")).lstrip("#")
+            "color": "#" + str(info.get("color", "2563EB")).lstrip("#"),
+            "a_demanda": bool(info.get("a_demanda")),
+            "telefono_reserva": info.get("telefono_reserva", "") or "",
         })
         nombre_linea = info.get("short_name", concesion)
         for parada_original in mapa.get("stops", {}).get(nombre_linea, []):
@@ -1877,6 +1879,8 @@ def get_horarios_parada(stop_id):
             "headsign": headsign,
             "hora": instante.strftime("%H:%M"),
             "timestamp": int(instante.timestamp()),
+            "a_demanda": bool(info_ruta.get("a_demanda")),
+            "telefono_reserva": info_ruta.get("telefono_reserva", "") or "",
             "direccion": str(
                 direccion_final
                 if direccion_final is not None

@@ -1,4 +1,6 @@
 import math
+import os
+import sys
 import time
 import app as app_module
 import inspect
@@ -6,6 +8,11 @@ import unittest
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 from unittest.mock import patch, Mock
+
+sys.path.insert(
+    0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts")
+)
+from importar_gtfs import etiquetas_de_servicio
 
 from app import (
     app,
@@ -2236,3 +2243,353 @@ class OptimizacionesAvanzaTests(unittest.TestCase):
         self.assertEqual(payload["buses"][0]["coche"], "4810")
         self.assertNotIn("paradas_gps_consultadas", payload)
         self.assertNotIn("buses_parciales", payload)
+
+
+class CorreccionesPdfT01T13Tests(unittest.TestCase):
+    """Horarios oficiales en PDF (T01 y T13) frente al GTFS 2026-12-03.
+
+    Las correcciones viven en data/correcciones_gtfs.json y las aplica
+    scripts/importar_gtfs.py al regenerar los .b64; el PDF oficial manda
+    sobre el GTFS. Las horas citadas son las del PDF.
+    """
+
+    def setUp(self):
+        self.client = app.test_client()
+
+    def _horario(self, codigo):
+        return GTFS_DATASETS[codigo]["schedule"]
+
+    def _etiquetas(self, codigo):
+        horario = self._horario(codigo)
+        calendario = [
+            {"service_id": sid, **servicio}
+            for sid, servicio in horario["services"].items()
+        ]
+        excepciones = [
+            {
+                "service_id": e["service_id"],
+                "date": e["date"],
+                "exception_type": e["exception_type"],
+            }
+            for e in horario["exceptions"]
+        ]
+        return etiquetas_de_servicio(calendario, excepciones)
+
+    def _viajes_ruta(self, codigo, short, direction_id=None, etiqueta=None):
+        """Pasos ordenados de cada viaje de una ruta en un servicio dado."""
+        horario = self._horario(codigo)
+        route_id = next(
+            rid
+            for rid, info in horario["routes"].items()
+            if info["short_name"] == short
+        )
+        service_ids = None
+        if etiqueta:
+            etiquetas = self._etiquetas(codigo)
+            service_ids = {
+                sid for sid, lab in etiquetas.items() if lab == etiqueta
+            }
+        viajes = {}
+        for registro in horario["stop_times"]:
+            if registro["route_id"] != route_id:
+                continue
+            if service_ids is not None and registro["service_id"] not in service_ids:
+                continue
+            if direction_id is not None and str(
+                registro.get("direction_id")
+            ) != str(direction_id):
+                continue
+            viajes.setdefault(registro["trip_id"], []).append(registro)
+        resultado = []
+        for pasos in viajes.values():
+            pasos.sort(key=lambda r: int(r.get("stop_sequence") or 0))
+            resultado.append(pasos)
+        nombres = GTFS_DATASETS[codigo]["lookup"]["stops"]
+        return resultado, nombres
+
+    def _horas(self, pasos, nombres):
+        # El GTFS trae algunos nombres con doble espacio (p. ej.
+        # "Zaragoza.  Estación Intermodal"); se colapsan para comparar.
+        return [
+            (
+                " ".join((nombres.get(p["stop_id"]) or "").split()),
+                p["departure_time"],
+            )
+            for p in pasos
+        ]
+
+    def _viaje_por_salida(self, codigo, short, direction_id, etiqueta, salida):
+        viajes, nombres = self._viajes_ruta(
+            codigo, short, direction_id=direction_id, etiqueta=etiqueta
+        )
+        for pasos in viajes:
+            if pasos and pasos[0]["departure_time"] == salida:
+                return pasos, nombres
+        self.fail(
+            f"No hay viaje {short} dir {direction_id} {etiqueta} "
+            f"con salida {salida}"
+        )
+
+    # ---- T01-12: ruta que no existía en el GTFS ----
+
+    def test_t01_12_existe_con_sus_horarios_del_pdf(self):
+        nombres = {
+            info["short_name"]
+            for info in self._horario("T01")["routes"].values()
+        }
+        self.assertIn("T01-12", nombres)
+        # Ida LMXJV 7:20 Tiermas - Jaca (PDF, pág. 24).
+        pasos, lookup = self._viaje_por_salida(
+            "T01", "T01-12", "0", "L", "07:20:00"
+        )
+        self.assertEqual(len(pasos), 12)
+        self.assertEqual(
+            self._horas(pasos, lookup),
+            [
+                ("Tiermas", "07:20:00"),
+                ("Esco", "07:27:00"),
+                ("Salvatierra de Esca", "07:30:00"),
+                ("Sigüés", "07:35:00"),
+                ("Sigües (Venta Carrica) - cruce", "07:39:00"),
+                ("Asso-Veral", "07:47:00"),
+                ("Venta del Veral", "07:53:00"),
+                ("Berdún", "08:00:00"),
+                ("Puente La Reina de Jaca. Mesón La Reina N-240", "08:11:00"),
+                ("Santa Cilia de Jaca. Marquesina", "08:20:00"),
+                ("Santa Cruz de la Seros - Rotonda", "08:27:00"),
+                ("Jaca. Estación de autobuses.", "08:47:00"),
+            ],
+        )
+        # Ida LMXJV 15:35 y Vuelta LMXJV 14:05 (PDF, págs. 24-25).
+        pasos, _ = self._viaje_por_salida(
+            "T01", "T01-12", "0", "L", "15:35:00"
+        )
+        self.assertEqual(pasos[-1]["departure_time"], "17:02:00")
+        pasos, _ = self._viaje_por_salida(
+            "T01", "T01-12", "1", "L", "14:05:00"
+        )
+        self.assertEqual(pasos[-1]["departure_time"], "15:32:00")
+        self.assertEqual(pasos[-1]["stop_id"], "corr-t01-tiermas")
+        # La parada nueva de Tiermas está en el mapa con sus coordenadas.
+        datos = self.client.get("/api/mapa/t01").get_json()
+        tiermas = next(
+            p for p in datos["stops"] if p["name"] == "Tiermas"
+        )
+        self.assertEqual(tiermas["lineas"], ["T01-12"])
+        self.assertAlmostEqual(tiermas["lat"], 42.6150615, places=4)
+        self.assertAlmostEqual(tiermas["lon"], -1.1162823, places=4)
+
+    # ---- Correcciones concretas T01 ----
+
+    def test_t01_01_horas_intermedias_son_las_del_pdf(self):
+        # Ida LMXJV 9:00 Jaca - Zaragoza (PDF, pág. 2): el GTFS ponía
+        # Sabiñánigo Est 09:16, Hostal 09:27, Huesca 10:10 e Intermodal
+        # 11:25; el PDF dice 09:19, 09:40, 10:15 y 11:30.
+        pasos, lookup = self._viaje_por_salida(
+            "T01", "T01-01", "0", "L", "09:00:00"
+        )
+        horas = dict(self._horas(pasos, lookup))
+        self.assertEqual(horas["Sabiñánigo. Estación (C/ Serrablo nº 4)"], "09:19:00")
+        self.assertEqual(horas["Hostal de Ipiés"], "09:40:00")
+        self.assertEqual(horas["Huesca. Estación de autobuses"], "10:15:00")
+        self.assertEqual(horas["Zaragoza. Intercambiador Actur"], "11:14:00")
+        self.assertEqual(horas["Zaragoza. Estación Intermodal"], "11:30:00")
+
+    def test_t01_06_servicios_s_y_df_ya_no_estan_intercambiados(self):
+        # Ida: el PDF (pág. 12) da S 08:25 y DF 08:35; el GTFS los tenía
+        # al revés (S 08:35, DF 08:25).
+        viajes_s, _ = self._viajes_ruta("T01", "T01-06", direction_id="0", etiqueta="S")
+        salidas_s = {p[0]["departure_time"] for p in viajes_s}
+        self.assertIn("08:25:00", salidas_s)
+        self.assertNotIn("08:35:00", salidas_s)
+        viajes_df, _ = self._viajes_ruta(
+            "T01", "T01-06", direction_id="0", etiqueta="DF"
+        )
+        salidas_df = {p[0]["departure_time"] for p in viajes_df}
+        self.assertIn("08:35:00", salidas_df)
+        self.assertNotIn("08:25:00", salidas_df)
+
+    def test_t01_09_sin_expedicion_fantasma_de_las_16_15(self):
+        # El GTFS tenía una salida DF/S 16:15 Panticosa - Jaca que el PDF
+        # (pág. 15) no recoge: esa expedición es a las 15:45 (LMXJV+S+DF).
+        viajes, _ = self._viajes_ruta("T01", "T01-09", direction_id="0", etiqueta="DF")
+        salidas = {p[0]["departure_time"] for p in viajes}
+        self.assertNotIn("16:15:00", salidas)
+        self.assertIn("15:45:00", salidas)
+
+    # ---- Correcciones concretas T13 ----
+
+    def test_t13_01_vuelta_paradas_de_zaragoza_segun_pdf(self):
+        # Vuelta LMXJV 7:05 (PDF, pág. 21): Pº María Agustín 7:00,
+        # Intermodal 7:05 y Calatayud 8:15, sin pasar por La Muela ni
+        # La Almunia; el GTFS ponía un 07:10 por La Muela y La Almunia.
+        pasos, lookup = self._viaje_por_salida(
+            "T13", "T13-01", "1", "L", "07:00:00"
+        )
+        self.assertEqual(
+            self._horas(pasos, lookup),
+            [
+                ("Zaragoza. María Agustín 37 (frente Museo)", "07:00:00"),
+                ("Zaragoza. Estación Intermodal", "07:05:00"),
+                ("Calatayud. Estación de autobuses", "08:15:00"),
+            ],
+        )
+
+    def test_t13_56_reconstruida_segun_pdf(self):
+        # Ida LMXJV 8:00 Aguarón - La Almunia (PDF, pág. 55): el GTFS
+        # tenía un horario completamente distinto para esta línea.
+        pasos, lookup = self._viaje_por_salida(
+            "T13", "T13-56", "0", "L", "08:00:00"
+        )
+        self.assertEqual(
+            self._horas(pasos, lookup),
+            [
+                ("Aguarón. Ctra_esquina Marin Bosqued", "08:00:00"),
+                ("Cariñena. Avda. Ribo Lahoz", "08:08:00"),
+                ("Almonacid de la Sierra. Plaza", "08:20:00"),
+                ("Alpartir. Paseo Ramón y Cajal S/N", "08:40:00"),
+                ("La Almunia de Doña Godina. Carretera de Alpartir (Marquesina)", "08:50:00"),
+                ("La Almunia de Doña Godina. Avda. Corazón de Jesús (Matadero)", "08:52:00"),
+                ("La Almunia de Doña Godina. Avda. San Juan Bosco (Marquesina EUPLA)", "08:55:00"),
+            ],
+        )
+        # Todos los viajes de T13-56 son los reconstruidos desde el PDF.
+        horario = self._horario("T13")
+        route_id = next(
+            rid
+            for rid, info in horario["routes"].items()
+            if info["short_name"] == "T13-56"
+        )
+        viajes = {
+            r["trip_id"] for r in horario["stop_times"]
+            if r["route_id"] == route_id
+        }
+        self.assertTrue(viajes)
+        self.assertTrue(all(t.startswith("corr-") for t in viajes))
+
+    def test_t13_25_y_t13_59_sin_pdf_no_se_tocan(self):
+        # T13-25 y T13-59 no están en el PDF: siguen con sus viajes GTFS
+        # originales, sin reconstruir.
+        horario = self._horario("T13")
+        for short in ("T13-25", "T13-59"):
+            route_id = next(
+                rid
+                for rid, info in horario["routes"].items()
+                if info["short_name"] == short
+            )
+            viajes = {
+                r["trip_id"] for r in horario["stop_times"]
+                if r["route_id"] == route_id
+            }
+            self.assertTrue(viajes, short)
+            self.assertTrue(
+                all(not t.startswith("corr-") for t in viajes), short
+            )
+
+    # ---- Servicio a la demanda ----
+
+    def test_registro_de_correcciones_cubre_t01_y_t13(self):
+        import json
+
+        with open("data/correcciones_gtfs.json", encoding="utf-8") as fichero:
+            correcciones = json.load(fichero)
+        self.assertEqual(len(correcciones["a_demanda"]["T01"]), 28)
+        self.assertEqual(len(correcciones["a_demanda"]["T13"]), 34)
+        self.assertEqual(correcciones["telefonos_demanda"]["T01"], "607.361.730")
+        self.assertEqual(correcciones["telefonos_demanda"]["T13"], "976 21 93 20")
+        self.assertIn("T01-12", correcciones["horarios"]["T01"])
+        self.assertIn("T13-56", correcciones["horarios"]["T13"])
+
+    def test_lineas_a_la_demanda_t01_en_api_mapa(self):
+        datos = self.client.get("/api/mapa/t01").get_json()
+        rutas = {r["short_name"]: r for r in datos["routes"]}
+        self.assertEqual(len(rutas), 55)
+        for short in ("T01-12", "T01-25", "T01-32", "T01-80"):
+            self.assertTrue(rutas[short]["a_demanda"], short)
+            self.assertEqual(rutas[short]["telefono_reserva"], "607.361.730")
+        for short in ("T01-01", "T01-06", "T01-09"):
+            self.assertFalse(rutas[short]["a_demanda"], short)
+            self.assertEqual(rutas[short]["telefono_reserva"], "")
+
+    def test_lineas_a_la_demanda_t13_en_api_mapa(self):
+        datos = self.client.get("/api/mapa/t13").get_json()
+        rutas = {r["short_name"]: r for r in datos["routes"]}
+        demanda = [r for r in rutas.values() if r["a_demanda"]]
+        self.assertEqual(len(demanda), 34)
+        self.assertTrue(all(
+            r["telefono_reserva"] == "976 21 93 20" for r in demanda
+        ))
+        # Las dos rutas que no están en el PDF no son a la demanda.
+        self.assertFalse(rutas["T13-25"]["a_demanda"])
+        self.assertFalse(rutas["T13-59"]["a_demanda"])
+        self.assertEqual(rutas["T13-25"]["telefono_reserva"], "")
+
+    def test_api_horarios_incluye_flag_a_la_demanda(self):
+        fecha = date.today() + timedelta(days=1)
+        dataset = {
+            "map": {"stops": {"T01-12": [{"id": "parada-prueba"}]}},
+            "schedule": {
+                "routes": {
+                    "ruta-demanda": {
+                        "short_name": "T01-12",
+                        "long_name": "Tiermas - Jaca",
+                        "a_demanda": True,
+                        "telefono_reserva": "607.361.730",
+                    },
+                    "ruta-normal": {
+                        "short_name": "T01-01",
+                        "long_name": "Jaca - Zaragoza",
+                    },
+                },
+                "services": {},
+                "exceptions": [{
+                    "service_id": "servicio-prueba",
+                    "date": fecha.strftime("%Y%m%d"),
+                    "exception_type": "1",
+                }],
+                "stop_times": [
+                    {
+                        "stop_id": "parada-prueba",
+                        "service_id": "servicio-prueba",
+                        "departure_time": "10:00:00",
+                        "route_id": "ruta-demanda",
+                        "headsign": "Jaca",
+                        "trip_id": "viaje-demanda",
+                        "direction_id": "0",
+                    },
+                    {
+                        "stop_id": "parada-prueba",
+                        "service_id": "servicio-prueba",
+                        "departure_time": "11:00:00",
+                        "route_id": "ruta-normal",
+                        "headsign": "Zaragoza",
+                        "trip_id": "viaje-normal",
+                        "direction_id": "0",
+                    },
+                ],
+            },
+            "has_map": True,
+            "has_schedules": True,
+            "has_realtime": False,
+        }
+        with patch("app.obtener_dataset_gtfs", return_value=dataset):
+            respuesta = self.client.get(
+                "/api/paradas/parada-prueba/horarios?concesion=T01&fecha="
+                + fecha.isoformat()
+            )
+        self.assertEqual(respuesta.status_code, 200)
+        horarios = {
+            h["linea"]: h for h in respuesta.get_json()["horarios"]
+        }
+        self.assertTrue(horarios["T01-12"]["a_demanda"])
+        self.assertEqual(horarios["T01-12"]["telefono_reserva"], "607.361.730")
+        self.assertFalse(horarios["T01-01"]["a_demanda"])
+        self.assertEqual(horarios["T01-01"]["telefono_reserva"], "")
+
+    def test_interfaz_muestra_la_nota_a_la_demanda(self):
+        html = self.client.get("/").get_data(as_text=True)
+        self.assertIn("Servicio a la demanda · Reserva con 24 h:", html)
+        self.assertIn("stop-schedule-demanda", html)
+        self.assertIn("filter-demanda", html)
+        self.assertIn("· a demanda", html)
+        self.assertIn("grupo.items[0]?.a_demanda", html)
