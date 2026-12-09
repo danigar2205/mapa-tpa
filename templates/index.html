@@ -3967,6 +3967,31 @@
       border-color: #263a45 !important;
       background: #263a45 !important;
     }
+    /* Logos con el mismo tamaño visual: el marco es igual para todos
+       (62x48 px) y object-fit: contain ajusta cada imagen al marco, pero
+       las imágenes traen distinto relleno dentro del archivo. Medido en
+       los archivos reales, la marca visible queda así sin corregir:
+       Avanza/Monbus/Therpasa ~7 px de alto, Samar/Jiménez ~10 px, ALSA
+       ~19 px, HIFE ~18 px y Aragón Sur ~34 px. Por eso los logos
+       compactos y pesados (ALSA, HIFE) se limitan a una caja de 34x12 px
+       y el apilado (Aragón Sur) a 26x16 px: la marca visible queda en
+       ~12-14 px de alto en todos, como los demás. */
+    .concession-logo-frame.logo-fit-compact .concession-logo {
+      max-width: 34px !important;
+      max-height: 12px !important;
+    }
+    /* HIFE de Busbud trae la marca en un lienzo con mucho blanco arriba
+       y abajo (la marca ocupa solo 2/3 del alto), así que con la caja de
+       12 px quedaría a 8 px de alto. Con 18 px de caja la marca visible
+       queda en ~12 px, como ALSA. */
+    .concession-logo-frame.logo-fit-hife .concession-logo {
+      max-width: 34px !important;
+      max-height: 18px !important;
+    }
+    .concession-logo-frame.logo-fit-stacked .concession-logo {
+      max-width: 26px !important;
+      max-height: 16px !important;
+    }
     .concession-logo-frame.logo-dark-frame::after { color: #fff; }
     .concession-logo-pair { flex-direction: column !important; gap: 2px !important; padding: 4px 5px !important; }
     .concession-logo-pair .concession-logo { width: 100% !important; }
@@ -8428,7 +8453,7 @@
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
             <button class="btn-menu" data-concesion="T05" data-operador="Ágreda Bus, S.L. · Grupo ALSA">
-              <span class="concession-logo-frame" title="Ágreda Bus, S.L. · Grupo ALSA" data-fallback="ALSA"><img class="concession-logo" src="https://upload.wikimedia.org/wikipedia/commons/5/52/ALSA_2019_logo.svg" alt="Logotipo de ALSA" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+              <span class="concession-logo-frame logo-fit-compact" title="Ágreda Bus, S.L. · Grupo ALSA" data-fallback="ALSA"><img class="concession-logo" src="https://upload.wikimedia.org/wikipedia/commons/5/52/ALSA_2019_logo.svg" alt="Logotipo de ALSA" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T05</span>
                 <span class="btn-subtitle">Área de Fraga-Zaragoza por el eje del Ebro</span>
@@ -8437,7 +8462,7 @@
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
             <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T06" data-operador="La Hispano de Fuente en Segures, S.A. · HIFE">
-              <span class="concession-logo-frame" title="La Hispano de Fuente en Segures, S.A. · HIFE" data-fallback="HIFE"><img class="concession-logo" src="https://busbud.imgix.net/operator-logos/hife.png?auto=format&amp;bg=0FFF&amp;fit=crop&amp;fit=fill&amp;h=630&amp;w=1200" alt="Logotipo de HIFE" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+              <span class="concession-logo-frame logo-fit-hife" title="La Hispano de Fuente en Segures, S.A. · HIFE" data-fallback="HIFE"><img class="concession-logo" src="https://busbud.imgix.net/operator-logos/hife.png?auto=format&amp;bg=0FFF&amp;fit=crop&amp;fit=fill&amp;h=630&amp;w=1200" alt="Logotipo de HIFE" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T06</span>
                 <span class="btn-subtitle">Bajo Aragón - Zaragoza</span>
@@ -8446,7 +8471,7 @@
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
             <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T07" data-operador="HIFE">
-              <span class="concession-logo-frame" title="HIFE" data-fallback="HIFE"><img class="concession-logo" src="https://www.hife.es/images/frontend/logo_primary.svg" alt="Logotipo de HIFE" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+              <span class="concession-logo-frame logo-fit-compact" title="HIFE" data-fallback="HIFE"><img class="concession-logo" src="https://www.hife.es/images/frontend/logo_primary.svg" alt="Logotipo de HIFE" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T07</span>
                 <span class="btn-subtitle">Bajo Aragón y Cuencas Mineras - Teruel</span>
@@ -8455,7 +8480,7 @@
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
             <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T08" data-operador="Líneas Regulares Aragón Sur">
-              <span class="concession-logo-frame" title="Líneas Regulares Aragón Sur" data-fallback="ARAGÓN SUR BUS"><img class="concession-logo" src="https://aragonsurbus.com/wp-content/uploads/2024/07/logo_aragon_sur_bus.png" alt="Logotipo de Aragón Sur Bus" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+              <span class="concession-logo-frame logo-fit-stacked" title="Líneas Regulares Aragón Sur" data-fallback="ARAGÓN SUR BUS"><img class="concession-logo" src="https://aragonsurbus.com/wp-content/uploads/2024/07/logo_aragon_sur_bus.png" alt="Logotipo de Aragón Sur Bus" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T08</span>
                 <span class="btn-subtitle">Maestrazgo - Teruel</span>
