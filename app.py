@@ -317,17 +317,25 @@ def resolver_destino_y_parada(concesion_key, route_id, direction_id, stop_sequen
     Busca de forma dinámica la línea dentro de la concesión activa.
     """
     r_id = str(route_id).lower() if route_id else ""
-    dir_key = f"dir_{direction_id}" if direction_id in [0, 1, "0", "1"] else "dir_1"
+    # Sin direction_id fiable no se asume un sentido: antes caía por
+    # defecto a dir_1, que podía ser el sentido contrario sin que nada
+    # lo detectara. El destino queda como "En trayecto" y el llamador
+    # decide el fallback.
+    dir_key = (
+        f"dir_{direction_id}"
+        if direction_id in [0, 1, "0", "1"]
+        else None
+    )
 
     destino = "En trayecto"
     paradas = []
 
     concesion_data = CONCESIONES.get(concesion_key, {})
-    
+
     # Buscar coincidencia exacta o por subcadena del ID de ruta
     for rid, info in concesion_data.items():
         if rid.lower() in r_id or r_id in rid.lower():
-            if dir_key in info:
+            if dir_key and dir_key in info:
                 destino = info[dir_key]["destino"]
                 paradas = info[dir_key]["paradas"]
             break
@@ -1236,9 +1244,12 @@ def resolver_sentido_llegada_gtfs(dataset, trip_id, direction_id_rt, destino_act
     El trip_headsign GTFS es el nombre del corredor («Fraga - Zaragoza por
     Pueblos») y es idéntico en ambos sentidos, así que no distingue el
     sentido: el sentido legible es la localidad de la última parada del
-    viaje (el término real). Solo si el viaje no está en los datos
-    estáticos se usa el headsign publicado y, en último caso, el destino
-    ya calculado. No se inventa ningún destino.
+    viaje (el término real). Si el viaje no está en los datos estáticos,
+    el sentido NO cae al headsign genérico: se usa el destino ya calculado
+    solo si es distinto del headsign genérico, y si tampoco hay direction_id
+    fiable, el sentido es "Sentido no disponible" (con la dirección cuando
+    se conoce, para no mezclar los dos sentidos en el mismo grupo).
+    No se inventa ningún destino.
     """
     headsign = None
     direction_id_estatico = None
@@ -1259,9 +1270,21 @@ def resolver_sentido_llegada_gtfs(dataset, trip_id, direction_id_rt, destino_act
     destino_final = obtener_destino_final_viaje_gtfs(dataset, trip_id) if trip_id else None
     sentido = extraer_localidad_parada_gtfs(destino_final)
     if not sentido:
-        sentido = headsign
-    if not sentido:
-        sentido = str(destino_actual or "").strip() or "Destino no disponible"
+        destino_limpio = str(destino_actual or "").strip()
+        # Genérico es el nombre del corredor ("A - B ..."), idéntico en
+        # ambos sentidos. Un destino de una sola localidad ("Fraga") sí
+        # distingue el sentido y se puede usar.
+        headsign_generico = (
+            " - " in str(headsign or "")
+            or " - " in destino_limpio
+            or not destino_limpio
+        )
+        if destino_limpio and not headsign_generico:
+            sentido = destino_limpio
+        elif direction_id in (0, 1):
+            sentido = "Sentido no disponible (dirección " + str(direction_id) + ")"
+        else:
+            sentido = "Sentido no disponible"
     return sentido, headsign, direction_id
 
 
@@ -1842,7 +1865,9 @@ def get_horarios_parada(stop_id):
         instante = datetime.combine(
             fecha, datetime.min.time(), tzinfo=ZONA_HORARIA
         ) + timedelta(seconds=segundos)
-        if fecha == hoy and instante < ahora - timedelta(minutes=1):
+        # Una salida programada ya pasada no se muestra como "Llegando":
+        # si su hora ya pasó, se retira (antes se conservaba hasta 1 min).
+        if fecha == hoy and instante < ahora:
             continue
 
         horarios.append({
@@ -1889,6 +1914,10 @@ def get_buses(linea):
     print(f"-> Consultando API de autobuses para la concesión {linea_objetivo}...")
     fuentes = FUENTES_GTFSRT_POR_CONCESION.get(linea_objetivo, {})
     if not fuentes:
+        # Concesión inexistente: 404, distinto de una concesión válida
+        # sin feed de tiempo real o sin vehículos (200 y []).
+        if linea_objetivo not in GTFS_DATASETS:
+            return jsonify({"error": "Concesión desconocida: " + linea_objetivo}), 404
         return jsonify([])
 
     dataset = obtener_dataset_gtfs(linea_objetivo)

@@ -9,6 +9,7 @@
   <!-- Fuentes e Iconos -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <!-- Leaflet CSS -->
@@ -254,7 +255,7 @@
       outline: none;
       transition: border-color .15s ease, box-shadow .15s ease;
     }
-    .feedback-field input::placeholder, .feedback-field textarea::placeholder { color: #9aa8b5; }
+    .feedback-field input::placeholder, .feedback-field textarea::placeholder { color: #5f7484; }
     .feedback-field input:hover, .feedback-field select:hover, .feedback-field textarea:hover { border-color: #b5c5d2; }
     .feedback-field input:focus, .feedback-field select:focus, .feedback-field textarea:focus {
       border-color: #3689ad;
@@ -262,13 +263,13 @@
     }
     .feedback-field textarea { min-height: 126px; resize: vertical; line-height: 1.55; }
     .feedback-textarea-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .feedback-help { margin-top: 5px; color: #8a9aa8; font-size: 10px; line-height: 1.4; }
-    .feedback-counter { margin-top: 5px; color: #8393a2; font-size: 10px; font-variant-numeric: tabular-nums; }
+    .feedback-help { margin-top: 5px; color: #5b6f7e; font-size: 10px; line-height: 1.4; }
+    .feedback-counter { margin-top: 5px; color: #5b6f7e; font-size: 10px; font-variant-numeric: tabular-nums; }
     .feedback-counter.near-limit { color: #ad741c; font-weight: 700; }
     .feedback-counter.at-limit { color: #b83232; font-weight: 700; }
     .feedback-guidelines {
       margin-top: 7px;
-      color: #7b8996;
+      color: #5b6f7e;
       font-size: 10px;
       line-height: 1.45;
     }
@@ -313,6 +314,7 @@
     .feedback-status.error::before { content: "!"; background: #f8e5e3; color: #a83f39; }
     .feedback-status:not(.success):not(.error):not(.checking):not(.loading)::before { content: "i"; }
     .feedback-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    #btn-reintentar-buzon { margin-top: 10px; }
     .feedback-action {
       display: inline-flex;
       align-items: center;
@@ -411,7 +413,7 @@
     }
     @keyframes feedback-check-draw { to { stroke-dashoffset: 0; } }
     .feedback-success h3 { color: #20384c; font-size: 21px; font-weight: 750; }
-    .feedback-success p { max-width: 340px; margin: 8px 0 20px; color: #718394; font-size: 12px; line-height: 1.55; }
+    .feedback-success p { max-width: 340px; margin: 8px 0 20px; color: #54687a; font-size: 12px; line-height: 1.55; }
     .feedback-success .feedback-action { min-width: 170px; }
     .feedback-card.is-complaint .feedback-hero-icon {
       border-color: #ecd8cb;
@@ -659,7 +661,7 @@
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
     }
 
-    .badge-text h1 {
+    .badge-text h1, .badge-text h2 {
       font-size: 1rem;
       font-weight: 700;
       color: #f8fafc;
@@ -833,7 +835,7 @@
     .occ-gray { background: #f1f5f9; color: #64748b; }
     .btn-layer { background: rgba(255,255,255,.1); color: #e2e8f0; border: 1px solid rgba(255,255,255,.15); min-width: 78px; }
     .btn-layer.active { background: rgba(37,99,235,.24); border-color: rgba(96,165,250,.7); color: #bfdbfe; }
-    .footer-actions { display: flex; align-items: center; justify-content: flex-start; gap: 8px; flex-wrap: nowrap; }
+    .footer-actions { display: flex; align-items: center; justify-content: flex-start; gap: 8px; flex-wrap: wrap; }
     .footer-actions .btn-menu-back { margin-right: auto; }
     @media (max-width: 480px) {
       .footer-actions { gap: 5px; }
@@ -875,6 +877,8 @@
     .search-result-name { font-size: 11px; font-weight: 700; }
     .search-result-meta { font-size: 10px; color: #94a3b8; white-space: nowrap; }
     .search-empty { padding: 10px; font-size: 11px; color: #94a3b8; }
+    .search-more { width: 100%; border: 0; border-top: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.05); color: #bfdbfe; text-align: center; padding: 9px 10px; cursor: pointer; font-size: 11px; font-weight: 700; }
+    .search-more:hover { background: rgba(255,255,255,.12); }
     .line-filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
     .filter-caption { color: #94a3b8; font-size: 10px; text-transform: uppercase; font-weight: 800; letter-spacing: .05em; margin-right: 2px; }
     .line-filter { display: inline-flex; align-items: center; gap: 4px; border: 1px solid rgba(255,255,255,.12); border-radius: 99px; padding: 4px 7px; background: rgba(255,255,255,.04); color: #94a3b8; font-size: 10px; font-weight: 800; cursor: pointer; }
@@ -907,7 +911,7 @@
     }
     @media (max-width: 480px) {
       .header-card { padding: 12px; }
-      .footer-actions { gap: 5px; flex-wrap: nowrap; }
+      .footer-actions { gap: 5px; flex-wrap: wrap; }
       .btn-action { padding: 6px 8px; font-size: .7rem; }
     }
 
@@ -1179,8 +1183,8 @@
 
     button:focus-visible, input:focus-visible, select:focus-visible,
     textarea:focus-visible {
-      outline: 2px solid #60c8ff;
-      outline-offset: 3px;
+      outline: 3px solid #a16207;
+      outline-offset: 2px;
     }
 
     /* Inicio: selector de concesiones con aspecto de aplicación. */
@@ -1315,7 +1319,7 @@
       color: var(--tpa-ink);
       font-size: 11px;
     }
-    .concession-search input::placeholder { color: #9ba39f; }
+    .concession-search input::placeholder { color: #5f7484; }
     .concession-search input:focus { outline: 0; }
     .concession-search > span {
       flex: 0 0 auto;
@@ -1465,7 +1469,7 @@
     }
 
     .badge-text { min-width: 0; }
-    .badge-text h1 {
+    .badge-text h1, .badge-text h2 {
       color: #f6f9fd;
       font-size: 15px;
       line-height: 1.25;
@@ -1882,7 +1886,7 @@
       .header-title { gap: 8px; margin-bottom: 11px; }
       .line-badge { gap: 9px; }
       .badge-tag { min-width: 48px; min-height: 42px; padding: 6px 9px; border-radius: 12px; font-size: 15px; }
-      .badge-text h1 { font-size: 13px; }
+      .badge-text h1, .badge-text h2 { font-size: 13px; }
       .badge-text p { font-size: 10px; }
       .header-quick-actions { gap: 6px; }
       .live-status { min-height: 30px; padding: 4px 8px; font-size: 9px; }
@@ -2033,7 +2037,7 @@
     /* Teléfonos estrechos: evitar que la fila de búsqueda se desborde. */
     @media (max-width: 380px) {
       .header-card { padding: 11px; }
-      .badge-text h1 { font-size: 12px; }
+      .badge-text h1, .badge-text h2 { font-size: 12px; }
       .badge-text p { font-size: 9px; }
       .header-quick-actions { gap: 4px; }
       .live-status { padding: 4px 6px; font-size: 8px; }
@@ -2492,7 +2496,7 @@
       background: linear-gradient(145deg, #1686c8, #2056c4);
     }
 
-    .header-card .badge-text h1 {
+    .header-card .badge-text h1, .badge-text h2 {
       font-size: 14px;
       letter-spacing: -.025em;
     }
@@ -2885,7 +2889,7 @@
       background: #fff;
     }
 
-    .bus-popup-details > div span { color: #8293a4; font-size: 8px; font-weight: 750; }
+    .bus-popup-details > div span { color: #5b6b7c; font-size: 8px; font-weight: 750; }
     .bus-popup-details > div strong { color: #243d56; font-size: 10px; line-height: 1.35; overflow-wrap: anywhere; }
 
     .bus-popup-occupancy {
@@ -3531,6 +3535,11 @@
       --tpa-blue: #174e72;
       --tpa-green: #176b43;
       --tpa-sidebar: 392px;
+      --tpa-red: #ED1D23;
+      --tpa-rule: #cbd5dc;
+      --radio-sm: 8px;
+      --radio-md: 12px;
+      --radio-lg: 20px;
     }
 
     html, body {
@@ -3540,7 +3549,7 @@
       overflow: hidden !important;
       background: var(--tpa-paper) !important;
       color: var(--tpa-ink) !important;
-      font-family: Arial, "Segoe UI", sans-serif !important;
+      font-family: 'Plus Jakarta Sans', Arial, "Segoe UI", sans-serif !important;
       font-size: 14px !important;
       line-height: 1.45 !important;
       -webkit-font-smoothing: antialiased;
@@ -3548,12 +3557,12 @@
     }
     *, *::before, *::after { box-sizing: border-box !important; }
     button, input, textarea, select {
-      font-family: Arial, "Segoe UI", sans-serif !important;
+      font-family: 'Plus Jakarta Sans', Arial, "Segoe UI", sans-serif !important;
       line-height: 1.35 !important;
     }
     button { -webkit-tap-highlight-color: transparent; }
     button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 3px solid #e0a323 !important;
+      outline: 3px solid #a16207 !important;
       outline-offset: 2px !important;
     }
 
@@ -3719,7 +3728,7 @@
       letter-spacing: .11em !important;
       line-height: 1.4 !important;
     }
-    .home-intro h1 {
+    .home-intro h1, .home-intro h2 {
       margin: 19px 0 16px !important;
       color: var(--tpa-ink) !important;
       font-size: clamp(34px, 4vw, 49px) !important;
@@ -3728,7 +3737,7 @@
       line-height: 1.08 !important;
       overflow-wrap: normal !important;
     }
-    .home-intro h1 em { color: var(--tpa-accent) !important; font-style: normal !important; }
+    .home-intro h2 .title-accent { color: var(--tpa-accent) !important; }
     .home-lead {
       max-width: 390px !important;
       margin: 0 !important;
@@ -3937,7 +3946,7 @@
       content: attr(data-fallback);
       display: none;
       color: #344d5d;
-      font-size: 8px;
+      font-size: 10px;
       font-weight: 900;
       line-height: 1.15;
       text-align: center;
@@ -4199,7 +4208,7 @@
       font-weight: 800 !important;
     }
     .badge-text { min-width: 0 !important; }
-    .badge-text h1 { color: var(--tpa-ink) !important; font-size: 15px !important; font-weight: 800 !important; line-height: 1.25 !important; overflow-wrap: anywhere !important; }
+    .badge-text h1, .badge-text h2 { color: var(--tpa-ink) !important; font-size: 15px !important; font-weight: 800 !important; line-height: 1.25 !important; overflow-wrap: anywhere !important; }
     .badge-text p { margin-top: 3px !important; color: var(--tpa-muted) !important; font-size: 11px !important; line-height: 1.35 !important; }
     .header-quick-actions { display: inline-flex !important; align-items: center !important; flex: 0 0 auto !important; gap: 8px !important; }
     .live-status {
@@ -4462,7 +4471,7 @@
         padding: 22px 0 24px !important;
       }
       .home-intro { max-width: none !important; padding: 0 !important; }
-      .home-intro h1 { margin: 12px 0 !important; font-size: clamp(33px, 9vw, 43px) !important; }
+      .home-intro h1, .home-intro h2 { margin: 12px 0 !important; font-size: clamp(33px, 9vw, 43px) !important; }
       .home-lead { max-width: none !important; font-size: 13px !important; }
       .home-stat-row { max-width: 460px !important; margin-top: 17px !important; padding: 11px 0 !important; }
       .home-stat strong { font-size: 25px !important; }
@@ -4491,7 +4500,7 @@
       .sidebar-brand-mark { width: 30px !important; height: 30px !important; flex-basis: 30px !important; }
       .header-title { gap: 8px !important; margin-bottom: 8px !important; }
       .badge-tag { min-width: 43px !important; min-height: 36px !important; font-size: 12px !important; }
-      .badge-text h1 { font-size: 14px !important; }
+      .badge-text h1, .badge-text h2 { font-size: 14px !important; }
       .badge-text p { font-size: 10px !important; }
       .live-status { font-size: 9px !important; padding: 4px 6px !important; }
       .panel-toggle-button { width: 32px !important; height: 32px !important; }
@@ -4951,6 +4960,7 @@
     body.theme-dark .home-brand,
     body.theme-dark .home-brand-copy strong,
     body.theme-dark .home-intro h1,
+    body.theme-dark .home-intro h2,
     body.theme-dark .home-stat strong,
     body.theme-dark .home-network-heading h2,
     body.theme-dark .network-count strong,
@@ -5056,7 +5066,7 @@
       border-color: #344958 !important;
     }
     body.theme-dark .sidebar-brand-lockup strong,
-    body.theme-dark .badge-text h1,
+    body.theme-dark .badge-text h1, .badge-text h2,
     body.theme-dark .fleet-section-heading h2,
     body.theme-dark .tools-section-heading,
     body.theme-dark .favorites-panel-heading {
@@ -5256,6 +5266,7 @@
     body.theme-dark .home-brand,
     body.theme-dark .home-brand-copy strong,
     body.theme-dark .home-intro h1,
+    body.theme-dark .home-intro h2,
     body.theme-dark .home-stat strong,
     body.theme-dark .home-network-heading h2,
     body.theme-dark .network-count strong,
@@ -5278,7 +5289,7 @@
     body.theme-dark .footer-separator {
       color: #ed858a !important;
     }
-    body.theme-dark .home-intro h1 em { color: #ed858a !important; }
+    body.theme-dark .home-intro h2 .title-accent { color: #ed858a !important; }
     body.theme-dark .home-live-note {
       border-color: #3f5d5b !important;
       background: #142b31 !important;
@@ -5384,7 +5395,7 @@
       border-color: #344b59 !important;
     }
     body.theme-dark .sidebar-brand-lockup strong,
-    body.theme-dark .badge-text h1,
+    body.theme-dark .badge-text h1, .badge-text h2,
     body.theme-dark .fleet-section-heading h2,
     body.theme-dark .tools-section-heading,
     body.theme-dark .favorites-panel-heading {
@@ -6102,7 +6113,7 @@
       letter-spacing: -.025em !important;
     }
     #header-card.dashboard-sidebar .badge-text { min-width: 0 !important; }
-    #header-card.dashboard-sidebar .badge-text h1 {
+    #header-card.dashboard-sidebar .badge-text h1, .badge-text h2 {
       color: #f3f7fa !important;
       font-size: 16px !important;
       font-weight: 800 !important;
@@ -6651,7 +6662,7 @@
       #header-card.dashboard-sidebar .live-status { min-height: 23px !important; padding: 3px 6px !important; font-size: 7px !important; }
       #header-card.dashboard-sidebar .panel-toggle-button { width: 25px !important; height: 25px !important; flex-basis: 25px !important; }
       #header-card.dashboard-sidebar .badge-tag { min-width: 43px !important; min-height: 39px !important; font-size: 13px !important; }
-      #header-card.dashboard-sidebar .badge-text h1 { font-size: 13px !important; }
+      #header-card.dashboard-sidebar .badge-text h1, .badge-text h2 { font-size: 13px !important; }
       #header-card.dashboard-sidebar .badge-text p { font-size: 9px !important; }
       #header-card.dashboard-sidebar .info-grid { margin-top: 8px !important; padding: 8px !important; }
       #header-card.dashboard-sidebar .info-label { font-size: 7px !important; }
@@ -6767,7 +6778,7 @@
         font-size: 13px !important;
       }
       #header-card.dashboard-sidebar .badge-text { min-width: 0 !important; }
-      #header-card.dashboard-sidebar .badge-text h1 {
+      #header-card.dashboard-sidebar .badge-text h1, .badge-text h2 {
         font-size: 13px !important;
         line-height: 1.25 !important;
         overflow-wrap: anywhere !important;
@@ -7569,6 +7580,17 @@
       font-size: 8px !important;
       line-height: 1.4 !important;
     }
+    .home-favorites-alert {
+      margin: 8px 1px 0 !important;
+      padding: 8px 10px !important;
+      border: 1px solid #e8b84b !important;
+      border-radius: 8px !important;
+      background: #fff7e0 !important;
+      color: #7a4a00 !important;
+      font-size: 10px !important;
+      line-height: 1.45 !important;
+    }
+    .home-favorites-alert[hidden] { display: none !important; }
 
     body.theme-dark .home-favorites {
       border-color: #3a5260 !important;
@@ -7622,6 +7644,7 @@
     body.theme-dark .home-favorites-empty strong { color: #dce7ec !important; }
     body.theme-dark .home-favorites-empty small,
     body.theme-dark .home-favorites-note { color: #a0b3bd !important; }
+    body.theme-dark .home-favorites-alert { background: #3a2c07 !important; border-color: #8a6d1f !important; color: #ffd98a !important; }
 
     @media (max-width: 720px) {
       .home-favorites { margin-bottom: 10px !important; border-radius: 12px !important; }
@@ -7682,7 +7705,7 @@
       margin: 16px 0 12px; color: #172b36; font-size: clamp(31px, 4.2vw, 48px);
       font-weight: 800; letter-spacing: -.045em; line-height: 1.08;
     }
-    .gateway-heading h1 em { color: #2f8174; font-style: normal; }
+    .gateway-heading h1 .title-accent { color: #2f8174; }
     .gateway-heading p { margin: 0; color: #5b6c70; font-size: 15px; line-height: 1.6; }
     .gateway-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .gateway-card {
@@ -7745,7 +7768,7 @@
     .gateway-action-disabled:disabled {
       border: 1px solid #d1d9d3;
       background: #e9eeea;
-      color: #74817a;
+      color: #4f5f56;
       cursor: not-allowed;
       opacity: 1;
       filter: none;
@@ -7757,12 +7780,12 @@
       filter: none;
       transform: none;
     }
-    .gateway-card-tag-pending { background: #edf0e8; color: #68765d; }
+    .gateway-card-tag-pending { background: #edf0e8; color: #55634c; }
     .gateway-action i { flex: 0 0 auto; font-size: 13px; }
     .gateway-footer {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
       gap: 14px; margin-top: 28px; padding-top: 15px; border-top: 1px solid #dbe2dc;
-      color: #788781; font-size: 10px; letter-spacing: .06em;
+      color: #4d5f56; font-size: 10px; letter-spacing: .06em;
     }
     #selector-plataforma .gateway-avanza-access-button {
       display: inline-flex !important; flex: 0 0 auto !important;
@@ -7795,7 +7818,7 @@
     .gateway-footer span:first-child { color: #425c57; font-weight: 900; letter-spacing: .12em; }
     /* El selector de red es siempre claro; la preferencia guardada se aplica al entrar en Mapa TPA. */
     #selector-plataforma { color-scheme: light !important; }
-    @media (max-width: 720px) {
+    @media (max-width: 700px) {
       #selector-plataforma { align-items: flex-start; padding: 28px 17px 22px; }
       .gateway-shell { margin: auto; }
       .gateway-heading { margin-bottom: 23px; text-align: left; }
@@ -8013,6 +8036,149 @@
       .avanza-login-card { padding: 21px; }
     }
 
+
+    /* ================================================================
+       PARCHE ACCESIBILIDAD 2026-12-09 (capa final: manda por ser la
+       última del <style> y usar !important donde la capa 4 ya lo usa).
+       Capas: 1 base ~1-1137 · 2 premium ~1138-2941 · 3 identidad
+       ~2942-3521 · 4 sistema accesible ~3522-8017 (casi todo !important,
+       tema claro, Arial) · 5 este parche. Sin navegador disponible, los
+       valores se verificaron por orden de capas y especificidad, no por
+       estilo computado; conviene confirmarlos en el navegador.
+       No toca Avanza (panel/login/sondeo) ni la lógica de negocio.
+       ================================================================ */
+
+    /* M19 · Foco visible único: 3px + offset 2px. Un solo color no llega
+       a 3:1 sobre blanco y sobre azul oscuro a la vez (#e0a323: 2,23:1
+       sobre blanco; #60c8ff: 1,87:1 sobre blanco), así que el sistema es
+       ámbar oscuro #a16207 en claro (4,92:1 sobre blanco; 3,63:1 sobre
+       #0f172a) y ámbar claro #e8bd65 en oscuro (10,11:1 sobre #0f172a).
+       Neutraliza los outline:none/0 sin sustituto visible. */
+    #pantalla-inicio :focus-visible,
+    #selector-plataforma :focus-visible,
+    #header-card :focus-visible,
+    #map :focus-visible,
+    .feedback-modal :focus-visible,
+    #mapa-tpa-loader :focus-visible {
+      outline: 3px solid #a16207 !important;
+      outline-offset: 2px !important;
+    }
+    body.theme-dark #pantalla-inicio :focus-visible,
+    body.theme-dark #selector-plataforma :focus-visible,
+    body.theme-dark #header-card :focus-visible,
+    body.theme-dark #map :focus-visible,
+    body.theme-dark .feedback-modal :focus-visible,
+    body.theme-dark #mapa-tpa-loader :focus-visible {
+      outline-color: #e8bd65 !important;
+    }
+
+    /* A8 · Tamaño mínimo de lectura 11px y contraste AA. Verificado:
+       #5b6f7e sobre blanco 5,22:1; #5b6b7c sobre blanco 5,47:1;
+       #4b5b6a sobre blanco 6,99:1; #a9c4d3 sobre #172b3a 7,99:1.
+       #94a3b8 ya pasa (6,14:1) sobre los fondos oscuros del panel, así
+       que ahí se conserva; solo se oscurece donde el fondo es claro. */
+    .feedback-help, .feedback-counter, .feedback-guidelines,
+    .feedback-status { font-size: 11px !important; }
+    .feedback-counter.near-limit { color: #8a5a00 !important; }
+    .stop-schedule-count { color: #5b6f7e !important; font-size: 11px !important; }
+    .stop-schedule-time small { color: #5b6f7e !important; font-size: 11px !important; }
+    .stop-schedule-time.live small { color: #15803d !important; }
+    .stop-arrival-updated { color: #5b6f7e !important; font-size: 11px !important; }
+    .stop-arrival-line, .stop-popup-label, .stop-schedule-line { font-size: 11px !important; }
+    .stop-arrival-time small { font-size: 11px !important; }
+    .arrival-status { font-size: 11px !important; }
+    .bus-popup-details > div span { color: #5b6b7c !important; font-size: 11px !important; }
+    .bus-popup-details > div strong { font-size: 11px !important; }
+    .search-result-meta, .favorites-note, .filter-caption, .line-filter,
+    .line-filter-summary, .line-filter-title { font-size: 11px !important; }
+    #header-card.dashboard-sidebar .search-result-meta,
+    #header-card.dashboard-sidebar .favorites-note { color: #4b5b6a !important; font-size: 11px !important; }
+    body.theme-dark #header-card.dashboard-sidebar .search-result-meta,
+    body.theme-dark #header-card.dashboard-sidebar .favorites-note { color: #9eb1bd !important; font-size: 11px !important; }
+    .info-label { font-size: 11px !important; }
+    #header-card.dashboard-sidebar .info-label { font-size: 11px !important; }
+    #header-card.dashboard-sidebar .info-value { font-size: 11px !important; }
+    .badge-text p { font-size: 11px !important; }
+    #header-card.dashboard-sidebar .badge-text p { font-size: 11px !important; }
+    .live-status { font-size: 11px !important; }
+    #header-card.dashboard-sidebar .live-status { font-size: 11px !important; }
+    .fleet-metric, .fleet-occupancy { font-size: 11px !important; }
+    .fleet-next-stop { font-size: 11px !important; }
+    .fleet-state { font-size: 11px !important; }
+    #header-card.dashboard-sidebar .fleet-state { color: #4b5b6a !important; font-size: 11px !important; }
+    body.theme-dark #header-card.dashboard-sidebar .fleet-state { color: #a6bac4 !important; font-size: 11px !important; }
+    .fleet-filter-summary { font-size: 11px !important; }
+    #header-card.dashboard-sidebar .fleet-filter-summary { color: #4b5b6a !important; font-size: 11px !important; }
+    body.theme-dark #header-card.dashboard-sidebar .fleet-filter-summary { color: #a6bac4 !important; font-size: 11px !important; }
+    .fleet-route-group-copy small { font-size: 11px !important; }
+    .fleet-route-group-copy strong { font-size: 11px !important; }
+    #header-card.dashboard-sidebar .fleet-route-group-copy small { color: #4b5b6a !important; font-size: 11px !important; }
+    body.theme-dark #header-card.dashboard-sidebar .fleet-route-group-copy small { color: #a9c4d3 !important; font-size: 11px !important; }
+    #header-card.dashboard-sidebar .fleet-route-group-copy strong { font-size: 11px !important; }
+    .home-favorites-copy small { font-size: 11px !important; }
+    .home-favorite-stop-meta { font-size: 11px !important; }
+    .home-favorite-stop-name { font-size: 11px !important; }
+    .concession-search > span { font-size: 11px !important; }
+    .gateway-footer { font-size: 11px !important; }
+    .mapa-tpa-loader-status { font-size: 11px !important; }
+    .line-filter-action { font-size: 11px !important; }
+
+    /* M18 · Zonas táctiles 44px en controles. .fleet-metric y
+       .fleet-occupancy son texto informativo (no controles) y no se
+       estiran a 44px para no romper las tarjetas de flota. */
+    .panel-toggle-button { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; }
+    #header-card.dashboard-sidebar .panel-toggle-button { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; flex-basis: 44px !important; }
+    .feedback-close { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; }
+    .btn-action { min-height: 44px !important; }
+    #header-card.dashboard-sidebar .footer-actions .btn-action { min-height: 44px !important; font-size: 11px !important; }
+    .home-favorite-action { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; }
+    .line-filter { min-height: 44px !important; }
+    .line-filter-toggle { min-height: 44px !important; }
+    .line-filter-action { min-height: 44px !important; }
+    .tool-button { min-height: 44px !important; height: 44px !important; min-width: 44px !important; }
+    .stop-search-row .tool-button:last-child { min-height: 44px !important; }
+    .fleet-route-group-toggle { min-height: 44px !important; }
+    #header-card.dashboard-sidebar .fleet-route-group-toggle { min-height: 44px !important; }
+    .theme-toggle { min-height: 44px !important; }
+
+    /* M17 · El pie envuelve en todos los anchos (la capa 4 solo lo hacía
+       a <=380px) y a 320px los botones de capa no fuerzan el ancho. */
+    .footer-actions { flex-wrap: wrap !important; }
+    @media (max-width: 380px) {
+      .footer-actions .btn-layer { min-width: 0 !important; }
+    }
+
+    /* A9 · Motivo visible en tarjetas bloqueadas. La píldora "Disponible"
+       de la capa 3 usaba texto claro sobre fondo claro en tema claro
+       (#bbf7d0 sobre pastilla translúcida, ~1,6:1); en claro pasa a fondo
+       verde oscuro sólido (8,3:1). */
+    .btn-menu.btn-deshabilitado .concession-status { color: #4b5b6a !important; font-size: 11px !important; }
+    body.theme-dark .btn-menu.btn-deshabilitado .concession-status { color: #a9c4d3 !important; }
+    .btn-menu.is-available .concession-status { background: #14532d !important; border-color: #14532d !important; color: #dcfce7 !important; font-size: 11px !important; }
+    body.theme-dark .btn-menu.is-available .concession-status { background: rgba(4, 50, 48, .28) !important; border-color: rgba(134, 239, 172, .23) !important; color: #bbf7d0 !important; }
+    .catalog-error { margin: 10px 0 0 !important; padding: 10px 12px !important; border: 1px solid #f3c2c0 !important; border-radius: var(--radio-md) !important; background: #fef2f2 !important; color: #991b1b !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1.45 !important; }
+    .catalog-error[hidden] { display: none !important; }
+
+    /* B14 · Fallback de logo también en oscuro, según el fondo del marco:
+       marco blanco -> texto oscuro (#344d5d, 8,88:1); marco oscuro ->
+       texto blanco. */
+    body.theme-dark .concession-logo-frame:not(.logo-dark-frame)::after { color: #344d5d !important; font-size: 10px !important; }
+    body.theme-dark .concession-logo-frame.logo-dark-frame::after { color: #ffffff !important; font-size: 10px !important; }
+
+    /* B16 · Variante oscura explícita del loader (la base ya es oscura;
+       aquí se fija para theme-dark) y de los marcadores de bus. */
+    body.theme-dark #mapa-tpa-loader { background: radial-gradient(ellipse at 50% 38%, rgba(44, 91, 121, .28), transparent 48%), linear-gradient(145deg, #0b1420 0%, #0a121e 58%, #070d16 100%) !important; }
+    body.theme-dark .mapa-tpa-loader-caption { color: #c2d1dc !important; }
+    body.theme-dark .mapa-tpa-loader-status { color: #a9c4d3 !important; }
+    body.theme-dark .bus-marker-icon { border-color: #0b1424 !important; box-shadow: 0 8px 18px rgba(0, 0, 0, .55) !important; }
+    body.theme-dark .bus-marker-pulse { background: var(--bus-color, rgba(96, 165, 250, 0.4)) !important; }
+
+    /* M20 · Error del loader (oculta la barra de progreso al fallar). */
+    #mapa-tpa-loader.is-error .mapa-tpa-loader-track { visibility: hidden !important; }
+    .mapa-tpa-loader-error { margin-top: 16px !important; color: #fecaca !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1.45 !important; }
+    .mapa-tpa-loader-retry { min-height: 44px !important; margin-top: 14px !important; padding: 0 20px !important; border: 0 !important; border-radius: var(--radio-md) !important; background: #2563eb !important; color: #ffffff !important; font: inherit !important; font-size: 13px !important; font-weight: 800 !important; cursor: pointer !important; }
+    .mapa-tpa-loader-error[hidden], .mapa-tpa-loader-retry[hidden] { display: none !important; }
+
   </style>
 </head>
 <body>
@@ -8023,7 +8189,9 @@
       <div class="mapa-tpa-loader-brand">MAPA TPA</div>
       <div class="mapa-tpa-loader-caption">Preparando el mapa y los servicios de transporte</div>
       <div class="mapa-tpa-loader-track" aria-hidden="true"></div>
-      <div class="mapa-tpa-loader-status">Descargando recursos</div>
+      <div class="mapa-tpa-loader-status" id="estado-loader">Cargando mapa…</div>
+      <p class="mapa-tpa-loader-error" id="error-loader" role="alert" hidden>No se pudo cargar el mapa. Comprueba la conexión e inténtalo de nuevo.</p>
+      <button type="button" class="mapa-tpa-loader-retry" id="btn-reintentar-loader" hidden>Reintentar</button>
     </div>
   </div>
 
@@ -8033,7 +8201,7 @@
     <div class="gateway-shell">
       <header class="gateway-heading">
         <span class="gateway-eyebrow"><span class="gateway-eyebrow-dot"></span> MOVILIDAD · ARAGÓN</span>
-        <h1 id="gateway-title">¿Qué red de transporte<br><em>quieres consultar?</em></h1>
+        <h1 id="gateway-title">¿Qué red de transporte<br><span class="title-accent">quieres consultar?</span></h1>
         <p>Selecciona una plataforma para acceder a la información de transporte que necesitas.</p>
       </header>
 
@@ -8107,10 +8275,10 @@
 
           <div class="gateway-card-copy">
             <h2>Consorcio de Transportes del Área de Zaragoza</h2>
-            <p>La integración del transporte del área de Zaragoza se habilitará cuando estén disponibles los datos GTFS y GTFS-RT del Consorcio. Hasta entonces, este acceso permanecerá desactivado.</p>
+            <p>La integración del transporte del área de Zaragoza se habilitará cuando estén disponibles los datos <abbr title="General Transit Feed Specification (GTFS)">GTFS</abbr> y <abbr title="General Transit Feed Specification Realtime (GTFS-RT): datos en tiempo real">GTFS-RT</abbr> del Consorcio. Hasta entonces, este acceso permanecerá desactivado.</p>
           </div>
 
-          <button type="button" class="gateway-action gateway-action-ctaz gateway-action-disabled" disabled aria-disabled="true" title="Disponible cuando se integren GTFS y GTFS-RT">
+          <button type="button" class="gateway-action gateway-action-ctaz gateway-action-disabled" disabled aria-disabled="true" title="Disponible cuando se integren los datos GTFS (horarios) y GTFS-RT (tiempo real)">
             <span>Próximamente · integración pendiente</span>
             <i class="fa-solid fa-lock" aria-hidden="true"></i>
           </button>
@@ -8158,7 +8326,7 @@
       <main class="home-main">
         <section class="home-intro" aria-labelledby="home-title">
           <span class="home-eyebrow">RED INTERURBANA DE ARAGÓN</span>
-          <h1 id="home-title">Transporte público<br><em>en Aragón.</em></h1>
+          <h2 id="home-title">Transporte público<br><span class="title-accent">en Aragón.</span></h2>
           <p class="home-lead">Consulta las concesiones de transporte, localiza paradas y revisa los horarios de los autobuses que conectan nuestros municipios.</p>
 
           <div class="home-stat-row">
@@ -8167,7 +8335,7 @@
               <span>concesiones<br>de transporte</span>
             </div>
             <div class="home-stat">
-              <strong>01</strong>
+              <strong>1</strong>
               <span>concesión con<br>GPS en directo</span>
             </div>
           </div>
@@ -8199,6 +8367,7 @@
             <span id="contador-concesiones">15 concesiones</span>
           </div>
           <p class="concession-search-empty" id="estado-buscador-concesiones" hidden>No hay concesiones que coincidan con la búsqueda.</p>
+          <p class="catalog-error" id="error-catalogo-concesiones" role="alert" hidden>No se pudo cargar el catálogo; solo T05 disponible.</p>
 
           <section class="home-favorites" aria-label="Paradas favoritas">
             <button type="button" class="home-favorites-toggle" id="btn-favoritos-inicio"
@@ -8217,127 +8386,143 @@
                 <span>Lista común de concesiones</span>
               </div>
               <div class="home-favorites-list" id="lista-favoritos-inicio"></div>
+              <p class="home-favorites-alert" id="aviso-favoritos-inicio" role="status" aria-live="polite" hidden></p>
               <p class="home-favorites-note">Selecciona una parada para abrir su concesión en el mapa. Los avisos requieren permiso del navegador y que Mapa TPA permanezca abierto.</p>
             </div>
           </section>
           <div class="lista-botones" aria-label="Listado de concesiones">
-            <button class="btn-menu btn-deshabilitado" disabled data-concesion="T01" data-operador="Avanza Movilidad Integral, S.L.">
-              <span class="concession-logo-frame" role="img" aria-label="Logotipo de Avanza" title="Avanza Movilidad Integral, S.L." data-fallback="AVANZA"><img class="concession-logo" src="https://www.zaragoza.es/cont/paginas/medioambiente/bosque-zaragozanos/empresas/AVANZA_Logo.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T01" data-operador="Avanza Movilidad Integral, S.L.">
+              <span class="concession-logo-frame" title="Avanza Movilidad Integral, S.L." data-fallback="AVANZA"><img class="concession-logo" src="https://www.zaragoza.es/cont/paginas/medioambiente/bosque-zaragozanos/empresas/AVANZA_Logo.png" alt="Logotipo de Avanza" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T01</span>
                 <span class="btn-subtitle">Jacetania y Alto Gállego - Zaragoza</span>
+                <span class="concession-status">En preparación</span>
               </span>
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" disabled data-concesion="T02" data-operador="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus">
-              <span class="concession-logo-frame" role="img" aria-label="Logotipo de Monbus" title="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus" data-fallback="MONBUS"><img class="concession-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Monbuslogo.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T02" data-operador="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus">
+              <span class="concession-logo-frame" title="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus" data-fallback="MONBUS"><img class="concession-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Monbuslogo.png" alt="Logotipo de Monbus" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T02</span>
                 <span class="btn-subtitle">Sobrarbe y Ribagorza - Barbastro</span>
+                <span class="concession-status">En preparación</span>
               </span>
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" disabled data-concesion="T03" data-operador="Avanza Movilidad Integral, S.L.">
-              <span class="concession-logo-frame" role="img" aria-label="Logotipo de Avanza" title="Avanza Movilidad Integral, S.L." data-fallback="AVANZA"><img class="concession-logo" src="https://www.zaragoza.es/cont/paginas/medioambiente/bosque-zaragozanos/empresas/AVANZA_Logo.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T03" data-operador="Avanza Movilidad Integral, S.L.">
+              <span class="concession-logo-frame" title="Avanza Movilidad Integral, S.L." data-fallback="AVANZA"><img class="concession-logo" src="https://www.zaragoza.es/cont/paginas/medioambiente/bosque-zaragozanos/empresas/AVANZA_Logo.png" alt="Logotipo de Avanza" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T03</span>
                 <span class="btn-subtitle">Fraga - Huesca por Monzón</span>
+                <span class="concession-status">En preparación</span>
               </span>
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" disabled data-concesion="T04" data-operador="Therpasa">
-              <span class="concession-logo-frame" role="img" aria-label="Logotipo de Therpasa" title="Therpasa" data-fallback="THERPASA"><img class="concession-logo" src="https://busbud.imgix.net/operator-logos/therpasa.png?auto=format&amp;bg=0FFF&amp;fit=crop&amp;fit=fill&amp;h=630&amp;w=1200" alt="Therpasa" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T04" data-operador="Therpasa">
+              <span class="concession-logo-frame" title="Therpasa" data-fallback="THERPASA"><img class="concession-logo" src="https://busbud.imgix.net/operator-logos/therpasa.png?auto=format&amp;bg=0FFF&amp;fit=crop&amp;fit=fill&amp;h=630&amp;w=1200" alt="Logotipo de Therpasa" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T04</span>
                 <span class="btn-subtitle">Monegros - Huesca y Zaragoza</span>
+                <span class="concession-status">En preparación</span>
               </span>
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
             <button class="btn-menu" data-concesion="T05" data-operador="Ágreda Bus, S.L. · Grupo ALSA">
-              <span class="concession-logo-frame" role="img" aria-label="Logotipo de ALSA" title="Ágreda Bus, S.L. · Grupo ALSA" data-fallback="ALSA"><img class="concession-logo" src="https://upload.wikimedia.org/wikipedia/commons/5/52/ALSA_2019_logo.svg" alt="ALSA" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+              <span class="concession-logo-frame" title="Ágreda Bus, S.L. · Grupo ALSA" data-fallback="ALSA"><img class="concession-logo" src="https://upload.wikimedia.org/wikipedia/commons/5/52/ALSA_2019_logo.svg" alt="Logotipo de ALSA" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T05</span>
                 <span class="btn-subtitle">Área de Fraga-Zaragoza por el eje del Ebro</span>
+                <span class="concession-status">Disponible</span>
               </span>
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" disabled data-concesion="T06" data-operador="La Hispano de Fuente en Segures, S.A. · HIFE">
-              <span class="concession-logo-frame" role="img" aria-label="Logotipo de HIFE" title="La Hispano de Fuente en Segures, S.A. · HIFE" data-fallback="HIFE"><img class="concession-logo" src="https://busbud.imgix.net/operator-logos/hife.png?auto=format&amp;bg=0FFF&amp;fit=crop&amp;fit=fill&amp;h=630&amp;w=1200" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T06" data-operador="La Hispano de Fuente en Segures, S.A. · HIFE">
+              <span class="concession-logo-frame" title="La Hispano de Fuente en Segures, S.A. · HIFE" data-fallback="HIFE"><img class="concession-logo" src="https://busbud.imgix.net/operator-logos/hife.png?auto=format&amp;bg=0FFF&amp;fit=crop&amp;fit=fill&amp;h=630&amp;w=1200" alt="Logotipo de HIFE" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T06</span>
                 <span class="btn-subtitle">Bajo Aragón - Zaragoza</span>
+                <span class="concession-status">En preparación</span>
               </span>
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" disabled data-concesion="T07" data-operador="Hife">
-              <span class="concession-logo-frame" role="img" aria-label="Logotipo de Hife" title="Hife" data-fallback="HIFE"><img class="concession-logo" src="https://www.hife.es/images/frontend/logo_primary.svg" alt="Hife" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T07" data-operador="HIFE">
+              <span class="concession-logo-frame" title="HIFE" data-fallback="HIFE"><img class="concession-logo" src="https://www.hife.es/images/frontend/logo_primary.svg" alt="Logotipo de HIFE" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T07</span>
                 <span class="btn-subtitle">Bajo Aragón y Cuencas Mineras - Teruel</span>
+                <span class="concession-status">En preparación</span>
               </span>
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" disabled data-concesion="T08" data-operador="Líneas Regulares Aragón Sur">
-              <span class="concession-logo-frame" role="img" aria-label="Logotipo de Aragón Sur Bus" title="Líneas Regulares Aragón Sur" data-fallback="ARAGÓN SUR BUS"><img class="concession-logo" src="https://aragonsurbus.com/wp-content/uploads/2024/07/logo_aragon_sur_bus.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T08" data-operador="Líneas Regulares Aragón Sur">
+              <span class="concession-logo-frame" title="Líneas Regulares Aragón Sur" data-fallback="ARAGÓN SUR BUS"><img class="concession-logo" src="https://aragonsurbus.com/wp-content/uploads/2024/07/logo_aragon_sur_bus.png" alt="Logotipo de Aragón Sur Bus" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T08</span>
                 <span class="btn-subtitle">Maestrazgo - Teruel</span>
+                <span class="concession-status">En preparación</span>
               </span>
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" disabled data-concesion="T09" data-operador="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus">
-              <span class="concession-logo-frame" role="img" aria-label="Logotipo de Monbus" title="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus" data-fallback="MONBUS"><img class="concession-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Monbuslogo.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T09" data-operador="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus">
+              <span class="concession-logo-frame" title="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus" data-fallback="MONBUS"><img class="concession-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Monbuslogo.png" alt="Logotipo de Monbus" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T09</span>
                 <span class="btn-subtitle">Gúdar-Javalambre - Teruel</span>
+                <span class="concession-status">En preparación</span>
               </span>
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" disabled data-concesion="T10" data-operador="Autocares Samar">
-              <span class="concession-logo-frame logo-dark-frame" role="img" aria-label="Logotipo de Samar" title="Autocares Samar" data-fallback="SAMAR"><img class="concession-logo" src="https://www.samar.es/images/logo/logo.taocr7ksdm.svg" alt="Samar" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T10" data-operador="Autocares Samar">
+              <span class="concession-logo-frame logo-dark-frame" title="Autocares Samar" data-fallback="SAMAR"><img class="concession-logo" src="https://www.samar.es/images/logo/logo.taocr7ksdm.svg" alt="Logotipo de Samar" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T10</span>
                 <span class="btn-subtitle">Serranía de Albarracín - Teruel</span>
+                <span class="concession-status">En preparación</span>
               </span>
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" disabled data-concesion="T11" data-operador="Transporte de Viajeros Zaragoza-Teruel, S.L. · Jiménez Movilidad">
-              <span class="concession-logo-frame" role="img" aria-label="Logotipo de Jiménez Movilidad" title="Transporte de Viajeros Zaragoza-Teruel, S.L. · Jiménez Movilidad" data-fallback="JIMÉNEZ"><img class="concession-logo" src="https://busbud.imgix.net/operator-logos/jimenez.png?auto=format&amp;bg=0FFF&amp;fit=crop&amp;fit=fill&amp;h=630&amp;w=1200" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T11" data-operador="Transporte de Viajeros Zaragoza-Teruel, S.L. · Jiménez Movilidad">
+              <span class="concession-logo-frame" title="Transporte de Viajeros Zaragoza-Teruel, S.L. · Jiménez Movilidad" data-fallback="JIMÉNEZ"><img class="concession-logo" src="https://busbud.imgix.net/operator-logos/jimenez.png?auto=format&amp;bg=0FFF&amp;fit=crop&amp;fit=fill&amp;h=630&amp;w=1200" alt="Logotipo de Jiménez Movilidad" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T11</span>
                 <span class="btn-subtitle">Teruel - Zaragoza por Calamocha</span>
+                <span class="concession-status">En preparación</span>
               </span>
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" disabled data-concesion="T12" data-operador="La Veloz, S.A. · Grupo Samar">
-              <span class="concession-logo-frame logo-dark-frame" role="img" aria-label="Logotipo de Samar" title="La Veloz, S.A. · Grupo Samar" data-fallback="SAMAR"><img class="concession-logo" src="https://www.samar.es/images/logo/logo.taocr7ksdm.svg" alt="Samar" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T12" data-operador="La Veloz, S.A. · Grupo Samar">
+              <span class="concession-logo-frame logo-dark-frame" title="La Veloz, S.A. · Grupo Samar" data-fallback="SAMAR"><img class="concession-logo" src="https://www.samar.es/images/logo/logo.taocr7ksdm.svg" alt="Logotipo de Samar" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T12</span>
                 <span class="btn-subtitle">Campo de Belchite - Zaragoza</span>
+                <span class="concession-status">En preparación</span>
               </span>
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" disabled data-concesion="T13" data-operador="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus">
-              <span class="concession-logo-frame" role="img" aria-label="Logotipo de Monbus" title="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus" data-fallback="MONBUS"><img class="concession-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Monbuslogo.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T13" data-operador="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus">
+              <span class="concession-logo-frame" title="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus" data-fallback="MONBUS"><img class="concession-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Monbuslogo.png" alt="Logotipo de Monbus" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T13</span>
                 <span class="btn-subtitle">Calatayud y Aranda - Zaragoza</span>
+                <span class="concession-status">En preparación</span>
               </span>
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" disabled data-concesion="T14" data-operador="Aragón Movilidad, S.L. · agrupación Monbus–LINEcar">
+            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T14" data-operador="Aragón Movilidad, S.L. · agrupación Monbus–LINEcar">
               <span class="concession-logo-frame concession-logo-pair" role="img" aria-label="Logotipos de Monbus y LINEcar" title="Aragón Movilidad, S.L. · agrupación Monbus–LINEcar" data-fallback="MONBUS · LINECAR"><img class="concession-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Monbuslogo.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"><img class="concession-logo" src="https://busbud.imgix.net/operator-logos/Linecar.png?auto=format&amp;bg=0FFF&amp;fit=crop&amp;fit=fill&amp;h=630&amp;w=1200" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T14</span>
                 <span class="btn-subtitle">Moncayo y Campo de Borja - Zaragoza</span>
+                <span class="concession-status">En preparación</span>
               </span>
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" disabled data-concesion="T15" data-operador="Therpasa">
-              <span class="concession-logo-frame" role="img" aria-label="Logotipo de Therpasa" title="Therpasa" data-fallback="THERPASA"><img class="concession-logo" src="https://busbud.imgix.net/operator-logos/therpasa.png?auto=format&amp;bg=0FFF&amp;fit=crop&amp;fit=fill&amp;h=630&amp;w=1200" alt="Therpasa" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
+            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T15" data-operador="Therpasa">
+              <span class="concession-logo-frame" title="Therpasa" data-fallback="THERPASA"><img class="concession-logo" src="https://busbud.imgix.net/operator-logos/therpasa.png?auto=format&amp;bg=0FFF&amp;fit=crop&amp;fit=fill&amp;h=630&amp;w=1200" alt="Logotipo de Therpasa" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T15</span>
                 <span class="btn-subtitle">Cinco Villas - Zaragoza</span>
+                <span class="concession-status">En preparación</span>
               </span>
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
             </button>
@@ -8392,7 +8577,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
         <span>El mensaje se envía de forma privada al equipo de Mapa TPA.</span>
       </div>
-      <form id="form-buzon">
+      <form id="form-buzon" novalidate>
         <div id="feedback-form-content">
           <p class="feedback-form-intro">Datos del mensaje</p>
           <div class="feedback-grid">
@@ -8410,7 +8595,7 @@
           </div>
           <div class="feedback-field">
             <label for="buzon-mensaje">Mensaje *</label>
-            <textarea id="buzon-mensaje" name="mensaje" minlength="20" maxlength="5000" required placeholder="Describe tu sugerencia o el problema que has encontrado..."></textarea>
+            <textarea id="buzon-mensaje" name="mensaje" minlength="20" maxlength="5000" required placeholder="Describe tu sugerencia o el problema que has encontrado…"></textarea>
             <div class="feedback-textarea-footer">
               <p class="feedback-help">Entre 20 y 5.000 caracteres.</p>
               <p class="feedback-guidelines">Mantén un tono respetuoso. No se admiten insultos, amenazas ni mensajes ofensivos.</p>
@@ -8431,7 +8616,8 @@
             <label for="buzon-web">No rellenes este campo</label>
             <input id="buzon-web" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
-          <p class="feedback-status checking" id="feedback-estado" role="status" aria-live="polite">Comprobando disponibilidad del buzón...</p>
+          <p class="feedback-status checking" id="feedback-estado" role="status" aria-live="polite">Comprobando disponibilidad del buzón…</p>
+          <button type="button" class="feedback-action" id="btn-reintentar-buzon" hidden>Reintentar comprobación</button>
           <div class="feedback-actions">
             <button type="button" class="feedback-action" id="btn-cancelar-buzon">Cancelar</button>
             <button type="submit" class="feedback-action primary" id="btn-enviar-buzon" disabled>Enviar mensaje</button>
@@ -8441,6 +8627,7 @@
           <div class="feedback-spinner" aria-hidden="true"></div>
           <h3>Enviando mensaje</h3>
           <p>Estamos enviando tu mensaje de forma segura.</p>
+          <p id="feedback-enviando-aviso" hidden>Espera a que termine el envío antes de cerrar el buzón.</p>
         </div>
         <div class="feedback-success" id="feedback-exito" hidden aria-live="polite">
           <div class="feedback-success-mark" aria-hidden="true">
@@ -8491,7 +8678,7 @@
         <div class="line-badge">
           <span class="badge-tag" id="badge-linea-tag">T05</span>
           <div class="badge-text">
-            <h1 id="vehicle-title">Buscando autobuses...</h1>
+            <h2 id="vehicle-title">Buscando autobuses…</h2>
             <p id="vehicle-subtitle">Localización en tiempo real</p>
           </div>
         </div>
@@ -8501,7 +8688,7 @@
     <div class="info-grid">
       <div class="info-item">
         <span class="info-label">Vehículos identificados</span>
-        <span class="info-value" id="bus-info">Conectando...</span>
+        <span class="info-value" id="bus-info">Conectando…</span>
       </div>
       <div class="info-item">
         <span class="info-label">Última actualización</span>
@@ -8525,7 +8712,7 @@
             <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
           </button>
         </div>
-        <div class="search-results" id="resultados-paradas" hidden></div>
+        <div class="search-results" id="resultados-paradas" role="status" aria-live="polite" hidden></div>
         <div class="line-filter-row" id="contenedor-filtros-lineas" hidden>
           <button class="line-filter-toggle" id="btn-toggle-filtros-lineas" type="button"
             aria-expanded="false" aria-controls="panel-filtros-lineas">
@@ -8541,7 +8728,7 @@
               <button class="line-filter-action" id="btn-desmarcar-todas-lineas" type="button">Desmarcar todas</button>
             </div>
             <input id="buscador-filtros-lineas" type="search" autocomplete="off"
-              placeholder="Buscar línea..." aria-label="Buscar línea">
+              placeholder="Buscar línea…" aria-label="Buscar línea">
             <div id="lista-filtros-lineas"></div>
           </div>
         </div>
@@ -8624,7 +8811,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
 
-    // Preferencia de apariencia persistente (claro por defecto).
+    // Preferencia de apariencia persistente (si no hay guardada, se respeta prefers-color-scheme).
     (() => {
       const claveTema = 'mapa-tpa-tema-v1';
       const botonesTema = () => Array.from(document.querySelectorAll('[data-theme-toggle]'));
@@ -8645,9 +8832,11 @@
           try { localStorage.setItem(claveTema, oscuro ? 'dark' : 'light'); } catch (_) {}
         }
       };
-      let modoGuardado = 'light';
-      try { modoGuardado = localStorage.getItem(claveTema) || 'light'; } catch (_) {}
-      aplicarTema(modoGuardado === 'dark');
+      let modoGuardado = null;
+      try { modoGuardado = localStorage.getItem(claveTema); } catch (_) {}
+      // Sin preferencia guardada, respetar la del sistema operativo/navegador.
+      const modoSistemaOscuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      aplicarTema(modoGuardado ? modoGuardado === 'dark' : modoSistemaOscuro);
       document.addEventListener('click', evento => {
         const boton = evento.target.closest('[data-theme-toggle]');
         if (!boton) return;
@@ -8658,14 +8847,35 @@
 
 
     // Mostrar una breve transición de entrada mientras termina de cargar la página.
+    // El texto del loader refleja el estado real y, si Leaflet no carga, muestra
+    // un error visible con reintento en lugar de ocultar el loader sin más.
     (() => {
       const loader = document.getElementById('mapa-tpa-loader');
       if (!loader) return;
+      const estado = document.getElementById('estado-loader');
+      const error = document.getElementById('error-loader');
+      const reintento = document.getElementById('btn-reintentar-loader');
+      const setEstado = texto => { if (estado) estado.textContent = texto; };
+      const mostrarErrorLoader = () => {
+        if (error) error.hidden = false;
+        if (reintento) reintento.hidden = false;
+        setEstado('No se pudo cargar el mapa');
+        loader.classList.add('is-error');
+      };
+      if (reintento) reintento.addEventListener('click', () => window.location.reload());
+      // Si un script externo falla (p. ej. Leaflet sin conexión), avisar en
+      // cuanto se sepa, sin esperar al temporizador de seguridad.
+      window.addEventListener('error', evento => {
+        if (evento && evento.target && evento.target.tagName === 'SCRIPT') mostrarErrorLoader();
+      }, true);
       const startedAt = Date.now();
       let finished = false;
       const finishLoading = () => {
         if (finished) return;
         finished = true;
+        // Leaflet es imprescindible para el mapa: si no cargó, no ocultar el loader.
+        if (typeof window.L === 'undefined') { mostrarErrorLoader(); return; }
+        setEstado('Cargando concesiones…');
         const minimumVisible = 850;
         const remaining = Math.max(0, minimumVisible - (Date.now() - startedAt));
         window.setTimeout(() => {
@@ -8711,13 +8921,24 @@
     let intervaloTimer = null;
     let solicitudEnCurso = false;
     let intervaloLlegadasParada = null;
+    let intervaloCuentaAtras = null;
+    let popupParadaAbierto = null;
+    let ultimaActualizacionFlota = null;
+    const filtrosLineasPorConcesion = {};
+    let concesionFiltrosActual = null;
     let restaurarPanelMovilTrasPopup = false;
     let marcadoresParadas = {};
     let listaParadas = [];
     let filtrosLineas = { 'T05-01': true, 'T05-20': true, 'T05-50': true };
     const gruposFlotaPlegados = new Set();
     const CLAVE_FAVORITOS = 'mapa-tpa-favoritos-v1';
+    const CLAVE_FAVORITOS_CORRUPTOS = 'mapa-tpa-favoritos-v1-corrupto';
+    const LIMITE_FAVORITOS = 50;
+    let ultimoEstadoFavoritosGuardado = null;
+    let avisosFavoritosPendientes = [];
+    let avisoPermisoNotificacionesMostrado = false;
     let favoritosParadas = leerFavoritos();
+    ultimoEstadoFavoritosGuardado = JSON.parse(JSON.stringify(favoritosParadas));
     let intervaloAlertasFavoritos = null;
     let herramientasInicializadas = false;
     let catalogoConcesiones = {};
@@ -8797,43 +9018,169 @@
           const disponible = codigo === 'T05' && !!configuracion.disponible;
           const estadoInterfaz = codigo === 'T05'
             ? (configuracion.estado || 'Disponible')
-            : 'Próximamente';
+            : 'En preparación';
 
-          boton.disabled = !disponible;
+          // Botón enfocable aunque no esté disponible: el motivo es texto visible
+          // dentro de la tarjeta y no solo el title.
+          if (disponible) boton.removeAttribute('aria-disabled');
+          else boton.setAttribute('aria-disabled', 'true');
           boton.classList.toggle('btn-deshabilitado', !disponible);
           boton.classList.toggle('is-available', disponible);
           boton.title = estadoInterfaz + (boton.dataset.operador ? ' · Operador: ' + boton.dataset.operador : '');
-          if (subtitulo) subtitulo.innerHTML = escaparHTML(configuracion.descripcion) +
-            '<small class="concession-status">' + escaparHTML(estadoInterfaz) + '</small>';
+          if (subtitulo) subtitulo.textContent = configuracion.descripcion;
+          const estadoVisible = boton.querySelector('.concession-status');
+          if (estadoVisible) estadoVisible.textContent = estadoInterfaz;
           boton.onclick = disponible ? () => iniciarMapa(codigo) : null;
         });
+        const avisoError = document.getElementById('error-catalogo-concesiones');
+        if (avisoError) avisoError.hidden = true;
         renderFavoritos();
       } catch (error) {
         console.warn('No se pudo cargar el catálogo de concesiones:', error);
+        const avisoError = document.getElementById('error-catalogo-concesiones');
+        if (avisoError) avisoError.hidden = false;
         const botonT05 = lista.querySelector('[data-concesion="T05"]');
         if (botonT05) {
           botonT05.classList.add('is-available');
           botonT05.classList.remove('btn-deshabilitado');
+          botonT05.removeAttribute('aria-disabled');
+          const estadoT05 = botonT05.querySelector('.concession-status');
+          if (estadoT05) estadoT05.textContent = 'Disponible';
           botonT05.onclick = () => iniciarMapa('T05');
         }
         renderFavoritos();
       }
     }
 
+    function portadaVisible() {
+      return document.getElementById('pantalla-inicio')?.style.display !== 'none';
+    }
+
+    // Aviso visible en el panel de favoritos de la portada. En el mapa la
+    // portada no se ve, así que ahí se avisa además con un diálogo.
+    function mostrarAvisoFavoritos(mensaje) {
+      const aviso = document.getElementById('aviso-favoritos-inicio');
+      if (aviso) {
+        aviso.textContent = mensaje;
+        aviso.hidden = false;
+      }
+      if (!portadaVisible()) alert(mensaje);
+    }
+
+    // Valida la forma de un favorito guardado (B10): id, concesión y nombre
+    // con los tipos correctos. Devuelve el favorito normalizado o null.
+    function validarFavorito(entrada) {
+      if (!entrada || typeof entrada !== 'object' || Array.isArray(entrada)) return null;
+      const id = String(entrada.id ?? '').trim();
+      const concesion = String(entrada.concesion ?? '').trim().toUpperCase();
+      const nombre = String(entrada.nombre ?? '').trim();
+      if (!id || !concesion || !nombre) return null;
+      const favorito = {
+        id,
+        concesion,
+        nombre,
+        avisos: entrada.avisos === true,
+        notificados: Array.isArray(entrada.notificados)
+          ? entrada.notificados.filter(item => typeof item === 'string').slice(-30)
+          : []
+      };
+      const lat = Number(entrada.lat);
+      const lon = Number(entrada.lon);
+      if (Number.isFinite(lat)) favorito.lat = lat;
+      if (Number.isFinite(lon)) favorito.lon = lon;
+      return favorito;
+    }
+
+    function validarListaFavoritos(lista) {
+      const validos = [];
+      let descartados = 0;
+      (Array.isArray(lista) ? lista : []).forEach(entrada => {
+        const favorito = validarFavorito(entrada);
+        if (favorito) validos.push(favorito);
+        else descartados += 1;
+      });
+      return { validos, descartados };
+    }
+
+    // El JSON está roto: intentar rescatar los objetos sueltos del array.
+    function recuperarFavoritosCorruptos(texto) {
+      const validos = [];
+      const candidatos = String(texto || '').match(/\{[^{}]*\}/g) || [];
+      candidatos.forEach(fragmento => {
+        try {
+          const favorito = validarFavorito(JSON.parse(fragmento));
+          if (favorito) validos.push(favorito);
+        } catch (_) { /* Fragmento irrecuperable: se ignora. */ }
+      });
+      return validos;
+    }
+
     function leerFavoritos() {
+      let crudo;
       try {
-        const almacenados = JSON.parse(localStorage.getItem(CLAVE_FAVORITOS) || '[]');
-        return Array.isArray(almacenados) ? almacenados : [];
+        crudo = localStorage.getItem(CLAVE_FAVORITOS) || '[]';
       } catch (_) {
+        avisosFavoritosPendientes.push('No se han podido leer las paradas favoritas guardadas en este navegador.');
         return [];
       }
+      let almacenados;
+      try {
+        almacenados = JSON.parse(crudo);
+      } catch (_) {
+        // No tirar todo por un JSON corrupto: conservar la copia original
+        // en otra clave e intentar rescatar los elementos válidos.
+        try {
+          localStorage.setItem(CLAVE_FAVORITOS_CORRUPTOS, crudo);
+        } catch (_) { /* Sin almacenamiento no se puede conservar la copia. */ }
+        const rescatados = recuperarFavoritosCorruptos(crudo);
+        if (rescatados.length) {
+          avisosFavoritosPendientes.push(
+            'Tus paradas favoritas guardadas estaban dañadas: se han recuperado ' +
+            rescatados.length + ' de ellas. La copia original se ha conservado para no perderla.'
+          );
+        } else {
+          avisosFavoritosPendientes.push(
+            'Tus paradas favoritas guardadas estaban dañadas y no se han podido recuperar. ' +
+            'La copia original se ha conservado para no perderla.'
+          );
+        }
+        return rescatados;
+      }
+      if (!Array.isArray(almacenados)) {
+        avisosFavoritosPendientes.push('Los favoritos guardados tenían un formato inesperado y se han descartado.');
+        return [];
+      }
+      const { validos, descartados } = validarListaFavoritos(almacenados);
+      if (descartados > 0) {
+        avisosFavoritosPendientes.push(
+          'Se han descartado ' + descartados + (descartados === 1 ? ' favorito guardado' : ' favoritos guardados') +
+          ' con datos incompletos.'
+        );
+      }
+      if (validos.length > LIMITE_FAVORITOS) {
+        avisosFavoritosPendientes.push(
+          'Tienes más favoritos guardados que el límite de ' + LIMITE_FAVORITOS +
+          ': solo se conservan los ' + LIMITE_FAVORITOS + ' primeros.'
+        );
+        return validos.slice(0, LIMITE_FAVORITOS);
+      }
+      return validos;
     }
 
     function guardarFavoritos() {
       try {
         localStorage.setItem(CLAVE_FAVORITOS, JSON.stringify(favoritosParadas));
+        ultimoEstadoFavoritosGuardado = JSON.parse(JSON.stringify(favoritosParadas));
       } catch (error) {
         console.warn('No se pudieron guardar los favoritos en este navegador:', error);
+        // Revertir el cambio en memoria: el estado anterior sigue guardado.
+        if (Array.isArray(ultimoEstadoFavoritosGuardado)) {
+          favoritosParadas = JSON.parse(JSON.stringify(ultimoEstadoFavoritosGuardado));
+        }
+        mostrarAvisoFavoritos(
+          'No se han podido guardar los favoritos en este navegador. ' +
+          'Se ha restaurado la lista anterior; revisa el almacenamiento del navegador e inténtalo de nuevo.'
+        );
       }
       renderFavoritos();
     }
@@ -8880,7 +9227,10 @@
       }
 
       const marcador = marcadoresParadas[String(stopId)];
-      if (!marcador || !map) return;
+      if (!marcador || !map) {
+        alert('No se ha podido cargar esta parada. Comprueba la conexión e inténtalo de nuevo.');
+        return;
+      }
       if (!paradasVisibles) alternarParadas();
       map.flyTo(marcador.getLatLng(), 16, { duration: 0.8 });
       marcador.openPopup();
@@ -8890,16 +9240,25 @@
       if (buscador) buscador.value = '';
     }
 
+    let ultimasCoincidenciasBusqueda = [];
+    let ultimoDetalleBusqueda = '';
+    let limiteResultadosBusqueda = 8;
+    const PASO_VER_MAS_BUSQUEDA = 20;
+
     function mostrarResultadosParadas(paradas, detalle = '') {
       const contenedor = document.getElementById('resultados-paradas');
       if (!contenedor) return;
+      ultimasCoincidenciasBusqueda = Array.isArray(paradas) ? paradas : [];
+      ultimoDetalleBusqueda = detalle;
       if (!paradas.length) {
         contenedor.innerHTML = '<div class="search-empty">' +
           escaparHTML(detalle || 'No se han encontrado paradas.') + '</div>';
         contenedor.hidden = false;
         return;
       }
-      contenedor.innerHTML = paradas.slice(0, 8).map(parada => {
+      const visibles = paradas.slice(0, limiteResultadosBusqueda);
+      const restantes = paradas.length - visibles.length;
+      contenedor.innerHTML = visibles.map(parada => {
         const lineas = (parada.lineas || []).join(' · ');
         const distancia = Number.isFinite(parada.distancia)
           ? (parada.distancia < 1000 ? Math.round(parada.distancia) + ' m' : (parada.distancia / 1000).toFixed(1) + ' km')
@@ -8908,7 +9267,9 @@
           '<span class="search-result-name">' + escaparHTML(parada.name) + '</span>' +
           '<span class="search-result-meta">' + escaparHTML(distancia) + '</span>' +
         '</button>';
-      }).join('');
+      }).join('') + (restantes > 0
+        ? '<button type="button" class="search-result search-more" data-accion="ver-mas">Ver más resultados (' + restantes + ' más)</button>'
+        : '');
       contenedor.hidden = false;
     }
 
@@ -8927,6 +9288,7 @@
           distancia: distanciaEntrePuntos(latitude, longitude, Number(parada.lat), Number(parada.lon))
         })).sort((a, b) => a.distancia - b.distancia);
         map.setView([latitude, longitude], 14);
+        limiteResultadosBusqueda = 8;
         mostrarResultadosParadas(cercanas, 'No hay paradas cargadas.');
       }, error => {
         if (boton) boton.disabled = false;
@@ -8959,6 +9321,13 @@
       if (indice >= 0) {
         favoritosParadas.splice(indice, 1);
       } else {
+        if (favoritosParadas.length >= LIMITE_FAVORITOS) {
+          mostrarAvisoFavoritos(
+            'Ya tienes ' + LIMITE_FAVORITOS + ' paradas favoritas, el máximo permitido. ' +
+            'Elimina alguna para añadir otra.'
+          );
+          return;
+        }
         favoritosParadas.push({
           id: String(parada.id),
           concesion,
@@ -8976,6 +9345,14 @@
       const contenedor = document.getElementById('lista-favoritos-inicio');
       const contador = document.getElementById('contador-favoritos-inicio');
       if (contador) contador.textContent = String(favoritosParadas.length);
+      if (avisosFavoritosPendientes.length) {
+        const aviso = document.getElementById('aviso-favoritos-inicio');
+        if (aviso) {
+          aviso.textContent = avisosFavoritosPendientes.join(' ');
+          aviso.hidden = false;
+        }
+        avisosFavoritosPendientes = [];
+      }
       if (!contenedor) return;
       if (!favoritosParadas.length) {
         contenedor.innerHTML =
@@ -9049,15 +9426,39 @@
       if (permiso === 'granted') {
         favorito.avisos = true;
         guardarFavoritos();
-        comprobarAlertasFavoritos();
+        iniciarSondeoAlertasFavoritos();
       } else {
         alert('No se han autorizado las notificaciones. Puedes activarlas desde los ajustes del navegador.');
       }
     }
 
+    // Arranca el sondeo de avisos si aún no existe (sin duplicar el
+    // intervalo) y hace una comprobación inmediata. Se usa también desde
+    // la portada, no solo al entrar en el mapa.
+    function iniciarSondeoAlertasFavoritos() {
+      if (intervaloAlertasFavoritos) return;
+      intervaloAlertasFavoritos = setInterval(comprobarAlertasFavoritos, 60000);
+      comprobarAlertasFavoritos();
+    }
+
     let consultaAlertasEnCurso = false;
     async function comprobarAlertasFavoritos() {
-      if (consultaAlertasEnCurso || !('Notification' in window) || Notification.permission !== 'granted') return;
+      if (consultaAlertasEnCurso || !('Notification' in window)) return;
+      if (Notification.permission === 'denied') {
+        const conAvisos = favoritosParadas.filter(favorito => favorito.avisos);
+        if (conAvisos.length && !avisoPermisoNotificacionesMostrado) {
+          avisoPermisoNotificacionesMostrado = true;
+          conAvisos.forEach(favorito => { favorito.avisos = false; });
+          guardarFavoritos();
+          mostrarAvisoFavoritos(
+            'Las notificaciones están bloqueadas en el navegador: se han desactivado los avisos de tus paradas favoritas. ' +
+            'Reactívalas en los ajustes del navegador para volver a usarlos.'
+          );
+        }
+        return;
+      }
+      if (Notification.permission !== 'granted') return;
+      avisoPermisoNotificacionesMostrado = false;
       const activos = favoritosParadas.filter(favorito => favorito.avisos);
       if (!activos.length) return;
       consultaAlertasEnCurso = true;
@@ -9072,7 +9473,17 @@
           for (const llegada of (datos.llegadas || [])) {
             const minutos = Number(llegada.minutos);
             if (!Number.isFinite(minutos) || minutos < 0 || minutos > 10) continue;
-            const clave = concesion + ':' + fechaLocalISO() + ':' + String(llegada.trip_id || llegada.linea + ':' + llegada.timestamp);
+            // Clave anti-duplicado estable (B9): con trip_id basta el
+            // viaje; sin él, línea + sentido + hora programada (la hora
+            // en formato HH:MM, no el timestamp predicho, que cambia
+            // en cada sondeo). Sin trip_id ni hora no se puede
+            // distinguir un servicio de otro: se usa el viaje tal cual.
+            const sentido = String(llegada.sentido || llegada.destino || llegada.direccion || '');
+            const horaProgramada = String(llegada.hora || '');
+            const clave = llegada.trip_id
+              ? concesion + ':' + favorito.id + ':' + fechaLocalISO() + ':trip:' + String(llegada.trip_id)
+              : concesion + ':' + favorito.id + ':' + fechaLocalISO() + ':servicio:' +
+                String(llegada.linea) + ':' + sentido + ':' + horaProgramada;
             favorito.notificados = Array.isArray(favorito.notificados) ? favorito.notificados : [];
             if (favorito.notificados.includes(clave)) continue;
 
@@ -9099,19 +9510,34 @@
 
       const buscador = document.getElementById('buscador-paradas');
       const resultados = document.getElementById('resultados-paradas');
+      let temporizadorBusquedaParadas = null;
       buscador?.addEventListener('input', () => {
+        window.clearTimeout(temporizadorBusquedaParadas);
         const consulta = normalizarTexto(buscador.value);
         if (consulta.length < 2) {
           resultados.hidden = true;
           return;
         }
-        const coincidencias = listaParadas.filter(parada =>
-          normalizarTexto(parada.name).includes(consulta)
-        ).sort((a, b) => a.name.localeCompare(b.name, 'es'));
-        mostrarResultadosParadas(coincidencias, 'No hay ninguna parada con ese nombre.');
+        temporizadorBusquedaParadas = window.setTimeout(() => {
+          limiteResultadosBusqueda = 8;
+          // Búsqueda por nombre, por código de parada y por código de
+          // línea (p. ej. "T05-01" devuelve las paradas de esa línea).
+          const coincidencias = listaParadas.filter(parada =>
+            normalizarTexto(parada.name).includes(consulta) ||
+            normalizarTexto(parada.id).includes(consulta) ||
+            (parada.lineas || []).some(linea => normalizarTexto(linea).includes(consulta))
+          ).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+          mostrarResultadosParadas(coincidencias, 'No hay ninguna parada con ese nombre o línea.');
+        }, 250);
       });
 
       resultados?.addEventListener('click', evento => {
+        const verMas = evento.target.closest('[data-accion="ver-mas"]');
+        if (verMas) {
+          limiteResultadosBusqueda += PASO_VER_MAS_BUSQUEDA;
+          mostrarResultadosParadas(ultimasCoincidenciasBusqueda, ultimoDetalleBusqueda);
+          return;
+        }
         const boton = evento.target.closest('[data-stop-id]');
         if (boton) seleccionarParada(boton.dataset.stopId);
       });
@@ -9147,8 +9573,12 @@
       });
 
       renderFavoritos();
-      if (!intervaloAlertasFavoritos) {
-        intervaloAlertasFavoritos = setInterval(comprobarAlertasFavoritos, 60000);
+      iniciarSondeoAlertasFavoritos();
+
+      // Cuenta atrás en vivo del popup de parada (M5): actualiza solo el
+      // texto cada 5 s, sin consultar la API. Se ignora con la pestaña oculta.
+      if (!intervaloCuentaAtras) {
+        intervaloCuentaAtras = setInterval(actualizarCuentasAtras, 5000);
       }
 
       // Pausar los sondeos en segundo plano: con la pestaña oculta no hace
@@ -9166,16 +9596,32 @@
             intervaloTimer = null;
           }
         } else {
-          if (!intervaloAlertasFavoritos) {
-            intervaloAlertasFavoritos = setInterval(comprobarAlertasFavoritos, 60000);
+          iniciarSondeoAlertasFavoritos();
+          // Al volver a la pestaña visible, refresca de inmediato las
+          // llegadas del popup abierto en vez de esperar al siguiente ciclo
+          // del sondeo (hasta 30 s). Se cancela el temporizador pendiente
+          // para no solapar dos consultas.
+          if (popupParadaAbierto?._actualizarLlegadas && popupParadaAbierto.getElement()) {
+            if (intervaloLlegadasParada) {
+              clearTimeout(intervaloLlegadasParada);
+              intervaloLlegadasParada = null;
+            }
+            popupParadaAbierto._actualizarLlegadas();
           }
-          comprobarAlertasFavoritos();
           if (lineaActiva && configuracionConcesionActiva?.funciones?.tiempo_real && !intervaloTimer) {
             actualizarBus();
             intervaloTimer = setInterval(actualizarBus, 5000);
           }
         }
       });
+    }
+
+    // Guarda la selección actual de filtros bajo su concesión para
+    // restaurarla al volver a ella (M8).
+    function guardarSeleccionFiltrosLineas() {
+      if (concesionFiltrosActual) {
+        filtrosLineasPorConcesion[concesionFiltrosActual] = { ...filtrosLineas };
+      }
     }
 
     function actualizarFiltrosLineas(rutas = []) {
@@ -9193,12 +9639,21 @@
         lineas.set(nombre, color);
         COLORES_LINEA[nombre] = color;
       });
-      filtrosLineas = Object.fromEntries([...lineas.keys()].map(nombre => [nombre, true]));
-      lista.innerHTML = [...lineas.entries()].map(([nombre, color]) =>
-        '<button class="line-filter active" type="button" data-line-filter="' + escaparHTML(nombre) + '" aria-pressed="true">' +
+      // Conserva la selección del usuario por concesión: al cambiar de
+      // concesión y volver, cada línea recupera su estado anterior en vez
+      // de reactivarse todo. Las líneas nuevas empiezan activas.
+      guardarSeleccionFiltrosLineas();
+      const seleccionGuardada = filtrosLineasPorConcesion[lineaActiva] || {};
+      filtrosLineas = Object.fromEntries(
+        [...lineas.keys()].map(nombre => [nombre, seleccionGuardada[nombre] !== false])
+      );
+      concesionFiltrosActual = lineaActiva;
+      lista.innerHTML = [...lineas.entries()].map(([nombre, color]) => {
+        const activo = filtrosLineas[nombre] !== false;
+        return '<button class="line-filter' + (activo ? ' active' : '') + '" type="button" data-line-filter="' + escaparHTML(nombre) + '" aria-pressed="' + String(activo) + '">' +
           '<span class="filter-dot" style="background:' + escaparHTML(color) + '"></span>' +
-          escaparHTML(nombre) + '</button>'
-      ).join('');
+          escaparHTML(nombre) + '</button>';
+      }).join('');
 
       const panel = document.getElementById('panel-filtros-lineas');
       const botonPanel = document.getElementById('btn-toggle-filtros-lineas');
@@ -9228,6 +9683,7 @@
 
     function cambiarEstadoFiltrosLineas(activar) {
       Object.keys(filtrosLineas).forEach(nombre => { filtrosLineas[nombre] = activar; });
+      guardarSeleccionFiltrosLineas();
       document.querySelectorAll('#lista-filtros-lineas [data-line-filter]').forEach(boton => {
         const visible = filtrosLineas[boton.dataset.lineFilter] !== false;
         boton.classList.toggle('active', visible);
@@ -9239,6 +9695,7 @@
 
     function toggleFiltroLinea(linea) {
       filtrosLineas[linea] = !filtrosLineas[linea];
+      guardarSeleccionFiltrosLineas();
       const boton = document.querySelector('[data-line-filter="' + CSS.escape(linea) + '"]');
       if (boton) {
         boton.classList.toggle('active', filtrosLineas[linea]);
@@ -9278,12 +9735,31 @@
       }
     }
 
+    // Oculta también las paradas de las líneas filtradas: una parada solo
+    // se muestra si al menos una de sus líneas sigue activa. Se quita y se
+    // devuelve al grupo de capas (no al mapa directamente) para que el
+    // interruptor general de paradas siga funcionando.
+    function actualizarVisibilidadParadas() {
+      if (!capasParadas) return;
+      Object.values(marcadoresParadas).forEach(marcador => {
+        const lineasParada = marcador._lineasParada || [];
+        const visiblePorFiltro = !lineasParada.length ||
+          lineasParada.some(nombre => filtrosLineas[nombre] !== false);
+        if (visiblePorFiltro) {
+          if (!capasParadas.hasLayer(marcador)) capasParadas.addLayer(marcador);
+        } else if (capasParadas.hasLayer(marcador)) {
+          capasParadas.removeLayer(marcador);
+        }
+      });
+    }
+
     function aplicarFiltrosLineas() {
       Object.values(marcadoresBuses).forEach(marcador => {
         const visible = filtrosLineas[marcador._lineaBus] !== false;
         if (visible && !map.hasLayer(marcador)) marcador.addTo(map);
         else if (!visible && map.hasLayer(marcador)) map.removeLayer(marcador);
       });
+      actualizarVisibilidadParadas();
       actualizarVisibilidadFlota();
     }
 
@@ -9328,6 +9804,15 @@
       return anio + '-' + mes + '-' + dia;
     }
 
+    // Fecha de "hoy" en Europe/Madrid: el backend decide si una fecha es
+    // hoy con esa zona (app.py: ZONA_HORARIA), y la zona local del
+    // navegador puede ir un día por delante o por detrás.
+    function fechaMadridISO(fecha = new Date()) {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(fecha);
+    }
+
     function desplazarFechaISO(fechaISO, dias) {
       const [anio, mes, dia] = fechaISO.split('-').map(Number);
       const fecha = new Date(anio, mes - 1, dia);
@@ -9347,7 +9832,7 @@
       return texto.charAt(0).toUpperCase() + texto.slice(1);
     }
 
-    async function cargarLlegadasParada(stopId, popup, fecha = fechaLocalISO(), stopIds = null) {
+    async function cargarLlegadasParada(stopId, popup, fecha = fechaMadridISO(), stopIds = null) {
       const elementoPopup = popup.getElement();
       const contenedor = elementoPopup?.querySelector('.llegadas-parada');
       const selectorFecha = elementoPopup?.querySelector('.stop-date-input');
@@ -9359,30 +9844,37 @@
       const numeroSolicitud = (popup._solicitudLlegadasParada || 0) + 1;
       popup._solicitudLlegadasParada = numeroSolicitud;
 
+      // Cancela la consulta anterior de este popup (p. ej. el sondeo en
+      // curso al cambiar la fecha) en vez de dejar dos respuestas en vuelo.
+      popup._controladorLlegadas?.abort();
+      const controladorLlegadas = new AbortController();
+      popup._controladorLlegadas = controladorLlegadas;
+
       if (selectorFecha && selectorFecha.value !== fecha) selectorFecha.value = fecha;
-      contenedor.innerHTML = 'Consultando información de servicio...';
+      contenedor.innerHTML = 'Consultando información de servicio…';
 
       try {
         const funciones = configuracionConcesionActiva?.funciones || {};
         const consultarTiempoReal = Boolean(
-          funciones.tiempo_real && fecha === fechaLocalISO()
+          funciones.tiempo_real && fecha === fechaMadridISO()
         );
         const codigo = encodeURIComponent(lineaActiva || 'T05');
         const idsParada = Array.isArray(stopIds) && stopIds.length ? stopIds : [stopId];
         const parametroIds = '&stop_ids=' + encodeURIComponent(idsParada.join(','));
         const consultas = await Promise.all([
           consultarTiempoReal
-            ? fetch('/api/paradas/' + encodeURIComponent(stopId) + '/llegadas?concesion=' + codigo + parametroIds, { cache: 'no-store' })
+            ? fetch('/api/paradas/' + encodeURIComponent(stopId) + '/llegadas?concesion=' + codigo + parametroIds, { cache: 'no-store', signal: controladorLlegadas.signal })
             : Promise.resolve(null),
           funciones.horarios
             ? fetch('/api/paradas/' + encodeURIComponent(stopId) + '/horarios?concesion=' + codigo +
-                '&fecha=' + encodeURIComponent(fecha) + parametroIds, { cache: 'no-store' })
+                '&fecha=' + encodeURIComponent(fecha) + parametroIds, { cache: 'no-store', signal: controladorLlegadas.signal })
             : Promise.resolve(null)
         ]);
         const respuestaRT = consultas[0], respuestaHorario = consultas[1];
         const datosRT = (await leerJsonSiOk(respuestaRT)) ||
           { llegadas: [], tiempo_real_disponible: false, actualizado: null };
-        const datosHorario = (await leerJsonSiOk(respuestaHorario)) ||
+        const datosHorarioJson = await leerJsonSiOk(respuestaHorario);
+        const datosHorario = datosHorarioJson ||
           { horarios: [], mensaje: 'Esta concesión todavía no tiene horarios oficiales incorporados.' };
 
         // Descarta resultados antiguos y respuestas recibidas después de cerrar el popup.
@@ -9390,6 +9882,13 @@
           popup._solicitudLlegadasParada !== numeroSolicitud ||
           !popup.getElement()
         ) return;
+
+        // Un 200 con cuerpo no-JSON no es falta de horarios: es una
+        // respuesta ilegible y se dice como tal, no con el mensaje de
+        // "concesión sin horarios incorporados".
+        if (respuestaHorario?.ok && datosHorarioJson === null) {
+          throw new Error('No se pudo leer el horario recibido: el servidor devolvió una respuesta no válida.');
+        }
 
         if (respuestaHorario && !respuestaHorario.ok) {
           let mensajeHorario = 'No se pudo cargar el horario.';
@@ -9402,7 +9901,7 @@
           throw new Error(mensajeHorario);
         }
         if (selectorFecha && funciones.horarios) {
-          const hoyISO = fechaLocalISO();
+          const hoyISO = fechaMadridISO();
           selectorFecha.min = hoyISO;
           if (datosHorario.vigencia_gtfs_hasta) {
             selectorFecha.max = datosHorario.vigencia_gtfs_hasta < hoyISO
@@ -9464,21 +9963,48 @@
         const programadasPendientes = programadas.filter(item =>
           !item.trip_id || !viajesPasados.has(String(item.trip_id))
         );
+        // El backend devuelve una predicción por (trip_id, stop_id): un
+        // viaje que pasa por dos paradas fusionadas genera dos predicciones
+        // con el mismo trip_id. Un Map con clave solo trip_id pisaba la
+        // primera con la segunda; por eso la clave es trip_id + stop_id y
+        // cada salida programada se empareja con la predicción de su misma
+        // parada, que es la de hora más cercana (/horarios no indica el
+        // stop_id de cada salida).
         const tiempoRealPorViaje = new Map(
           tiempoRealPendiente.filter(item => item.trip_id)
-            .map(item => [String(item.trip_id), item])
+            .map(item => [String(item.trip_id) + '\u0000' + String(item.stop_id || ''), item])
         );
+        const prediccionesDelViaje = tripId => {
+          const prefijo = String(tripId) + '\u0000';
+          const lista = [];
+          tiempoRealPorViaje.forEach((prediccion, clave) => {
+            if (clave.startsWith(prefijo)) lista.push(prediccion);
+          });
+          return lista;
+        };
         const prediccionesAsignadas = new Set();
         const prediccionesPorProgramada = new Map();
 
         // Primero se empareja por trip_id, que es el identificador más fiable.
         programadasPendientes.forEach((programada, indice) => {
-          const prediccion = programada.trip_id
-            ? tiempoRealPorViaje.get(String(programada.trip_id))
-            : null;
-          if (prediccion) {
-            prediccionesPorProgramada.set(indice, prediccion);
-            prediccionesAsignadas.add(prediccion);
+          if (!programada.trip_id) return;
+          const candidatas = prediccionesDelViaje(programada.trip_id);
+          const timestampProgramado = Number(programada.timestamp);
+          let mejor = null;
+          let mejorDiferencia = Infinity;
+          candidatas.forEach(prediccion => {
+            if (prediccionesAsignadas.has(prediccion)) return;
+            const diferencia = Number.isFinite(timestampProgramado)
+              ? Math.abs(Number(prediccion.timestamp) - timestampProgramado)
+              : Infinity;
+            if (diferencia < mejorDiferencia) {
+              mejor = prediccion;
+              mejorDiferencia = diferencia;
+            }
+          });
+          if (mejor) {
+            prediccionesPorProgramada.set(indice, mejor);
+            prediccionesAsignadas.add(mejor);
           }
         });
 
@@ -9517,10 +10043,24 @@
             // Sin sentido fiable, exigimos destino coincidente.
             if (!mismoDestino && !toleraDestinoDistinto) return;
 
+            // Señal adicional de seguridad: si ambos lados traen
+            // direction_id y no coinciden, no es la misma expedición.
+            const direccionIdProgramada = programada.direction_id;
+            const direccionIdTiempoReal = prediccion.direction_id;
+            const ambosConDireccionId =
+              direccionIdProgramada !== null && direccionIdProgramada !== undefined && direccionIdProgramada !== '' &&
+              direccionIdTiempoReal !== null && direccionIdTiempoReal !== undefined && direccionIdTiempoReal !== '';
+            if (ambosConDireccionId && String(direccionIdProgramada) !== String(direccionIdTiempoReal)) return;
+
             const diferenciaSegundos = Math.abs(
               Number(prediccion.timestamp) - timestampProgramado
             );
-            const margenEmparejamiento = toleraDestinoDistinto ? 60 * 60 : 20 * 60;
+            // Ventana ampliada a 45 min cuando el destino coincide: el
+            // emparejamiento sigue siendo uno a uno y por diferencia mínima,
+            // así que no puede absorber otra expedición cercana. Con destino
+            // distinto (solo T05-20) se mantiene la ventana de 60 min con la
+            // regla de unicidad de más abajo.
+            const margenEmparejamiento = toleraDestinoDistinto ? 60 * 60 : 45 * 60;
             if (
               !Number.isFinite(diferenciaSegundos) ||
               diferenciaSegundos > margenEmparejamiento
@@ -9654,6 +10194,11 @@
           item.tiempoPrincipal = item.mostrarCuentaAtras
             ? (estaLlegando ? 'Llegando' : 'En ' + item.minutosRestantes + ' min')
             : item.horaMostrada;
+          // El title usa el mismo valor redondeado que el texto principal:
+          // antes usaba los minutos del backend y difería en 1 min.
+          item.textoEstado = item.estado === 'Tiempo real'
+            ? (estaLlegando ? 'Tiempo real · Llegando' : 'Tiempo real · ' + item.minutosRestantes + ' min')
+            : 'Horario programado';
         });
 
         const grupos = new Map();
@@ -9685,11 +10230,11 @@
             .sort((a, b) => Number(a.timestampMostrado || 0) - Number(b.timestampMostrado || 0))
             .map(item => {
               const esTiempoReal = item.estado === 'Tiempo real';
-              const estado = esTiempoReal
-                ? (Number(item.minutos) <= 0 ? 'Tiempo real · Llegando' : 'Tiempo real · ' + Number(item.minutos) + ' min')
-                : 'Horario programado';
               return '<span class="stop-schedule-time' + (esTiempoReal ? ' live' : '') +
-                '" title="' + escaparHTML(estado) + '">' +
+                '" data-timestamp="' + Number(item.timestampMostrado || 0) + '"' +
+                '" data-estado="' + (esTiempoReal ? 'rt' : 'prog') + '"' +
+                '" data-hora="' + escaparHTML(item.horaMostrada || '') + '"' +
+                '" title="' + escaparHTML(item.textoEstado) + '">' +
                 '<strong>' + escaparHTML(item.tiempoPrincipal) + '</strong>' +
                 '<small>' + escaparHTML(esTiempoReal ? 'En tiempo real' : 'Programado') + '</small>' +
               '</span>';
@@ -9714,6 +10259,8 @@
         });
         contenedor.innerHTML = resumenSalidas + html;
       } catch (error) {
+        // Una consulta cancelada por otra más reciente no es un error.
+        if (error?.name === 'AbortError') return;
         if (
           popup._solicitudLlegadasParada !== numeroSolicitud ||
           !popup.getElement()
@@ -9725,11 +10272,72 @@
       }
     }
 
+    // Cuenta atrás en vivo (M5): actualiza solo el texto de las salidas del
+    // popup abierto cada 5 s, sin volver a consultar la API. El repintado
+    // completo (sondeo de 30 s, o 5 s con llegada inminente) sigue
+    // recalculando todo desde el servidor. Usa el mismo redondeo que el
+    // repintado para que texto y title no difieran en 1 min (B2).
+    function actualizarCuentasAtras() {
+      if (document.hidden) return;
+      const ahora = Date.now() / 1000;
+      document.querySelectorAll('.llegadas-parada .stop-schedule-time[data-timestamp]').forEach(elemento => {
+        const timestamp = Number(elemento.dataset.timestamp);
+        if (!Number.isFinite(timestamp)) return;
+        const esTiempoReal = elemento.dataset.estado === 'rt';
+        const segundosRestantes = timestamp - ahora;
+        const minutosRestantes = Math.max(0, Math.ceil(segundosRestantes / 60));
+        const estaLlegando = minutosRestantes <= 0 || (esTiempoReal && minutosRestantes <= 1);
+        const fuerte = elemento.querySelector('strong');
+        if (!fuerte) return;
+        if (segundosRestantes < 30 * 60) {
+          fuerte.textContent = estaLlegando ? 'Llegando' : 'En ' + minutosRestantes + ' min';
+        } else {
+          fuerte.textContent = elemento.dataset.hora || fuerte.textContent;
+        }
+        elemento.title = esTiempoReal
+          ? (estaLlegando ? 'Tiempo real · Llegando' : 'Tiempo real · ' + minutosRestantes + ' min')
+          : 'Horario programado';
+      });
+    }
+
+    // Aviso visible cuando /api/mapa falla (M3). Se crea una sola vez sobre
+    // el mapa; el texto se actualiza en cada fallo y se oculta al cargar bien.
+    function mostrarAvisoCapasGTFS(mensaje) {
+      const mapa = document.getElementById('map');
+      if (!mapa) return;
+      if (getComputedStyle(mapa).position === 'static') mapa.style.position = 'relative';
+      let aviso = document.getElementById('aviso-capas-gtfs');
+      if (!aviso) {
+        aviso = document.createElement('div');
+        aviso.id = 'aviso-capas-gtfs';
+        aviso.setAttribute('role', 'alert');
+        aviso.style.cssText = 'position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:1000;max-width:min(92%,480px);background:#fef2f2;color:#991b1b;border:1px solid #fca5a5;border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.4;box-shadow:0 2px 10px rgba(0,0,0,.18);';
+        const texto = document.createElement('span');
+        texto.id = 'aviso-capas-gtfs-texto';
+        const boton = document.createElement('button');
+        boton.type = 'button';
+        boton.textContent = '×';
+        boton.setAttribute('aria-label', 'Cerrar aviso');
+        boton.style.cssText = 'float:right;margin-left:10px;border:0;background:transparent;color:inherit;font-size:16px;line-height:1;cursor:pointer;';
+        boton.addEventListener('click', ocultarAvisoCapasGTFS);
+        aviso.append(texto, boton);
+        mapa.appendChild(aviso);
+      }
+      const texto = aviso.querySelector('#aviso-capas-gtfs-texto');
+      if (texto) texto.textContent = mensaje;
+      aviso.hidden = false;
+    }
+
+    function ocultarAvisoCapasGTFS() {
+      const aviso = document.getElementById('aviso-capas-gtfs');
+      if (aviso) aviso.hidden = true;
+    }
+
     async function cargarCapasGTFS(linea) {
-      if (capasParadas) map.removeLayer(capasParadas);
-      capasParadas = L.layerGroup();
-      paradasVisibles = true;
-      actualizarBotonesCapas();
+      // No se toca la capa anterior hasta que la nueva cargue bien: si la
+      // red falla, el mapa conserva las paradas y se avisa visiblemente.
+      const capaNueva = L.layerGroup();
+      const capaAnterior = capasParadas;
 
       try {
         const respuesta = await fetch('/api/mapa/' + encodeURIComponent(linea.toLowerCase()));
@@ -9753,6 +10361,7 @@
             fillColor: '#334155', fillOpacity: 1
           });
           const lineasParada = Array.isArray(parada.lineas) ? parada.lineas : [];
+          marcador._lineasParada = lineasParada;
           const coloresLineas = COLORES_LINEA;
           const insigniasLineas = lineasParada.map(nombre => {
             const color = coloresLineas[nombre] || '#475569';
@@ -9774,7 +10383,7 @@
                 '<span class="stop-popup-label">Próximas salidas</span>' +
                 (configuracionConcesionActiva?.funciones?.horarios
                   ? '<input type="date" class="stop-date-input" aria-label="Fecha de las salidas">' : '') +
-                '<div class="llegadas-parada stop-arrival-state">Consultando información de servicio...</div>' +
+                '<div class="llegadas-parada stop-arrival-state">Consultando información de servicio…</div>' +
 
               '</div>' +
             '</div>',
@@ -9792,6 +10401,7 @@
           );
           marcador.on('popupopen', evento => {
             if (intervaloLlegadasParada) clearInterval(intervaloLlegadasParada);
+            popupParadaAbierto = evento.popup;
 
             if (window.matchMedia('(max-width: 640px)').matches) {
               const panel = document.getElementById('header-card');
@@ -9800,15 +10410,28 @@
               document.body.classList.add('parada-seleccionada-movil');
             }
 
+            // La función de sondeo se define más abajo; se guarda en una
+            // variable del ámbito para reutilizarla al cambiar de fecha y
+            // al volver a la pestaña visible (M5/M6).
+            let actualizarLlegadasYProgramar = null;
             const elemento = evento.popup.getElement();
             const selectorFecha = elemento?.querySelector('.stop-date-input');
-            const hoy = fechaLocalISO();
+            const hoy = fechaMadridISO();
             if (selectorFecha) {
               selectorFecha.min = hoy;
               selectorFecha.removeAttribute('max');
               selectorFecha.value = hoy;
               selectorFecha.addEventListener('change', () => {
-                cargarLlegadasParada(parada.id, evento.popup, selectorFecha.value, parada.stop_ids);
+                // Reutiliza el sondeo: cancela el temporizador pendiente y
+                // lanza la consulta de la nueva fecha como siguiente ciclo,
+                // en vez de solaparla con la consulta ya programada. La
+                // consulta en curso, si la hay, la cancela cargarLlegadasParada.
+                if (intervaloLlegadasParada) {
+                  clearTimeout(intervaloLlegadasParada);
+                  intervaloLlegadasParada = null;
+                }
+                if (actualizarLlegadasYProgramar) actualizarLlegadasYProgramar();
+                else cargarLlegadasParada(parada.id, evento.popup, selectorFecha.value, parada.stop_ids);
               });
             }
 
@@ -9821,7 +10444,7 @@
 
             const funciones = configuracionConcesionActiva?.funciones || {};
             if (funciones.horarios || funciones.tiempo_real) {
-              const actualizarLlegadasYProgramar = async () => {
+              actualizarLlegadasYProgramar = async () => {
                 if (document.hidden) {
                   // Pestaña en segundo plano: no consultar; se reprograma y
                   // la consulta se hará al volver a la pestaña.
@@ -9836,6 +10459,7 @@
                   evento.popup._llegadaInminente ? 5000 : 30000
                 );
               };
+              evento.popup._actualizarLlegadas = actualizarLlegadasYProgramar;
               evento.popup._llegadaInminente = false;
               actualizarLlegadasYProgramar();
             } else {
@@ -9847,7 +10471,9 @@
             if (eventoCierre.popup) {
               eventoCierre.popup._solicitudLlegadasParada =
                 (eventoCierre.popup._solicitudLlegadasParada || 0) + 1;
+              eventoCierre.popup._actualizarLlegadas = null;
             }
+            if (popupParadaAbierto === eventoCierre.popup) popupParadaAbierto = null;
             if (intervaloLlegadasParada) {
               clearInterval(intervaloLlegadasParada);
               intervaloLlegadasParada = null;
@@ -9859,14 +10485,31 @@
               restaurarPanelMovilTrasPopup = false;
             }
           });
-          marcador.bindTooltip(escaparHTML(parada.name), {
-            direction: 'top', offset: [0, -5], className: 'stop-label'
+          // Sin clustering: no se crea el tooltip de cada parada al cargar
+          // la capa (cientos de tooltips en el DOM); se crea bajo demanda
+          // al pasar el ratón por encima y a partir de ahí lo gestiona
+          // Leaflet. El clustering completo queda pendiente.
+          marcador.on('mouseover', () => {
+            if (!marcador.getTooltip()) {
+              marcador.bindTooltip(escaparHTML(parada.name), {
+                direction: 'top', offset: [0, -5], className: 'stop-label'
+              });
+            }
+            marcador.openTooltip();
           });
-          marcador.addTo(capasParadas);
+          marcador.addTo(capaNueva);
           marcadoresParadas[String(parada.id)] = marcador;
         });
 
+        // La nueva capa solo sustituye a la anterior cuando ya está
+        // completa: hasta aquí un fallo no dejaba el mapa vacío.
+        if (capaAnterior) map.removeLayer(capaAnterior);
+        capasParadas = capaNueva;
+        paradasVisibles = true;
+        actualizarBotonesCapas();
         if (paradasVisibles) capasParadas.addTo(map);
+        actualizarVisibilidadParadas();
+        ocultarAvisoCapasGTFS();
         if (!configuracionConcesionActiva?.funciones?.tiempo_real && primeraCarga) {
           const marcadores = Object.values(marcadoresParadas);
           if (marcadores.length === 1) {
@@ -9880,6 +10523,9 @@
         renderFavoritos();
       } catch (error) {
         console.error('No se pudieron cargar las líneas y paradas GTFS:', error);
+        mostrarAvisoCapasGTFS(capaAnterior
+          ? 'No se han podido cargar las paradas y líneas. Se conservan en el mapa los datos anteriores.'
+          : 'No se han podido cargar las paradas y líneas. Comprueba la conexión y vuelve a intentarlo.');
       }
     }
 
@@ -10272,8 +10918,8 @@
       cargarCapasGTFS(codigo);
       if (configuracionConcesionActiva.funciones.tiempo_real) {
         document.getElementById('vehicle-subtitle').innerText = 'Localización en tiempo real';
-        document.getElementById('vehicle-title').innerText = 'Buscando autobuses...';
-        document.getElementById('bus-info').innerText = 'Consultando vehículos...';
+        document.getElementById('vehicle-title').innerText = 'Buscando autobuses…';
+        document.getElementById('bus-info').innerText = 'Consultando vehículos…';
         document.getElementById('fleet-count').innerText = '—';
         document.getElementById('fleet-list').classList.remove('is-stale');
         document.getElementById('fleet-list').innerHTML = '<div class="fleet-empty"><i class="fa-solid fa-satellite-dish"></i><span>Conectando con el sistema de posiciones…</span></div>';
@@ -10498,7 +11144,18 @@
           });
 
           const ahora = new Date();
-          document.getElementById('vehicle-title').innerText = `${datos.length} autobús(es) en servicio`;
+          ultimaActualizacionFlota = ahora;
+          const contadorFlota = document.getElementById('fleet-count');
+          if (contadorFlota) {
+            contadorFlota.removeAttribute('title');
+            delete contadorFlota.dataset.stale;
+          }
+          // El título cuenta solo los vehículos mostrados (con GPS válido),
+          // no el total bruto recibido de /api/buses.
+          const descartadosSinGPS = datos.length - autobusesFlota.length;
+          document.getElementById('vehicle-title').innerText =
+            autobusesFlota.length + ' autobús(es) en servicio' +
+            (descartadosSinGPS > 0 ? ' · ' + descartadosSinGPS + ' sin posición GPS' : '');
           document.getElementById('bus-info').innerText = detallesCoches.join(' · ');
           document.getElementById('last-updated').innerText = ahora.toLocaleTimeString();
 
@@ -10521,9 +11178,28 @@
           document.getElementById('vehicle-title').innerText = "Sin autobuses en circulación";
           document.getElementById('bus-info').innerText = "No hay vehículos identificados";
           document.getElementById('fleet-count').innerText = '0';
+          const contadorFlotaVacio = document.getElementById('fleet-count');
+          if (contadorFlotaVacio) {
+            contadorFlotaVacio.removeAttribute('title');
+            delete contadorFlotaVacio.dataset.stale;
+          }
+          ultimaActualizacionFlota = new Date();
           document.getElementById('fleet-list').classList.remove('is-stale');
           document.getElementById('fleet-list').innerHTML = '<div class="fleet-empty"><i class="fa-solid fa-bus-simple"></i><span>No se han recibido autobuses en esta actualización.</span></div>';
           document.getElementById('fleet-filter-summary').textContent = 'No hay autobuses que mostrar.';
+          if (primeraCarga) {
+            // Sin vehículos no hay posiciones a las que encuadrar: centra
+            // en las paradas cargadas en vez de dejar el mapa en Zaragoza.
+            const marcadores = Object.values(marcadoresParadas);
+            if (marcadores.length === 1) {
+              map.setView(marcadores[0].getLatLng(), 14);
+              primeraCarga = false;
+            } else if (marcadores.length > 1) {
+              const grupoParadas = L.featureGroup(marcadores);
+              map.fitBounds(grupoParadas.getBounds(), { padding: [35, 35], maxZoom: 14 });
+              primeraCarga = false;
+            }
+          }
         }
       } catch (error) {
         actualizarEstadoConexion('offline', 'SIN CONEXIÓN');
@@ -10540,6 +11216,29 @@
           document.getElementById('fleet-list').classList.add('is-stale');
           if (!document.getElementById('fleet-list').children.length) {
             document.getElementById('fleet-list').innerHTML = '<div class="fleet-empty"><i class="fa-solid fa-cloud-arrow-down"></i><span>No se ha podido recuperar la posición de los vehículos.</span></div>';
+          }
+          // Marca los datos como obsoletos: el contador conserva su valor
+          // anterior, pero queda señalado como antiguo y se indica desde
+          // cuándo no se actualiza.
+          const horaUltimaFlota = ultimaActualizacionFlota
+            ? ultimaActualizacionFlota.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
+            : null;
+          const contadorFlota = document.getElementById('fleet-count');
+          if (contadorFlota) {
+            contadorFlota.dataset.stale = 'true';
+            contadorFlota.title = horaUltimaFlota
+              ? 'Datos sin actualizar desde las ' + horaUltimaFlota
+              : 'Sin datos actualizados';
+          }
+          const resumenFlota = document.getElementById('fleet-filter-summary');
+          if (resumenFlota) {
+            resumenFlota.textContent = horaUltimaFlota
+              ? 'Datos sin actualizar desde las ' + horaUltimaFlota + '. Se muestra la última información recibida.'
+              : 'Sin datos actualizados: no se ha podido recuperar la posición de los vehículos.';
+          }
+          const ultimaActualizacion = document.getElementById('last-updated');
+          if (ultimaActualizacion && horaUltimaFlota) {
+            ultimaActualizacion.innerText = 'Sin actualizar desde ' + horaUltimaFlota;
           }
         }
       } finally {
@@ -10625,7 +11324,12 @@
     const estadoEnviandoBuzon = document.getElementById('feedback-enviando');
     const confirmacionBuzon = document.getElementById('feedback-exito');
     const botonTerminarBuzon = document.getElementById('btn-buzon-terminar');
+    const botonReintentarBuzon = document.getElementById('btn-reintentar-buzon');
+    const avisoEnviandoBuzon = document.getElementById('feedback-enviando-aviso');
     let buzonDisponible = false;
+    let buzonEnviando = false;
+    let buzonConfirmacionPendiente = false;
+    let ultimoElementoFocoBuzon = null;
     let temporizadorCierreBuzon = null;
     const campoTipoBuzon = document.getElementById('buzon-tipo');
     const campoMensajeBuzon = document.getElementById('buzon-mensaje');
@@ -10642,6 +11346,18 @@
 
     function cerrarBuzon() {
       if (!modalBuzon || modalBuzon.hidden) return;
+      // No cerrar durante el envío: al resolverse, la confirmación se
+      // mostraría dentro de un modal ya oculto (M15).
+      if (buzonEnviando) {
+        // #feedback-estado está dentro del formulario, oculto mientras se
+        // envía: el aviso tiene que ir al panel "Enviando", que sí se ve.
+        if (avisoEnviandoBuzon) avisoEnviandoBuzon.hidden = false;
+        else if (estadoBuzon) {
+          estadoBuzon.className = 'feedback-status';
+          estadoBuzon.textContent = 'Espera a que termine el envío antes de cerrar el buzón.';
+        }
+        return;
+      }
       modalBuzon.classList.remove('is-open');
       modalBuzon.classList.add('is-closing');
       window.clearTimeout(temporizadorCierreBuzon);
@@ -10649,25 +11365,22 @@
         modalBuzon.hidden = true;
         modalBuzon.classList.remove('is-closing');
         document.body.style.overflow = '';
-        botonAbrirBuzon?.focus();
+        const destinoFoco = (ultimoElementoFocoBuzon && document.contains(ultimoElementoFocoBuzon))
+          ? ultimoElementoFocoBuzon
+          : botonAbrirBuzon;
+        destinoFoco?.focus();
       }, 240);
     }
 
-    async function abrirBuzon() {
-      if (!modalBuzon) return;
-      window.clearTimeout(temporizadorCierreBuzon);
-      modalBuzon.hidden = false;
-      modalBuzon.classList.remove('is-closing', 'is-complaint');
-      if (contenidoFormularioBuzon) contenidoFormularioBuzon.hidden = false;
-      if (estadoEnviandoBuzon) estadoEnviandoBuzon.hidden = true;
-      if (confirmacionBuzon) confirmacionBuzon.hidden = true;
-      document.body.style.overflow = 'hidden';
-      window.requestAnimationFrame(() => modalBuzon.classList.add('is-open'));
+    // Comprueba la disponibilidad del buzón (M14): la usa abrirBuzon y el
+    // botón de reintento, sin tener que cerrar y reabrir el modal.
+    async function comprobarEstadoBuzon() {
+      if (!modalBuzon || modalBuzon.hidden) return;
       estadoBuzon.className = 'feedback-status checking';
-      estadoBuzon.textContent = 'Comprobando la disponibilidad del buzón...';
+      estadoBuzon.textContent = 'Comprobando la disponibilidad del buzón…';
       botonEnviarBuzon.disabled = true;
       botonEnviarBuzon.removeAttribute('data-loading');
-      modalBuzon.querySelector('.feedback-card')?.classList.toggle('is-complaint', campoTipoBuzon?.value === 'queja');
+      if (botonReintentarBuzon) botonReintentarBuzon.hidden = true;
       try {
         const respuesta = await fetch('/api/buzon/estado', { cache: 'no-store' });
         const datos = (await leerJsonSiOk(respuesta)) || {};
@@ -10679,12 +11392,43 @@
         } else {
           estadoBuzon.className = 'feedback-status error';
           estadoBuzon.textContent = 'El buzón no está disponible ahora mismo. Vuelve a intentarlo más tarde.';
+          if (botonReintentarBuzon) botonReintentarBuzon.hidden = false;
         }
       } catch (error) {
         buzonDisponible = false;
         estadoBuzon.className = 'feedback-status error';
         estadoBuzon.textContent = 'No hemos podido comprobar la conexión. Inténtalo de nuevo más tarde.';
+        if (botonReintentarBuzon) botonReintentarBuzon.hidden = false;
       }
+    }
+
+    async function abrirBuzon() {
+      if (!modalBuzon) return;
+      ultimoElementoFocoBuzon = document.activeElement;
+      window.clearTimeout(temporizadorCierreBuzon);
+      modalBuzon.hidden = false;
+      modalBuzon.classList.remove('is-closing', 'is-complaint');
+      document.body.style.overflow = 'hidden';
+      window.requestAnimationFrame(() => modalBuzon.classList.add('is-open'));
+      botonEnviarBuzon.disabled = true;
+      botonEnviarBuzon.removeAttribute('data-loading');
+      modalBuzon.querySelector('.feedback-card')?.classList.toggle('is-complaint', campoTipoBuzon?.value === 'queja');
+      // Si un envío terminó con el modal cerrado, mostrar la confirmación
+      // pendiente al reabrir en lugar del formulario vacío (M15).
+      if (buzonConfirmacionPendiente) {
+        buzonConfirmacionPendiente = false;
+        if (contenidoFormularioBuzon) contenidoFormularioBuzon.hidden = true;
+        if (estadoEnviandoBuzon) estadoEnviandoBuzon.hidden = true;
+        if (confirmacionBuzon) confirmacionBuzon.hidden = false;
+        botonTerminarBuzon?.focus();
+        return;
+      }
+      if (contenidoFormularioBuzon) contenidoFormularioBuzon.hidden = false;
+      if (estadoEnviandoBuzon) estadoEnviandoBuzon.hidden = true;
+      if (confirmacionBuzon) confirmacionBuzon.hidden = true;
+      // Limpiar el estado y los mensajes anteriores al abrir (B12), sin
+      // borrar lo que el usuario ya había escrito.
+      await comprobarEstadoBuzon();
       if (!modalBuzon.hidden) campoTipoBuzon?.focus();
     }
 
@@ -10711,13 +11455,68 @@
       if (evento.key === 'Escape' && modalBuzon && !modalBuzon.hidden) cerrarBuzon();
     });
 
+    // Trampa de foco dentro del modal del buzón (M16): el tabulador no
+    // sale del diálogo mientras esté abierto.
+    modalBuzon?.addEventListener('keydown', evento => {
+      if (evento.key !== 'Tab' || modalBuzon.hidden) return;
+      const enfocables = Array.from(modalBuzon.querySelectorAll(
+        'button, input, select, textarea, [href], [tabindex]:not([tabindex="-1"])'
+      )).filter(elemento => !elemento.disabled && elemento.offsetParent !== null);
+      if (!enfocables.length) return;
+      const primero = enfocables[0];
+      const ultimo = enfocables[enfocables.length - 1];
+      if (evento.shiftKey && document.activeElement === primero) {
+        evento.preventDefault();
+        ultimo.focus();
+      } else if (!evento.shiftKey && document.activeElement === ultimo) {
+        evento.preventDefault();
+        primero.focus();
+      }
+    });
+
+    botonReintentarBuzon?.addEventListener('click', comprobarEstadoBuzon);
+
+    // El contador llega a "at-limit" pero maxlength impide escribir más:
+    // avisar en #feedback-estado cuando se intenta teclear por encima
+    // del límite (B12). Al borrar, el listener de input ya limpia el aviso.
+    campoMensajeBuzon?.addEventListener('keydown', evento => {
+      if (evento.key.length !== 1 || evento.ctrlKey || evento.metaKey || evento.altKey) return;
+      if (campoMensajeBuzon.value.length >= 5000) {
+        estadoBuzon.className = 'feedback-status error';
+        estadoBuzon.textContent = 'Has llegado al límite de 5.000 caracteres: no se pueden añadir más.';
+      }
+    });
+
     formularioBuzon?.addEventListener('submit', async evento => {
       evento.preventDefault();
       if (!buzonDisponible || botonEnviarBuzon.disabled) return;
+      // Validación manual en #feedback-estado (B12): el formulario lleva
+      // novalidate, así que no depende del globo nativo del navegador.
+      const campoAsuntoBuzon = document.getElementById('buzon-asunto');
+      const campoCorreoBuzon = document.getElementById('buzon-correo');
+      const camposBuzon = [
+        [campoTipoBuzon, 'Elige el tipo de mensaje.'],
+        [campoAsuntoBuzon, 'El asunto debe tener al menos 4 caracteres.'],
+        [campoMensajeBuzon, 'El mensaje debe tener entre 20 y 5.000 caracteres.'],
+        [campoCorreoBuzon, 'Revisa el correo electrónico: no tiene un formato válido.']
+      ];
+      const campoInvalido = camposBuzon.find(([campo]) => campo && !campo.checkValidity());
+      if (campoInvalido) {
+        const [campo, mensaje] = campoInvalido;
+        estadoBuzon.className = 'feedback-status error';
+        estadoBuzon.textContent = mensaje;
+        campo.focus();
+        return;
+      }
       const formulario = new FormData(formularioBuzon);
       const datos = Object.fromEntries(formulario.entries());
       botonEnviarBuzon.disabled = true;
       botonEnviarBuzon.setAttribute('data-loading', 'true');
+      buzonEnviando = true;
+      if (avisoEnviandoBuzon) avisoEnviandoBuzon.hidden = true;
+      if (botonCerrarBuzon) botonCerrarBuzon.disabled = true;
+      if (botonCancelarBuzon) botonCancelarBuzon.disabled = true;
+      if (botonTerminarBuzon) botonTerminarBuzon.disabled = true;
       if (contenidoFormularioBuzon) contenidoFormularioBuzon.hidden = true;
       if (estadoEnviandoBuzon) estadoEnviandoBuzon.hidden = false;
       formularioBuzon.setAttribute('aria-busy', 'true');
@@ -10735,13 +11534,23 @@
         actualizarContadorBuzon();
         modalBuzon.querySelector('.feedback-card')?.classList.remove('is-complaint');
         if (estadoEnviandoBuzon) estadoEnviandoBuzon.hidden = true;
-        if (confirmacionBuzon) confirmacionBuzon.hidden = false;
+        // Si el modal se cerró mientras se enviaba, guardar la
+        // confirmación pendiente para mostrarla al reabrir (M15).
+        if (modalBuzon.hidden) {
+          buzonConfirmacionPendiente = true;
+        } else if (confirmacionBuzon) {
+          confirmacionBuzon.hidden = false;
+        }
       } catch (error) {
         if (estadoEnviandoBuzon) estadoEnviandoBuzon.hidden = true;
         if (contenidoFormularioBuzon) contenidoFormularioBuzon.hidden = false;
         estadoBuzon.className = 'feedback-status error';
         estadoBuzon.textContent = error.message || 'No se ha podido enviar el mensaje. Inténtalo más tarde.';
       } finally {
+        buzonEnviando = false;
+        if (botonCerrarBuzon) botonCerrarBuzon.disabled = false;
+        if (botonCancelarBuzon) botonCancelarBuzon.disabled = false;
+        if (botonTerminarBuzon) botonTerminarBuzon.disabled = false;
         formularioBuzon.removeAttribute('aria-busy');
         botonEnviarBuzon.removeAttribute('data-loading');
         botonEnviarBuzon.textContent = 'Enviar mensaje';
@@ -10780,15 +11589,39 @@
       const panel = document.getElementById('panel-favoritos-inicio');
       const lista = document.getElementById('lista-favoritos-inicio');
       const icono = boton?.querySelector('.home-favorites-chevron');
+      let elementoPrevioFocoFavoritos = null;
+
+      function cerrarPanelFavoritos() {
+        if (!panel || panel.hidden) return;
+        panel.hidden = true;
+        boton?.setAttribute('aria-expanded', 'false');
+        icono?.classList.toggle('fa-chevron-down', true);
+        icono?.classList.toggle('fa-chevron-up', false);
+        // Devolver el foco al elemento que abrió el panel (M16).
+        if (elementoPrevioFocoFavoritos && document.contains(elementoPrevioFocoFavoritos)) {
+          elementoPrevioFocoFavoritos.focus();
+        } else {
+          boton?.focus();
+        }
+        renderFavoritos();
+      }
 
       boton?.addEventListener('click', () => {
         if (!panel) return;
-        panel.hidden = !panel.hidden;
-        const abierto = !panel.hidden;
-        boton.setAttribute('aria-expanded', String(abierto));
-        icono?.classList.toggle('fa-chevron-down', !abierto);
-        icono?.classList.toggle('fa-chevron-up', abierto);
-        renderFavoritos();
+        if (panel.hidden) {
+          elementoPrevioFocoFavoritos = document.activeElement;
+          panel.hidden = false;
+          boton.setAttribute('aria-expanded', 'true');
+          icono?.classList.toggle('fa-chevron-down', false);
+          icono?.classList.toggle('fa-chevron-up', true);
+          renderFavoritos();
+        } else {
+          cerrarPanelFavoritos();
+        }
+      });
+
+      document.addEventListener('keydown', evento => {
+        if (evento.key === 'Escape' && panel && !panel.hidden) cerrarPanelFavoritos();
       });
 
       lista?.addEventListener('click', evento => {
@@ -10812,6 +11645,9 @@
     })();
 
     cargarCatalogoConcesiones();
+    // Los avisos de favoritos también se sondean desde la portada, sin
+    // esperar a entrar en el mapa (iniciarMapa/inicializarHerramientas).
+    iniciarSondeoAlertasFavoritos();
   </script>
 </body>
 </html>

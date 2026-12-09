@@ -20,6 +20,7 @@ from app import (
     obtener_ultima_parada_id_viaje_gtfs,
     es_ultima_parada_viaje_gtfs,
     resolver_destino_horario_gtfs,
+    resolver_sentido_llegada_gtfs,
     obtener_respuesta_cacheada,
     CACHE_RESPUESTAS_GTFSRT,
     procesar_ocupacion,
@@ -1031,6 +1032,25 @@ class SentidoLlegadasGTFSTests(unittest.TestCase):
         self.assertTrue(resultado["tiempo_real_disponible"])
         self._comprobar_sentidos(resultado["llegadas"])
 
+    def test_sentido_sin_viaje_en_gtfs_no_cae_al_headsign_generico(self):
+        dataset = GTFS_DATASETS["T05"]
+        sentido, _, direccion = resolver_sentido_llegada_gtfs(
+            dataset, "viaje-inexistente", 1, "Fraga - Zaragoza por Pueblos"
+        )
+        self.assertEqual(sentido, "Sentido no disponible (dirección 1)")
+        self.assertEqual(direccion, 1)
+        sentido, _, _ = resolver_sentido_llegada_gtfs(
+            dataset, "viaje-inexistente", None, "Fraga - Zaragoza por Pueblos"
+        )
+        self.assertEqual(sentido, "Sentido no disponible")
+
+    def test_sentido_sin_viaje_en_gtfs_conserva_destino_de_una_localidad(self):
+        dataset = GTFS_DATASETS["T05"]
+        sentido, _, _ = resolver_sentido_llegada_gtfs(
+            dataset, "viaje-inexistente", 0, "Zaragoza"
+        )
+        self.assertEqual(sentido, "Zaragoza")
+
 
 class ProximaParadaGTFSTests(unittest.TestCase):
     ROUTE_T05_01 = "d3efc296-1916-41c3-90c2-166ff0e8e4fb"
@@ -1366,6 +1386,58 @@ class HorariosGTFSTests(unittest.TestCase):
             )
         self.assertEqual(respuesta.status_code, 200)
         self.assertEqual(respuesta.get_json()["horarios"][0]["linea"], "T05-01")
+
+    def test_salida_programada_ya_pasada_no_se_muestra_como_llegando(self):
+        from datetime import datetime, timedelta
+        from zoneinfo import ZoneInfo
+
+        ahora = datetime.now(ZoneInfo("Europe/Madrid"))
+        fecha = ahora.date()
+        pasada = (ahora - timedelta(minutes=2)).strftime("%H:%M:%S")
+        futura = (ahora + timedelta(minutes=10)).strftime("%H:%M:%S")
+        dataset = {
+            "map": {"stops": {"T05-01": [{"id": "parada-prueba"}]}},
+            "schedule": {
+                "routes": {"ruta-prueba": {"short_name": "T05-01", "long_name": "Destino"}},
+                "services": {},
+                "exceptions": [{
+                    "service_id": "servicio-prueba",
+                    "date": fecha.strftime("%Y%m%d"),
+                    "exception_type": "1",
+                }],
+                "stop_times": [
+                    {
+                        "stop_id": "parada-prueba",
+                        "service_id": "servicio-prueba",
+                        "departure_time": pasada,
+                        "route_id": "ruta-prueba",
+                        "headsign": "Destino",
+                        "trip_id": "viaje-pasado",
+                        "direction_id": "0",
+                    },
+                    {
+                        "stop_id": "parada-prueba",
+                        "service_id": "servicio-prueba",
+                        "departure_time": futura,
+                        "route_id": "ruta-prueba",
+                        "headsign": "Destino",
+                        "trip_id": "viaje-futuro",
+                        "direction_id": "0",
+                    },
+                ],
+            },
+            "has_map": True,
+            "has_schedules": True,
+            "has_realtime": True,
+        }
+        with patch("app.obtener_dataset_gtfs", return_value=dataset):
+            respuesta = app.test_client().get(
+                "/api/paradas/parada-prueba/horarios?concesion=T05&fecha=" + fecha.isoformat()
+            )
+        self.assertEqual(respuesta.status_code, 200)
+        horas = [item["hora"] for item in respuesta.get_json()["horarios"]]
+        self.assertEqual(len(horas), 1)
+        self.assertEqual(horas[0], futura[:5])
 
 
     def test_api_devuelve_todas_las_salidas_cuando_superan_veinte(self):
@@ -1752,7 +1824,8 @@ class CapasMapaGTFSTests(unittest.TestCase):
     def test_horarios_de_otras_fechas_no_consultan_ni_mezclan_tiempo_real(self):
         app_source = open("app.py", encoding="utf-8").read()
         html = app.test_client().get("/").get_data(as_text=True)
-        self.assertIn("fecha === fechaLocalISO()", html)
+        # M21: "hoy" se decide en la zona Europe/Madrid, no en la local del navegador.
+        self.assertIn("fecha === fechaMadridISO()", html)
         self.assertIn("consultarTiempoReal", html)
         self.assertIn("const tiempoReal = consultarTiempoReal &&", html)
         self.assertIn("item.pasado && item.trip_id", html)
@@ -1769,7 +1842,8 @@ class CapasMapaGTFSTests(unittest.TestCase):
         self.assertIn("prediccionesPorProgramada.set(indice, prediccion)", html)
         self.assertIn("const toleraDestinoDistinto = mismaLinea === 'T05-20' && mismoSentido;", html)
         self.assertIn("if (!mismoDestino && !toleraDestinoDistinto) return;", html)
-        self.assertIn("const margenEmparejamiento = toleraDestinoDistinto ? 60 * 60 : 20 * 60;", html)
+        # M4: la ventana de emparejamiento de reserva con mismo destino es de 45 min.
+        self.assertIn("const margenEmparejamiento = toleraDestinoDistinto ? 60 * 60 : 45 * 60;", html)
         self.assertIn("diferenciaSegundos > margenEmparejamiento", html)
         self.assertIn("const candidatosMismoDestino = candidatosEmparejamiento", html)
         self.assertIn("const candidatosDestinoDistinto = candidatosEmparejamiento.filter", html)
@@ -1823,16 +1897,20 @@ class CapasMapaGTFSTests(unittest.TestCase):
         ]
         for codigo in codigos:
             boton = html.split('data-concesion="' + codigo + '"', 1)[0].rsplit("<button", 1)[-1]
-            self.assertIn("disabled", boton, codigo)
+            # A9: bloqueadas con aria-disabled (enfocables) y motivo visible,
+            # no con el atributo disabled que las sacaba del tabulador.
+            self.assertIn('aria-disabled="true"', boton, codigo)
             self.assertIn("btn-deshabilitado", boton, codigo)
 
         boton_t05 = html.split('data-concesion="T05"', 1)[0].rsplit("<button", 1)[-1]
         self.assertNotIn("disabled", boton_t05)
         self.assertNotIn("btn-deshabilitado", boton_t05)
+        # A9/B15: el estado bloqueado se lee "En preparación" en texto visible.
+        self.assertIn("En preparación", html)
 
         # La respuesta dinámica del catálogo tampoco puede volver a habilitar otras concesiones.
         self.assertIn("codigo === 'T05' && !!configuracion.disponible", html)
-        self.assertIn(": 'Próximamente';", html)
+        self.assertIn(": 'En preparación';", html)
 
     def test_catalogo_indica_capacidades_reales_por_concesion(self):
         # GTFS 2026-12-03: las 15 concesiones tienen datos (T03 es nueva).
@@ -1869,6 +1947,11 @@ class CapasMapaGTFSTests(unittest.TestCase):
         self.assertEqual(respuesta.status_code, 200)
         self.assertEqual(respuesta.get_json(), [])
         consulta.assert_not_called()
+
+    def test_endpoint_de_buses_concesion_desconocida_devuelve_404(self):
+        respuesta = self.client.get("/api/buses/t99")
+        self.assertEqual(respuesta.status_code, 404)
+        self.assertIn("error", respuesta.get_json())
 
     def test_identifica_numero_de_linea_por_route_id(self):
         self.assertEqual(len(T05_ROUTE_NAMES), 3)
