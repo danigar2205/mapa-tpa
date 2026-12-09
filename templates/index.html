@@ -8740,6 +8740,40 @@
       })[caracter]);
     }
 
+    // Lee el cuerpo JSON solo de respuestas correctas: un 401/500 con cuerpo
+    // no-JSON (p. ej. HTML de error) no debe romper el manejo de errores.
+    // Si la respuesta no es correcta, el cuerpo queda sin consumir para que
+    // quien llama pueda intentar leer el mensaje de error del servidor.
+    async function leerJsonSiOk(respuesta) {
+      if (!respuesta || !respuesta.ok) return null;
+      try {
+        return await respuesta.json();
+      } catch (_) {
+        return null;
+      }
+    }
+
+    // Sentido de una llegada: el backend añade `sentido`; se aceptan también
+    // los campos anteriores para no romper con respuestas antiguas. Si no hay
+    // ningún dato de sentido, se muestra un texto neutro en vez de romper.
+    function obtenerSentidoLlegada(...candidatos) {
+      for (const llegada of candidatos) {
+        const valor = llegada || {};
+        const texto = String(
+          valor.sentido || valor.destino || valor.headsign || valor.trip_headsign || ''
+        ).trim();
+        if (texto) return texto;
+      }
+      return 'Sentido no disponible';
+    }
+
+    // Valida un color GTFS antes de inyectarlo en un atributo style: solo se
+    // acepta el formato hexadecimal de 6 dígitos; si no valida, color seguro.
+    function validarColorGTFS(valor) {
+      const color = '#' + String(valor || '').replace(/^#/, '').trim();
+      return /^#[0-9a-fA-F]{6}$/.test(color) ? color : null;
+    }
+
     async function cargarCatalogoConcesiones() {
       const lista = document.querySelector('.lista-botones');
       if (!lista) return;
@@ -9116,6 +9150,32 @@
       if (!intervaloAlertasFavoritos) {
         intervaloAlertasFavoritos = setInterval(comprobarAlertasFavoritos, 60000);
       }
+
+      // Pausar los sondeos en segundo plano: con la pestaña oculta no hace
+      // falta consultar la API; al volver se reanudan de inmediato con una
+      // consulta fresca. El sondeo de Avanza tiene su propio control y no se
+      // toca aquí.
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (intervaloAlertasFavoritos) {
+            clearInterval(intervaloAlertasFavoritos);
+            intervaloAlertasFavoritos = null;
+          }
+          if (intervaloTimer) {
+            clearInterval(intervaloTimer);
+            intervaloTimer = null;
+          }
+        } else {
+          if (!intervaloAlertasFavoritos) {
+            intervaloAlertasFavoritos = setInterval(comprobarAlertasFavoritos, 60000);
+          }
+          comprobarAlertasFavoritos();
+          if (lineaActiva && configuracionConcesionActiva?.funciones?.tiempo_real && !intervaloTimer) {
+            actualizarBus();
+            intervaloTimer = setInterval(actualizarBus, 5000);
+          }
+        }
+      });
     }
 
     function actualizarFiltrosLineas(rutas = []) {
@@ -9126,7 +9186,7 @@
       rutas.forEach(ruta => {
         const nombre = String(ruta.short_name || '').trim();
         if (!nombre) return;
-        const colorFuente = '#' + String(ruta.color || '2563EB').replace(/^#/, '');
+        const colorFuente = validarColorGTFS(ruta.color) || '#2563EB';
         // Para las líneas T05 se prioriza nuestra paleta suavizada; en otras
         // concesiones se conserva el color GTFS hasta definir una paleta propia.
         const color = COLORES_LINEA[nombre] || colorFuente;
@@ -9320,9 +9380,9 @@
             : Promise.resolve(null)
         ]);
         const respuestaRT = consultas[0], respuestaHorario = consultas[1];
-        const datosRT = respuestaRT ? await respuestaRT.json() :
+        const datosRT = (await leerJsonSiOk(respuestaRT)) ||
           { llegadas: [], tiempo_real_disponible: false, actualizado: null };
-        const datosHorario = respuestaHorario ? await respuestaHorario.json() :
+        const datosHorario = (await leerJsonSiOk(respuestaHorario)) ||
           { horarios: [], mensaje: 'Esta concesión todavía no tiene horarios oficiales incorporados.' };
 
         // Descarta resultados antiguos y respuestas recibidas después de cerrar el popup.
@@ -9331,7 +9391,16 @@
           !popup.getElement()
         ) return;
 
-        if (respuestaHorario && !respuestaHorario.ok) throw new Error(datosHorario.error || 'No se pudo cargar el horario.');
+        if (respuestaHorario && !respuestaHorario.ok) {
+          let mensajeHorario = 'No se pudo cargar el horario.';
+          try {
+            const cuerpoError = await respuestaHorario.json();
+            if (cuerpoError && cuerpoError.error) mensajeHorario = cuerpoError.error;
+          } catch (_) {
+            mensajeHorario = 'No se pudo cargar el horario (HTTP ' + respuestaHorario.status + ').';
+          }
+          throw new Error(mensajeHorario);
+        }
         if (selectorFecha && funciones.horarios) {
           const hoyISO = fechaLocalISO();
           selectorFecha.min = hoyISO;
@@ -9518,6 +9587,7 @@
             timestampMostrado: prediccion?.timestamp || item.timestamp,
             minutos: prediccion?.minutos,
             estado: prediccion ? 'Tiempo real' : 'Programado',
+            sentido: obtenerSentidoLlegada(prediccion, item),
             delta: prediccion ? Number(prediccion.timestamp) - Number(item.timestamp) : null
           };
         });
@@ -9528,6 +9598,7 @@
             horaMostrada: item.hora,
             timestampMostrado: item.timestamp,
             estado: 'Tiempo real',
+            sentido: obtenerSentidoLlegada(item),
             delta: null
           });
         });
@@ -9588,13 +9659,17 @@
         const grupos = new Map();
         elementos.forEach(item => {
           const linea = String(item.linea || 'Línea sin identificar');
-          const destino = String(item.destino || 'Destino no disponible');
-          const clave = linea + '\u0000' + destino;
+          // El sentido distingue la dirección (p. ej. Fraga o Zaragoza) aunque
+          // el destino publicado sea el nombre genérico del corredor: agrupar
+          // por sentido evita mezclar ambos sentidos en el mismo grupo.
+          const sentido = String(item.sentido || 'Sentido no disponible');
+          const clave = linea + '\u0000' + sentido;
           let grupo = grupos.get(clave);
           if (!grupo) {
             grupo = {
               linea,
-              destino,
+              destino: String(item.destino || 'Destino no disponible'),
+              sentido,
               items: [],
               timestamp: Number(item.timestampMostrado) || 0
             };
@@ -9623,7 +9698,7 @@
           return '<section class="stop-schedule-group">' +
             '<div class="stop-schedule-heading">' +
               '<span class="stop-schedule-line" style="color:' + color + ';">' + escaparHTML(grupo.linea) + '</span>' +
-              '<span class="stop-schedule-destination">' + escaparHTML(grupo.destino) + '</span>' +
+              '<span class="stop-schedule-destination">→ ' + escaparHTML(grupo.sentido) + '</span>' +
               '<span class="stop-schedule-count">' + grupo.items.length +
                 (grupo.items.length === 1 ? ' salida' : ' salidas') + '</span>' +
             '</div>' +
@@ -9631,7 +9706,7 @@
           '</section>';
         }).join('');
         const resumenSalidas = '<div class="stop-schedule-summary">' +
-          elementos.length + ' salidas · ' + grupos.size + ' grupos de línea y destino</div>';
+          elementos.length + ' salidas · ' + grupos.size + ' grupos de línea y sentido</div>';
 
         popup._llegadaInminente = consultarTiempoReal && elementos.some(item => {
           const segundos = Number(item.timestampMostrado) - Date.now() / 1000;
@@ -9670,7 +9745,10 @@
         listaParadas = Array.from(paradasUnicas.values());
         marcadoresParadas = {};
         paradasUnicas.forEach(parada => {
-          const marcador = L.circleMarker([parada.lat, parada.lon], {
+          const latParada = Number(parada.lat);
+          const lonParada = Number(parada.lon);
+          if (!Number.isFinite(latParada) || !Number.isFinite(lonParada)) return;
+          const marcador = L.circleMarker([latParada, lonParada], {
             radius: 5, color: '#ffffff', weight: 2,
             fillColor: '#334155', fillOpacity: 1
           });
@@ -9744,6 +9822,12 @@
             const funciones = configuracionConcesionActiva?.funciones || {};
             if (funciones.horarios || funciones.tiempo_real) {
               const actualizarLlegadasYProgramar = async () => {
+                if (document.hidden) {
+                  // Pestaña en segundo plano: no consultar; se reprograma y
+                  // la consulta se hará al volver a la pestaña.
+                  intervaloLlegadasParada = setTimeout(actualizarLlegadasYProgramar, 30000);
+                  return;
+                }
                 const fechaActual = selectorFecha?.value || hoy;
                 await cargarLlegadasParada(parada.id, evento.popup, fechaActual, parada.stop_ids);
                 if (!evento.popup.getElement()) return;
@@ -10267,8 +10351,9 @@
           const puntosLatLng = [];
 
           datos.forEach((bus) => {
-            const lat = bus.lat;
-            const lon = bus.lon;
+            const lat = Number(bus.lat);
+            const lon = Number(bus.lon);
+            if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
             const coche = bus.coche || bus.id || "S/N";
             const matricula = bus.matricula || "";
             const idUnico = bus.id || coche;
@@ -10585,7 +10670,7 @@
       modalBuzon.querySelector('.feedback-card')?.classList.toggle('is-complaint', campoTipoBuzon?.value === 'queja');
       try {
         const respuesta = await fetch('/api/buzon/estado', { cache: 'no-store' });
-        const datos = await respuesta.json();
+        const datos = (await leerJsonSiOk(respuesta)) || {};
         buzonDisponible = Boolean(respuesta.ok && datos.disponible);
         if (buzonDisponible) {
           estadoBuzon.className = 'feedback-status';
@@ -10642,8 +10727,10 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(datos)
         });
-        const resultado = await respuesta.json();
-        if (!respuesta.ok) throw new Error(resultado.error || 'No se ha podido enviar el mensaje.');
+        const resultado = respuesta.ok
+          ? (await leerJsonSiOk(respuesta))
+          : await respuesta.json().catch(() => null);
+        if (!respuesta.ok) throw new Error(resultado?.error || 'No se ha podido enviar el mensaje.');
         formularioBuzon.reset();
         actualizarContadorBuzon();
         modalBuzon.querySelector('.feedback-card')?.classList.remove('is-complaint');

@@ -28,6 +28,7 @@ from app import (
     obtener_estimaciones_tripupdates,
     resolver_evento_horario_gtfs,
     formatear_retraso_gtfs,
+    obtener_llegadas_en_tiempo_real,
 )
 
 
@@ -922,13 +923,125 @@ class RetrasosGTFSRTTests(unittest.TestCase):
         )
 
 
+class SentidoLlegadasGTFSTests(unittest.TestCase):
+    """Cada llegada debe indicar su sentido (Fraga <-> Zaragoza).
+
+    Datos reales del GTFS 2026-12-03, línea T05-01 (Fraga - Zaragoza por
+    Pueblos): la parada Candasnos. C/Zaragoza Nº83
+    (61221702-ba35-4bc0-8ce7-d482343987be) la sirven los dos sentidos.
+    - Sentido Fraga -> Zaragoza (direction_id 0): viaje
+      eacf132d-b4b5-451e-aaef-b9c0b7e5444e, paso por Candasnos a las 07:52.
+    - Sentido Zaragoza -> Fraga (direction_id 1): viaje
+      c2d98e5f-cdd3-4928-b290-e1dc95be5507, paso por Candasnos a las 11:36.
+    Ambos viajes usan el servicio _2325dac3-…, activo el miércoles
+    2026-12-09 por excepción de calendario (tipo 1). El trip_headsign
+    viene vacío en trips.txt, así que el headsign del horario es el
+    long_name de la ruta: "Fraga - Zaragoza por Pueblos".
+    """
+
+    STOP_CANDASNOS = "61221702-ba35-4bc0-8ce7-d482343987be"
+    ROUTE_T05_01 = "d3efc296-1916-41c3-90c2-166ff0e8e4fb"
+    FECHA_SERVICIO = date(2026, 12, 9)
+    VIAJES = (
+        # (trip_id, direction_id, hora programada en Candasnos, destino)
+        ("eacf132d-b4b5-451e-aaef-b9c0b7e5444e", 0, (7, 52), "Zaragoza"),
+        ("c2d98e5f-cdd3-4928-b290-e1dc95be5507", 1, (11, 36), "Fraga"),
+    )
+
+    def _feed_dos_sentidos(self):
+        from types import SimpleNamespace
+        from google.transit import gtfs_realtime_pb2
+
+        feed = gtfs_realtime_pb2.FeedMessage()
+        feed.header.gtfs_realtime_version = "2.0"
+        feed.header.incrementality = 0
+        feed.header.timestamp = int(datetime.combine(
+            self.FECHA_SERVICIO, datetime.strptime("07:30", "%H:%M").time(),
+            tzinfo=ZoneInfo("Europe/Madrid"),
+        ).timestamp())
+        for trip_id, direccion, (hora, minuto), _destino in self.VIAJES:
+            entidad = feed.entity.add()
+            entidad.id = "entidad-" + trip_id
+            actualizacion = entidad.trip_update
+            actualizacion.trip.route_id = self.ROUTE_T05_01
+            actualizacion.trip.trip_id = trip_id
+            actualizacion.trip.direction_id = direccion
+            actualizacion.trip.start_date = self.FECHA_SERVICIO.strftime("%Y%m%d")
+            parada = actualizacion.stop_time_update.add()
+            parada.stop_id = self.STOP_CANDASNOS
+            parada.arrival.time = int(datetime.combine(
+                self.FECHA_SERVICIO, datetime.strptime(
+                    f"{hora:02d}:{minuto:02d}", "%H:%M"
+                ).time(),
+                tzinfo=ZoneInfo("Europe/Madrid"),
+            ).timestamp())
+        return SimpleNamespace(status_code=200, content=feed.SerializeToString())
+
+    def _ahora(self):
+        return datetime.combine(
+            self.FECHA_SERVICIO, datetime.strptime("07:30", "%H:%M").time(),
+            tzinfo=ZoneInfo("Europe/Madrid"),
+        ).timestamp()
+
+    def _comprobar_sentidos(self, llegadas):
+        self.assertEqual(len(llegadas), 2)
+        for llegada in llegadas:
+            self.assertIn("sentido", llegada)
+            self.assertIn("destino", llegada)
+            self.assertIn("headsign", llegada)
+            self.assertIn("direction_id", llegada)
+            self.assertTrue(str(llegada["sentido"]).strip())
+            self.assertTrue(str(llegada["destino"]).strip())
+            self.assertEqual(llegada["headsign"], "Fraga - Zaragoza por Pueblos")
+            self.assertIn(str(llegada["direction_id"]), {"0", "1"})
+        por_direccion = {
+            str(llegada["direction_id"]): llegada for llegada in llegadas
+        }
+        self.assertEqual(set(por_direccion), {"0", "1"})
+        self.assertEqual(por_direccion["0"]["destino"], "Zaragoza")
+        self.assertEqual(por_direccion["1"]["destino"], "Fraga")
+        self.assertNotEqual(
+            str(por_direccion["0"]["sentido"]),
+            str(por_direccion["1"]["sentido"]),
+        )
+
+    def test_api_llegadas_incluye_sentido_destino_headsign_y_direction_id(self):
+        with (
+            patch("app.obtener_respuesta_cacheada",
+                  return_value=self._feed_dos_sentidos()),
+            patch("app.time.time", return_value=self._ahora()),
+        ):
+            respuesta = app.test_client().get(
+                f"/api/paradas/{self.STOP_CANDASNOS}/llegadas?concesion=T05"
+            )
+        self.assertEqual(respuesta.status_code, 200)
+        datos = respuesta.get_json()
+        self.assertTrue(datos["tiempo_real_disponible"])
+        self._comprobar_sentidos(datos["llegadas"])
+
+    def test_obtener_llegadas_en_tiempo_real_distigue_los_dos_sentidos(self):
+        with (
+            patch("app.obtener_respuesta_cacheada",
+                  return_value=self._feed_dos_sentidos()),
+            patch("app.time.time", return_value=self._ahora()),
+        ):
+            resultado = obtener_llegadas_en_tiempo_real(
+                self.STOP_CANDASNOS, "T05"
+            )
+        self.assertTrue(resultado["tiempo_real_disponible"])
+        self._comprobar_sentidos(resultado["llegadas"])
+
+
 class ProximaParadaGTFSTests(unittest.TestCase):
     ROUTE_T05_01 = "d3efc296-1916-41c3-90c2-166ff0e8e4fb"
 
     def test_resuelve_parada_por_viaje_y_secuencia(self):
+        # GTFS 2026-12-03: el viaje 0a56e2eb-… ya no existe (los trip_id se
+        # regeneraron). El viaje 07b3f31e-… de T05-01 sale de Fraga. Estación
+        # a las 09:00 (secuencia 0 = parada 51d66e5a-…).
         destino, parada = resolver_destino_y_parada(
             "T05", self.ROUTE_T05_01, 0, 0,
-            trip_id="0a56e2eb-d7a1-408a-8840-8852d372babc"
+            trip_id="07b3f31e-9b24-4465-8405-f275723fb72e"
         )
         self.assertEqual(destino, "Zaragoza")
         self.assertEqual(parada, "Fraga. Estación")
@@ -1045,17 +1158,25 @@ class FusionParadasYTerminalesTests(unittest.TestCase):
         return [parada for parada in datos["stops"] if parada["name"] == nombre]
 
     def test_huesca_estacion_es_un_solo_marcador_en_t04(self):
+        # GTFS 2026-12-03: la parada 2954b4ec-… ya no existe en T04 (tampoco
+        # en stops.txt del ZIP nuevo). Huesca queda con un único registro,
+        # daaf50c8-…, que la fusión sigue mostrando como un solo marcador.
         paradas = self._paradas_por_nombre("T04", "Huesca. Estación de Autobuses")
         self.assertEqual(len(paradas), 1)
         self.assertEqual(
             set(paradas[0]["stop_ids"]),
             {
                 "daaf50c8-4c5c-4667-955d-9f0fe0e26ade",
-                "2954b4ec-9b28-4e0b-8150-a8323af99a20",
             },
         )
 
     def test_delicias_es_un_solo_marcador_en_todas_las_concesiones(self):
+        # GTFS 2026-12-03: Delicias cambia de stop_id en T06
+        # (61b93163-… y 321af1c6-…) y en T11 (556d02af-…), y el GTFS trae el
+        # nombre con doble espacio ("Zaragoza.  Estación Intermodal"). Para
+        # que sigan siendo un único marcador fusionado con el nombre
+        # canónico, esos ids deben estar en GRUPOS_PARADAS_FUSIONADAS
+        # (gtfs_datasets.py); si faltan, T06 y T11 devuelven 0 marcadores.
         concesiones = ("T04", "T05", "T06", "T11", "T12", "T13", "T14", "T15")
         coordenadas = []
         for concesion in concesiones:
@@ -1065,10 +1186,14 @@ class FusionParadasYTerminalesTests(unittest.TestCase):
         self.assertTrue(all(punto == coordenadas[0] for punto in coordenadas))
 
     def test_fusiona_los_dos_registros_de_delicias_en_t06(self):
+        # GTFS 2026-12-03: los registros antiguos a27f8e1d-… y c419a8d4-…
+        # ya no existen. Delicias en T06 son ahora 61b93163-… (T06-01, 02,
+        # 06 y 07) y 321af1c6-… (T06-09); la fusión debe agruparlos en un
+        # único marcador con el nombre canónico.
         parada = self._paradas_por_nombre("T06", "Zaragoza. Estación Intermodal")[0]
         self.assertEqual(len(parada["stop_ids"]), 2)
-        self.assertIn("a27f8e1d-8040-499c-bbdf-3d2d4d1ebdcf", parada["stop_ids"])
-        self.assertIn("c419a8d4-6637-4deb-8f90-001d2a66f734", parada["stop_ids"])
+        self.assertIn("61b93163-92e4-4a72-a9cb-3f724fa69085", parada["stop_ids"])
+        self.assertIn("321af1c6-cd43-4f03-96d0-675c75666304", parada["stop_ids"])
 
     def test_ejea_estacion_es_un_solo_marcador_en_t15(self):
         paradas = self._paradas_por_nombre(
@@ -1099,20 +1224,28 @@ class FusionParadasYTerminalesTests(unittest.TestCase):
         self.assertNotIn("08:22", horas)  # La llamada terminal no se anuncia como llegada a sí misma.
 
     def test_identifica_la_terminal_y_no_una_pasada_intermedia(self):
-        dataset = GTFS_DATASETS["T04"]
-        trip_id = "8003bcd6-6a89-48e2-b535-05b4f45b2735"
+        # GTFS 2026-12-03: el viaje 8003bcd6-… de T04 ya no existe y ningún
+        # viaje de T04 visita dos veces la misma estación (la parada
+        # 2954b4ec-… desapareció del GTFS). El mismo escenario —una estación
+        # con dos stop_id, pasada intermedia al inicio y terminal al final—
+        # lo conserva T15 en Ejea: el viaje b7a6fc3c-… (T15-50, Bardenas -
+        # El Sabinar - Ejea) empieza en 515d948f-… (secuencia 0) y termina
+        # en 5ea732ef-… (secuencia 7), ambas "Ejea de los Caballeros.
+        # Estación de Autobuses."
+        dataset = GTFS_DATASETS["T15"]
+        trip_id = "b7a6fc3c-f169-46c6-bce4-9645e5a7553b"
         secuencias = dataset["lookup"]["trips"][trip_id]
         self.assertEqual(
             obtener_ultima_parada_id_viaje_gtfs(dataset, trip_id),
-            secuencias["20"],
+            secuencias["7"],
         )
         self.assertFalse(es_ultima_parada_viaje_gtfs(dataset, {
             "trip_id": trip_id,
-            "stop_id": "2954b4ec-9b28-4e0b-8150-a8323af99a20",
+            "stop_id": "515d948f-67a6-4fcd-898a-82a6eb23da85",
         }))
         self.assertTrue(es_ultima_parada_viaje_gtfs(dataset, {
             "trip_id": trip_id,
-            "stop_id": "daaf50c8-4c5c-4667-955d-9f0fe0e26ade",
+            "stop_id": "5ea732ef-fe57-4895-b1cf-effed95385e6",
         }))
 
 
@@ -1136,9 +1269,14 @@ class HorariosGTFSTests(unittest.TestCase):
         self.assertGreaterEqual(len(GTFS_T05_SCHEDULE["stop_times"]), 300)
 
     def test_respeta_excepciones_de_calendario(self):
-        service_id = "bde18d92-f44d-45fb-8970-e4d3fbc899be_22146502-c35d-4e38-a720-41155b8c4aff"
-        self.assertTrue(servicio_activo_gtfs(service_id, date(2026, 11, 7)))
-        self.assertFalse(servicio_activo_gtfs(service_id, date(2026, 11, 8)))
+        # GTFS 2026-12-03: el servicio bde18d92-…_22146502-… ya no existe.
+        # Los servicios T05 son ahora de un solo día con excepciones en
+        # calendar_dates.txt. El servicio _2325dac3-… cubre solo el
+        # 2026-12-04, pero tiene una excepción de alta (tipo 1) el
+        # miércoles 2026-12-09 y ninguna el jueves 2026-12-10.
+        service_id = "bde18d92-f44d-45fb-8970-e4d3fbc899be_2325dac3-b96c-411e-8737-029db128ac17"
+        self.assertTrue(servicio_activo_gtfs(service_id, date(2026, 12, 9)))
+        self.assertFalse(servicio_activo_gtfs(service_id, date(2026, 12, 10)))
 
     def test_admite_horas_gtfs_superiores_a_24(self):
         self.assertEqual(segundos_horario_gtfs("25:15:00"), 90900)
@@ -1669,15 +1807,33 @@ class CapasMapaGTFSTests(unittest.TestCase):
         self.assertIn(": 'Próximamente';", html)
 
     def test_catalogo_indica_capacidades_reales_por_concesion(self):
+        # GTFS 2026-12-03: las 15 concesiones tienen datos (T03 es nueva).
+        # Todas ofrecen paradas y horarios; solo T05 tiene tiempo real.
         catalogo = self.client.get("/api/concesiones").get_json()["concesiones"]
         por_codigo = {item["codigo"]: item for item in catalogo}
         self.assertEqual(len(por_codigo), 15)
+        for codigo in (
+            "T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08",
+            "T09", "T10", "T11", "T12", "T13", "T14", "T15",
+        ):
+            self.assertTrue(por_codigo[codigo]["disponible"], codigo)
+            self.assertTrue(por_codigo[codigo]["funciones"]["paradas"], codigo)
+            self.assertTrue(por_codigo[codigo]["funciones"]["horarios"], codigo)
+            self.assertEqual(
+                por_codigo[codigo]["funciones"]["tiempo_real"],
+                codigo == "T05",
+                codigo,
+            )
         self.assertTrue(por_codigo["T05"]["disponible"])
         self.assertTrue(por_codigo["T05"]["funciones"]["paradas"])
         self.assertTrue(por_codigo["T05"]["funciones"]["horarios"])
         self.assertTrue(por_codigo["T05"]["funciones"]["tiempo_real"])
-        self.assertFalse(por_codigo["T01"]["disponible"])
+        self.assertTrue(por_codigo["T01"]["disponible"])
         self.assertFalse(por_codigo["T01"]["funciones"]["tiempo_real"])
+        self.assertTrue(por_codigo["T03"]["disponible"])
+        self.assertTrue(por_codigo["T03"]["funciones"]["paradas"])
+        self.assertTrue(por_codigo["T03"]["funciones"]["horarios"])
+        self.assertFalse(por_codigo["T03"]["funciones"]["tiempo_real"])
 
     def test_endpoint_de_buses_no_consulta_concesiones_sin_feed_rt(self):
         with patch("app.obtener_respuesta_cacheada") as consulta:
