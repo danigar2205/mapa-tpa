@@ -21,6 +21,7 @@ import sys
 import tempfile
 import zipfile
 from collections import defaultdict
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -84,6 +85,229 @@ def escribir_json_comprimido(ruta: Path, datos: dict[str, Any]) -> None:
         except OSError:
             pass
         raise
+
+
+def cargar_correcciones(data_dir: Path) -> dict[str, Any]:
+    """Lee data/correcciones_gtfs.json (horarios oficiales en PDF).
+
+    Si no existe o es inválido, se devuelve {} y la importación sigue
+    con los datos del GTFS tal cual.
+    """
+    ruta = data_dir / "correcciones_gtfs.json"
+    if not ruta.is_file():
+        return {}
+    try:
+        with ruta.open(encoding="utf-8") as fichero:
+            datos = json.load(fichero)
+    except (OSError, ValueError):
+        return {}
+    return datos if isinstance(datos, dict) else {}
+
+
+def etiquetas_de_servicio(
+    calendario_csv: list[dict[str, str]], excepciones_csv: list[dict[str, str]]
+) -> dict[str, str]:
+    """Etiqueta de días (L/M/X/J/V/S/DF) de cada service_id del GTFS.
+
+    Cada servicio del feed cubre un único día de la semana (o DF:
+    domingos y festivos); las excepciones de tipo 1 añaden fechas.
+    """
+    dias_semana = (
+        "monday", "tuesday", "wednesday", "thursday",
+        "friday", "saturday", "sunday",
+    )
+    etiquetas_dia = ("L", "M", "X", "J", "V", "S", "D")
+    fechas_por_servicio: dict[str, list[date]] = {}
+    for fila in calendario_csv:
+        service_id = fila.get("service_id")
+        if not service_id:
+            continue
+        try:
+            inicio = datetime.strptime(fila.get("start_date", ""), "%Y%m%d").date()
+            fin = datetime.strptime(fila.get("end_date", ""), "%Y%m%d").date()
+        except ValueError:
+            continue
+        fechas: list[date] = []
+        dia = inicio
+        while dia <= fin:
+            if fila.get(dias_semana[dia.weekday()], "0") == "1":
+                fechas.append(dia)
+            dia += timedelta(days=1)
+        fechas_por_servicio[service_id] = fechas
+    for fila in excepciones_csv:
+        service_id = fila.get("service_id")
+        if service_id not in fechas_por_servicio:
+            continue
+        try:
+            fecha = datetime.strptime(fila.get("date", ""), "%Y%m%d").date()
+        except ValueError:
+            continue
+        if fila.get("exception_type") == "1" and fecha not in fechas_por_servicio[service_id]:
+            fechas_por_servicio[service_id].append(fecha)
+        elif fila.get("exception_type") == "2" and fecha in fechas_por_servicio[service_id]:
+            fechas_por_servicio[service_id].remove(fecha)
+    etiquetas: dict[str, str] = {}
+    for service_id, fechas in fechas_por_servicio.items():
+        if not fechas:
+            continue
+        if len(fechas) == 1:
+            etiquetas[service_id] = etiquetas_dia[fechas[0].weekday()]
+        else:
+            dias = {fecha.weekday() for fecha in fechas}
+            etiquetas[service_id] = (
+                etiquetas_dia[dias.pop()] if len(dias) == 1 else "DF"
+            )
+    return etiquetas
+
+
+def _hora_gtfs(hora: Any) -> str | None:
+    """Normaliza una hora HH:MM del PDF a HH:MM:SS (permite 24:xx)."""
+    partes = str(hora or "").split(":")
+    if len(partes) != 2:
+        return None
+    try:
+        horas, minutos = int(partes[0]), int(partes[1])
+    except ValueError:
+        return None
+    if not 0 <= horas < 48 or not 0 <= minutos < 60:
+        return None
+    return f"{horas:02d}:{minutos:02d}:00"
+
+
+def aplicar_correcciones_gtfs(
+    codigo: str,
+    correcciones: dict[str, Any],
+    rutas: dict[str, dict[str, Any]],
+    paradas: dict[str, dict[str, Any]],
+    viajes: dict[str, dict[str, str]],
+    stop_times: list[dict[str, str]],
+    calendario_csv: list[dict[str, str]],
+    excepciones_csv: list[dict[str, str]],
+    servicios_concesion: set[str],
+) -> dict[str, int]:
+    """Aplica data/correcciones_gtfs.json sobre los datos del GTFS.
+
+    Las correcciones proceden de los horarios oficiales en PDF y mandan
+    sobre el GTFS: sustituyen todos los viajes de cada ruta corregida
+    (paradas, horas y días de circulación), añaden las rutas y paradas
+    que faltan en el GTFS y marcan las líneas de servicio a la demanda.
+    Las rutas que no están en el PDF no se tocan. Devuelve un resumen.
+    """
+    vacio = {"rutas_corregidas": 0, "viajes_corregidos": 0, "paradas_nuevas": 0}
+    horarios_corr = (correcciones.get("horarios") or {}).get(codigo, {})
+    if not horarios_corr:
+        return vacio
+    telefono = (correcciones.get("telefonos_demanda") or {}).get(codigo)
+    a_demanda = set((correcciones.get("a_demanda") or {}).get(codigo, []))
+
+    # Paradas nuevas (no existen en el GTFS): se añaden con sus coordenadas.
+    # Solo las de esta concesión (los ids son corr-t01-... / corr-t13-...).
+    nuevas = 0
+    prefijo_parada = f"corr-{codigo.lower()}-"
+    for parada in correcciones.get("paradas_nuevas", []):
+        stop_id = parada.get("stop_id")
+        if not stop_id or not stop_id.startswith(prefijo_parada):
+            continue
+        if stop_id in paradas:
+            continue
+        lat = numero(str(parada.get("stop_lat", "")))
+        lon = numero(str(parada.get("stop_lon", "")))
+        if lat is None or lon is None:
+            continue
+        paradas[stop_id] = {
+            "id": stop_id,
+            "name": parada.get("stop_name") or stop_id,
+            "lat": lat,
+            "lon": lon,
+        }
+        nuevas += 1
+
+    # Rutas nuevas (p. ej. T01-12, que no existe en el GTFS).
+    ruta_por_short = {info["short_name"]: rid for rid, info in rutas.items()}
+    for short, datos in horarios_corr.items():
+        if short in ruta_por_short:
+            continue
+        route_id = f"corr-{codigo}-{short}"
+        rutas[route_id] = {
+            "short_name": short,
+            "long_name": datos.get("long_name") or short,
+            "color": color_gtfs(datos.get("color", "")),
+        }
+        ruta_por_short[short] = route_id
+
+    # Servicio a la demanda: flag y teléfono de reserva en la ruta.
+    for info in rutas.values():
+        if info["short_name"] in a_demanda:
+            info["a_demanda"] = True
+            if telefono:
+                info["telefono_reserva"] = telefono
+
+    # Servicios del GTFS por etiqueta de día (L/M/X/J/V/S/DF), solo los
+    # que usa esta concesión: el calendario del ZIP es común a todas.
+    etiquetas = etiquetas_de_servicio(calendario_csv, excepciones_csv)
+    servicios_por_etiqueta: dict[str, list[str]] = defaultdict(list)
+    for service_id, etiqueta in etiquetas.items():
+        if service_id in servicios_concesion:
+            servicios_por_etiqueta[etiqueta].append(service_id)
+
+    rutas_corregidas = 0
+    viajes_corregidos = 0
+    for short, datos in horarios_corr.items():
+        route_id = ruta_por_short.get(short)
+        if not route_id:
+            continue
+        # Eliminar los viajes y pasos horarios antiguos de la ruta.
+        for trip_id in [tid for tid, v in viajes.items() if v.get("route_id") == route_id]:
+            viajes.pop(trip_id, None)
+        stop_times[:] = [r for r in stop_times if r.get("route_id") != route_id]
+        rutas_corregidas += 1
+        for indice, viaje in enumerate(datos.get("viajes", [])):
+            direccion = str(viaje.get("direccion", 0))
+            servicios: list[str] = []
+            for etiqueta in viaje.get("dias", []):
+                servicios.extend(servicios_por_etiqueta.get(etiqueta, []))
+            if not servicios:
+                continue
+            pasos: list[tuple[int, str, str]] = []
+            for secuencia, paso in enumerate(viaje.get("paradas", []), start=1):
+                hora = _hora_gtfs(paso.get("hora"))
+                if not hora or not paso.get("stop_id"):
+                    continue
+                pasos.append((secuencia, str(paso["stop_id"]), hora))
+            if not pasos:
+                continue
+            nombre_largo = rutas[route_id]["long_name"]
+            for servicio in sorted(set(servicios)):
+                # Un viaje por servicio: si el GTFS tiene dos servicios
+                # con la misma etiqueta (p. ej. los dos J de T13), el
+                # viaje se crea en ambos, como hace el propio GTFS.
+                sufijo = servicio.split("_")[-1][:8]
+                trip_id = f"corr-{codigo}-{short}-{direccion}-{indice:03d}-{sufijo}"
+                viajes[trip_id] = {
+                    "trip_id": trip_id,
+                    "route_id": route_id,
+                    "service_id": servicio,
+                    "direction_id": direccion,
+                    "trip_headsign": nombre_largo,
+                }
+                for secuencia, stop_id, hora in pasos:
+                    stop_times.append({
+                        "stop_id": stop_id,
+                        "route_id": route_id,
+                        "service_id": servicio,
+                        "trip_id": trip_id,
+                        "direction_id": direccion,
+                        "headsign": nombre_largo,
+                        "arrival_time": hora,
+                        "departure_time": hora,
+                        "stop_sequence": str(secuencia),
+                    })
+                viajes_corregidos += 1
+    return {
+        "rutas_corregidas": rutas_corregidas,
+        "viajes_corregidos": viajes_corregidos,
+        "paradas_nuevas": nuevas,
+    }
 
 
 def convertir_gtfs(codigo: str, zip_path: Path, data_dir: Path) -> dict[str, int]:
@@ -189,7 +413,40 @@ def convertir_gtfs(codigo: str, zip_path: Path, data_dir: Path) -> dict[str, int
             "headsign": viaje.get("trip_headsign") or ruta["long_name"],
             "arrival_time": llegada,
             "departure_time": salida,
+            "stop_sequence": secuencia,
         })
+
+    # Correcciones duraderas desde los horarios oficiales en PDF
+    # (data/correcciones_gtfs.json): sustituyen los viajes de las rutas
+    # corregidas y añaden rutas/paradas que faltan en el GTFS.
+    correcciones = cargar_correcciones(data_dir)
+    resumen_corr = aplicar_correcciones_gtfs(
+        codigo, correcciones, rutas, paradas, viajes, stop_times,
+        calendario_csv, excepciones_csv, servicios_usados,
+    )
+
+    # Reconstruir las estructuras derivadas desde los stop_times finales,
+    # para que las rutas corregidas (viajes eliminados/añadidos y paradas
+    # nuevas) queden reflejadas en el mapa, el lookup y los horarios.
+    paradas_por_linea = defaultdict(dict)
+    lookup_trips = defaultdict(dict)
+    servicios_usados = set()
+    paradas_usadas = set()
+    for registro in stop_times:
+        stop_id = registro.get("stop_id", "")
+        route_id = registro.get("route_id", "")
+        ruta = rutas.get(route_id)
+        if not ruta or not stop_id:
+            continue
+        paradas_usadas.add(stop_id)
+        if stop_id in paradas:
+            paradas_por_linea[ruta["short_name"]][stop_id] = paradas[stop_id]
+        secuencia = registro.get("stop_sequence", "")
+        if secuencia:
+            lookup_trips[registro.get("trip_id", "")][secuencia] = stop_id
+        service_id = registro.get("service_id", "")
+        if service_id:
+            servicios_usados.add(service_id)
 
     mapa = {
         "routes": rutas,
@@ -248,6 +505,9 @@ def convertir_gtfs(codigo: str, zip_path: Path, data_dir: Path) -> dict[str, int
         "paradas_en_horarios": len(stop_times),
         "servicios": len(horarios["services"]),
         "excepciones": len(horarios["exceptions"]),
+        "rutas_corregidas": resumen_corr["rutas_corregidas"],
+        "viajes_corregidos": resumen_corr["viajes_corregidos"],
+        "paradas_nuevas": resumen_corr["paradas_nuevas"],
     }
 
 

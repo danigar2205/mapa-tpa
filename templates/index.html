@@ -1030,6 +1030,11 @@
       line-height: 1.25; font-weight: 700; overflow-wrap: anywhere;
     }
     .stop-schedule-count { flex: 0 0 auto; color: #94a3b8; font-size: 9px; }
+    .stop-schedule-demanda {
+      color: #64748b; font-size: 10px; font-weight: 600; line-height: 1.35;
+      margin: 0 0 6px; overflow-wrap: anywhere;
+    }
+    .filter-demanda { color: #64748b; font-weight: 600; }
     .stop-schedule-times { display: flex; flex-wrap: wrap; gap: 5px; }
     .stop-schedule-time {
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
@@ -5822,6 +5827,8 @@
     body.theme-dark .stop-arrival-state,
     body.theme-dark .stop-arrival-updated,
     body.theme-dark .stop-schedule-count,
+    body.theme-dark .stop-schedule-demanda,
+    body.theme-dark .filter-demanda,
     body.theme-dark .arrival-status.scheduled { color: #afc1cc !important; }
     body.theme-dark .stop-arrival-source,
     body.theme-dark .arrival-status.live { color: #8bd4b1 !important; }
@@ -9660,7 +9667,7 @@
         // Para las líneas T05 se prioriza nuestra paleta suavizada; en otras
         // concesiones se conserva el color GTFS hasta definir una paleta propia.
         const color = COLORES_LINEA[nombre] || colorFuente;
-        lineas.set(nombre, color);
+        lineas.set(nombre, { color, a_demanda: Boolean(ruta.a_demanda) });
         COLORES_LINEA[nombre] = color;
       });
       // Conserva la selección del usuario por concesión: al cambiar de
@@ -9672,11 +9679,13 @@
         [...lineas.keys()].map(nombre => [nombre, seleccionGuardada[nombre] !== false])
       );
       concesionFiltrosActual = lineaActiva;
-      lista.innerHTML = [...lineas.entries()].map(([nombre, color]) => {
+      lista.innerHTML = [...lineas.entries()].map(([nombre, datos]) => {
         const activo = filtrosLineas[nombre] !== false;
+        const etiquetaDemanda = datos.a_demanda
+          ? '<span class="filter-demanda"> · a demanda</span>' : '';
         return '<button class="line-filter' + (activo ? ' active' : '') + '" type="button" data-line-filter="' + escaparHTML(nombre) + '" aria-pressed="' + String(activo) + '">' +
-          '<span class="filter-dot" style="background:' + escaparHTML(color) + '"></span>' +
-          escaparHTML(nombre) + '</button>';
+          '<span class="filter-dot" style="background:' + escaparHTML(datos.color) + '"></span>' +
+          escaparHTML(nombre) + etiquetaDemanda + '</button>';
       }).join('');
 
       const panel = document.getElementById('panel-filtros-lineas');
@@ -10271,6 +10280,10 @@
               '<span class="stop-schedule-count">' + grupo.items.length +
                 (grupo.items.length === 1 ? ' salida' : ' salidas') + '</span>' +
             '</div>' +
+            (grupo.items[0]?.a_demanda
+              ? '<div class="stop-schedule-demanda">Servicio a la demanda · Reserva con 24 h: ' +
+                escaparHTML(String(grupo.items[0].telefono_reserva || '')) + '</div>'
+              : '') +
             '<div class="stop-schedule-times">' + horas + '</div>' +
           '</section>';
         }).join('');
