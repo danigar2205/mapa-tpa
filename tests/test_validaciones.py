@@ -1890,15 +1890,16 @@ class CapasMapaGTFSTests(unittest.TestCase):
         self.assertIn("datosHorario.proxima_fecha_disponible", html)
         self.assertIn("stop-next-service-button", html)
 
-    def test_solo_t05_se_habilita_en_el_menu_inicial(self):
+    def test_todas_las_concesiones_con_datos_se_habilitan_en_el_menu(self):
         html = app.test_client().get("/").get_data(as_text=True)
         codigos = ["T01", "T02", "T03", "T04"] + [
             "T{:02d}".format(numero) for numero in range(6, 16)
         ]
         for codigo in codigos:
             boton = html.split('data-concesion="' + codigo + '"', 1)[0].rsplit("<button", 1)[-1]
-            # A9: bloqueadas con aria-disabled (enfocables) y motivo visible,
-            # no con el atributo disabled que las sacaba del tabulador.
+            # El HTML estático arranca bloqueado hasta que el catálogo
+            # (/api/concesiones) lo habilita; sigue siendo enfocable
+            # (aria-disabled, no disabled) con el motivo visible.
             self.assertIn('aria-disabled="true"', boton, codigo)
             self.assertIn("btn-deshabilitado", boton, codigo)
 
@@ -1908,9 +1909,32 @@ class CapasMapaGTFSTests(unittest.TestCase):
         # A9/B15: el estado bloqueado se lee "En preparación" en texto visible.
         self.assertIn("En preparación", html)
 
-        # La respuesta dinámica del catálogo tampoco puede volver a habilitar otras concesiones.
-        self.assertIn("codigo === 'T05' && !!configuracion.disponible", html)
-        self.assertIn(": 'En preparación';", html)
+        # El catálogo dinámico habilita cualquier concesión con datos
+        # GTFS, no solo T05: paradas y horarios oficiales en las 15, y
+        # tiempo real solo en T05 (eso lo decide funciones.tiempo_real).
+        self.assertNotIn("codigo === 'T05' && !!configuracion.disponible", html)
+        self.assertIn("const disponible = !!configuracion.disponible;", html)
+        self.assertIn("const estadoInterfaz = configuracion.estado || 'Disponible';", html)
+
+    def test_concesiones_sin_tiempo_real_muestran_paradas_y_horarios(self):
+        # Las 14 concesiones sin feed en tiempo real ofrecen mapa y
+        # horarios oficiales del GTFS estático del 2026-12-03.
+        manana = (date.today() + timedelta(days=1)).isoformat()
+        for codigo in (
+            "T01", "T02", "T03", "T04", "T06", "T07", "T08",
+            "T09", "T10", "T11", "T12", "T13", "T14", "T15",
+        ):
+            mapa = self.client.get(f"/api/mapa/{codigo.lower()}").get_json()
+            self.assertTrue(mapa.get("routes"), codigo)
+            self.assertTrue(mapa.get("stops"), codigo)
+            primera = mapa["stops"][0]
+            parada_id = primera.get("id") or primera.get("stop_id")
+            respuesta = self.client.get(
+                f"/api/paradas/{parada_id}/horarios"
+                f"?concesion={codigo}&fecha={manana}"
+            )
+            self.assertEqual(respuesta.status_code, 200, codigo)
+            self.assertIsInstance(respuesta.get_json().get("horarios"), list, codigo)
 
     def test_catalogo_indica_capacidades_reales_por_concesion(self):
         # GTFS 2026-12-03: las 15 concesiones tienen datos (T03 es nueva).

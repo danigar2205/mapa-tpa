@@ -8369,7 +8369,7 @@
             <span class="home-live-mark"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i></span>
             <span class="home-live-copy">
               <strong>Seguimiento en tiempo real</strong>
-              <small>Disponible actualmente en la concesión T05 · Fraga-Zaragoza por el eje del Ebro</small>
+              <small>Solo en la concesión T05 · Fraga-Zaragoza por el eje del Ebro. Las 15 concesiones muestran paradas y horarios oficiales.</small>
             </span>
           </div>
           <p class="home-intro-foot">Una herramienta independiente para consultar la red de autobuses de Aragón.</p>
@@ -9037,13 +9037,12 @@
           if (!configuracion) return;
           const subtitulo = boton.querySelector('.btn-subtitle');
 
-          // Por ahora, la selección pública solo permite entrar en T05.
-          // Las demás concesiones conservan sus datos y endpoints, pero no se
-          // habilitan en el menú hasta que se autorice expresamente su apertura.
-          const disponible = codigo === 'T05' && !!configuracion.disponible;
-          const estadoInterfaz = codigo === 'T05'
-            ? (configuracion.estado || 'Disponible')
-            : 'En preparación';
+          // Todas las concesiones con datos GTFS estáticos se habilitan
+          // en el menú: paradas, líneas y horarios oficiales. El tiempo
+          // real solo existe en T05, y eso lo decide funciones.tiempo_real
+          // en cada vista (mapa, llegadas y flota), no este menú.
+          const disponible = !!configuracion.disponible;
+          const estadoInterfaz = configuracion.estado || 'Disponible';
 
           // Botón enfocable aunque no esté disponible: el motivo es texto visible
           // dentro de la tarjeta y no solo el title.
