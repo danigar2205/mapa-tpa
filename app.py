@@ -1694,7 +1694,10 @@ def resolver_destino_horario_gtfs(concesion, registro, info_ruta, dataset):
     Algunos GTFS publican como trip_headsign el nombre completo del corredor
     (por ejemplo, «Teruel - Zaragoza»), que no distingue el sentido. En ese
     caso se usa la última parada del viaje. Los headsign específicos, como
-    los que ya utiliza T05, se conservan.
+    «Fraga» a secas, se conservan. Esto vale también para T05: su headsign
+    «Fraga - Zaragoza por Pueblos» es el nombre del corredor y es idéntico
+    en ambos sentidos, así que sin la última parada no se distingue si el
+    autobús va hacia Fraga o hacia Zaragoza.
     """
     headsign = str(registro.get("headsign") or "").strip()
     nombre_ruta = str(info_ruta.get("long_name") or "").strip()
@@ -1703,7 +1706,7 @@ def resolver_destino_horario_gtfs(concesion, registro, info_ruta, dataset):
         not headsign or
         (nombre_ruta and headsign.casefold() == nombre_ruta.casefold())
     )
-    if headsign_generico and str(concesion).upper() != "T05":
+    if headsign_generico:
         destino_final = obtener_destino_final_viaje_gtfs(
             dataset, registro.get("trip_id")
         )
@@ -1814,6 +1817,22 @@ def get_horarios_parada(stop_id):
         if normalizar_nombre_parada_gtfs(destino) in nombres_parada_marcada:
             continue
 
+        # Sentido de la salida programada: el headsign puede ser el nombre
+        # genérico del corredor («Fraga - Zaragoza por Pueblos»), idéntico
+        # en ambos sentidos, así que el sentido es la localidad de la última
+        # parada del viaje (Fraga o Zaragoza). Sin esto, todas las salidas
+        # de T05-01 se agrupaban juntas y la de las 19:42 a Zaragoza no se
+        # distinguía de las de las 16:46 y 18:31 a Fraga. El destino que se
+        # enseña es esa localidad, igual que en las llegadas en tiempo real,
+        # para que el emparejamiento entre programado y tiempo real funcione.
+        try:
+            direccion_registro = int(registro.get("direction_id"))
+        except (TypeError, ValueError):
+            direccion_registro = None
+        sentido, headsign, direccion_final = resolver_sentido_llegada_gtfs(
+            dataset, registro.get("trip_id"), direccion_registro, destino
+        )
+
         service_id = registro.get("service_id")
         if service_id:
             servicios_en_parada.add(str(service_id))
@@ -1828,10 +1847,17 @@ def get_horarios_parada(stop_id):
 
         horarios.append({
             "linea": info_ruta.get("short_name", concesion),
-            "destino": destino,
+            "destino": sentido,
+            "sentido": sentido,
+            "headsign": headsign,
             "hora": instante.strftime("%H:%M"),
             "timestamp": int(instante.timestamp()),
-            "direccion": str(registro.get("direction_id", "")),
+            "direccion": str(
+                direccion_final
+                if direccion_final is not None
+                else registro.get("direction_id", "")
+            ),
+            "direction_id": direccion_final,
             "trip_id": registro.get("trip_id"),
             "fuente": "Horario oficial"
         })

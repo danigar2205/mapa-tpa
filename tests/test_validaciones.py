@@ -1149,6 +1149,34 @@ class DestinoSentidoGTFSTests(unittest.TestCase):
         self.assertNotEqual(destino.casefold(), info_ruta["long_name"].casefold())
 
 
+    def test_horarios_programados_t05_01_venta_santa_lucia_distinguen_fraga_y_zaragoza(self):
+        # Venta de Santa Lucía, T05-01: las salidas de las 16:46 y 18:31 van
+        # a Fraga y la de las 19:42 a Zaragoza, pero el headsign es el mismo
+        # en las tres («Fraga - Zaragoza por Pueblos»). Las salidas
+        # programadas deben indicar el sentido por la última parada del
+        # viaje, no agruparse todas bajo el nombre del corredor.
+        respuesta = app.test_client().get(
+            "/api/paradas/32a54237-2567-4f5a-820d-db825d26f327/horarios"
+            "?concesion=T05&fecha=2026-12-10"
+        )
+        self.assertEqual(respuesta.status_code, 200)
+        horarios = [
+            item for item in respuesta.get_json()["horarios"]
+            if item["linea"] == "T05-01"
+        ]
+        por_hora = {item["hora"]: item for item in horarios}
+        self.assertIn("16:46", por_hora)
+        self.assertIn("18:31", por_hora)
+        self.assertIn("19:42", por_hora)
+        self.assertEqual(por_hora["16:46"]["sentido"], "Fraga")
+        self.assertEqual(por_hora["18:31"]["sentido"], "Fraga")
+        self.assertEqual(por_hora["19:42"]["sentido"], "Zaragoza")
+        self.assertEqual(por_hora["19:42"]["destino"], "Zaragoza")
+        self.assertNotEqual(
+            por_hora["19:42"]["destino"], "Fraga - Zaragoza por Pueblos"
+        )
+
+
 class FusionParadasYTerminalesTests(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
