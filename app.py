@@ -1167,6 +1167,7 @@ def get_mapa_lineas(linea):
             "color": "#" + str(info.get("color", "2563EB")).lstrip("#"),
             "a_demanda": bool(info.get("a_demanda")),
             "telefono_reserva": info.get("telefono_reserva", "") or "",
+            "paradas_a_demanda": list(info.get("a_demanda_paradas") or []),
         })
         nombre_linea = info.get("short_name", concesion)
         for parada_original in mapa.get("stops", {}).get(nombre_linea, []):
@@ -1752,6 +1753,19 @@ def segundos_horario_gtfs(valor):
         return None
 
 
+def parada_a_la_demanda(info_ruta: dict, stop_id) -> bool:
+    """Indica si una parada es a la demanda para una línea.
+
+    La demanda puede ser de línea entera (T01: ``a_demanda``) o solo de
+    algunas paradas (T13: ``a_demanda_paradas`` con los stop_id que tienen
+    el punto rojo en el esquema del PDF oficial).
+    """
+    if bool(info_ruta.get("a_demanda")):
+        return True
+    paradas = info_ruta.get("a_demanda_paradas") or []
+    return str(stop_id) in {str(valor) for valor in paradas}
+
+
 @app.route('/api/paradas/<stop_id>/horarios')
 def get_horarios_parada(stop_id):
     """Devuelve salidas programadas para la concesión solicitada."""
@@ -1879,7 +1893,7 @@ def get_horarios_parada(stop_id):
             "headsign": headsign,
             "hora": instante.strftime("%H:%M"),
             "timestamp": int(instante.timestamp()),
-            "a_demanda": bool(info_ruta.get("a_demanda")),
+            "a_demanda": parada_a_la_demanda(info_ruta, registro.get("stop_id")),
             "telefono_reserva": info_ruta.get("telefono_reserva", "") or "",
             "direccion": str(
                 direccion_final

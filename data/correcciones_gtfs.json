@@ -1,6 +1,6 @@
 {
  "version": 1,
- "descripcion": "Horarios oficiales en PDF frente al GTFS 2026-12-03. En caso de discrepancia manda el PDF oficial.",
+ "descripcion": "Horarios oficiales en PDF frente al GTFS 2026-12-03. En caso de discrepancia manda el PDF oficial. T13-25 y T13-59 no estan en el PDF oficial y se eliminan (eliminadas). En la T01 la demanda es por linea (a_demanda). En la T13 la demanda es por parada: solo son a la demanda las paradas con punto rojo en el esquema del PDF (a_demanda_paradas); ninguna linea T13 es a la demanda entera.",
  "fuentes": {
   "T01": {
    "pdf": "Horarios_T01_0_hour.pdf",
@@ -47,42 +47,138 @@
    "T01-78",
    "T01-79",
    "T01-80"
-  ],
+  ]
+ },
+ "a_demanda_paradas": {
+  "T13": {
+   "T13-05": [
+    "ccf927a5-2faf-4003-b19b-8e72927c6379"
+   ],
+   "T13-06": [
+    "55fa72b2-36a8-4815-8110-1a54d88598c5",
+    "ccf927a5-2faf-4003-b19b-8e72927c6379"
+   ],
+   "T13-07": [
+    "489f4158-5e15-4fd4-8b93-bc321e520c87",
+    "820f7ed5-8ef5-469e-8dbd-c21f28e6add2",
+    "95829155-cb7e-463e-b07e-c4fa628accce",
+    "9ab0f25e-a66f-4226-98fe-cbde20da7507"
+   ],
+   "T13-08": [
+    "489f4158-5e15-4fd4-8b93-bc321e520c87",
+    "820f7ed5-8ef5-469e-8dbd-c21f28e6add2",
+    "95829155-cb7e-463e-b07e-c4fa628accce",
+    "9ab0f25e-a66f-4226-98fe-cbde20da7507"
+   ],
+   "T13-20": [
+    "51d311e9-4b6d-40ce-b05f-3ee0445d90d6",
+    "d527babe-7133-4a64-9f88-08c2ce739e6d"
+   ],
+   "T13-21": [
+    "26b35463-6033-4275-94e1-26773beaa424",
+    "8afb7971-66a9-4840-8517-ad9422b5b081",
+    "e95d79f2-cf10-4d8a-87b1-2dd83c8547b9",
+    "edff0219-6aa2-40fb-94d0-f9cdf9116454"
+   ],
+   "T13-23": [
+    "12691d52-ee7b-4cd5-ab0e-365bd12b501c",
+    "2ab4a30a-f1d2-40d1-8a6e-b406be9c8772",
+    "df6a76e2-ed94-4754-b8ac-d60fa60b4912"
+   ],
+   "T13-24": [
+    "b77aca8c-4505-49b3-bb03-9b19d1474610"
+   ],
+   "T13-26": [
+    "55fa72b2-36a8-4815-8110-1a54d88598c5",
+    "ccf927a5-2faf-4003-b19b-8e72927c6379"
+   ],
+   "T13-50": [
+    "0849f113-5bc9-4496-8241-7e77878a7b56",
+    "0f1f291b-e1b8-4d08-bce3-20410edf543e",
+    "76c87d2f-118d-4850-8bc6-12499f2c4c45",
+    "784f3c0d-545e-432c-8fd7-1d25c7e03cd5",
+    "cd678433-868c-4a96-9971-36bd914b9ff5"
+   ],
+   "T13-57": [
+    "489f4158-5e15-4fd4-8b93-bc321e520c87",
+    "820f7ed5-8ef5-469e-8dbd-c21f28e6add2",
+    "95829155-cb7e-463e-b07e-c4fa628accce",
+    "9ab0f25e-a66f-4226-98fe-cbde20da7507",
+    "a8dad8c8-94dd-414a-8c19-eb66737ec91e"
+   ],
+   "T13-58": [
+    "13d74069-fb3e-4d20-8448-733ca8a054f5",
+    "23e01865-4125-40df-8af6-339b5347af43",
+    "3100e07a-cdfb-4a08-8d7d-0201dcc80caf",
+    "45673203-395b-4a70-8be3-4ea3392e363a",
+    "5b9abec8-4cab-4963-a27d-f19c8b58a57b",
+    "a053b47a-6f69-474d-ad7c-cc02b838c788",
+    "a98e483c-4d17-4abd-b618-6fad7bfa2a9d",
+    "b6085f95-d8f9-4e9c-bb34-9ac419911c69",
+    "ca7b00a6-259c-4acd-b2fc-78daac97767e",
+    "corr-t13-urrea-jalon"
+   ],
+   "T13-60": [
+    "b1a0b6c8-491b-4a18-856a-c704188f4550",
+    "dd95c29d-e02f-4c34-9888-ff6b4e6e7618",
+    "e9d1074f-6414-4383-a4af-e2e374f7b0dd"
+   ],
+   "T13-61": [
+    "0849f113-5bc9-4496-8241-7e77878a7b56",
+    "2668530b-bfea-464e-8e72-65d8a0d5fcde",
+    "76c87d2f-118d-4850-8bc6-12499f2c4c45",
+    "784f3c0d-545e-432c-8fd7-1d25c7e03cd5",
+    "e01dfe70-e84b-4e5b-baec-88eb161461b1",
+    "e95d79f2-cf10-4d8a-87b1-2dd83c8547b9",
+    "edff0219-6aa2-40fb-94d0-f9cdf9116454"
+   ],
+   "T13-62": [
+    "00571f0e-2ec7-40fa-937a-210276bd0788",
+    "3165438d-80f0-4c43-b4a7-205d990cfbb1",
+    "585f2b30-80b6-448a-9309-431379c5b706",
+    "61f142c2-edef-443f-b82b-a90a8530c1d8",
+    "74e4af20-fb9a-4ba9-ac42-7a94ce18b8bc",
+    "938bc9c6-8d18-4ede-bbc9-216493fb95b4",
+    "e95d79f2-cf10-4d8a-87b1-2dd83c8547b9"
+   ],
+   "T13-63": [
+    "29d55da8-b516-471e-8267-61c931af0757",
+    "39e658f5-b99d-4642-afc8-e495bbdbae28",
+    "4372fc35-12fa-47b2-b778-5faaa6310f15",
+    "6bf5dd40-0158-4291-aef7-0c53bf0f8561",
+    "cb7117e2-2e36-482c-8719-eaa12c4b0296"
+   ],
+   "T13-64": [
+    "40629e31-5253-4bdd-af22-b578783f12b7",
+    "80963adf-b7ba-40e9-8b84-a4c3da9d1f68",
+    "bb70767e-07e6-4265-8d43-0471d976b67f"
+   ],
+   "T13-65": [
+    "046adc2f-8151-48d5-8738-574edcb5c4d9",
+    "1cd7a159-82fd-4f4f-8cf0-a79ee54bf0e7",
+    "54ffb71e-0ed6-4f5c-8935-410106edac46",
+    "6e0899a7-f386-42ea-97a8-d964f6e48daf"
+   ],
+   "T13-66": [
+    "4372fc35-12fa-47b2-b778-5faaa6310f15",
+    "80963adf-b7ba-40e9-8b84-a4c3da9d1f68",
+    "af41c19e-5de3-4177-9208-21d871d16bcd",
+    "af629e1a-7ced-4ccf-819c-00331b3f9af7"
+   ],
+   "T13-67": [
+    "19e5f88c-c40c-4149-86ea-63d2b17dff90",
+    "da78aa63-50bb-4eb1-8391-57457a5eb02a"
+   ],
+   "T13-68": [
+    "06405a80-4de5-4f1d-94d0-1cd635472ebb",
+    "2e9df172-3660-40db-83fa-a03da770073c"
+   ]
+  }
+ },
+ "eliminadas": {
   "T13": [
-   "T13-01",
-   "T13-02",
-   "T13-03",
-   "T13-04",
-   "T13-05",
-   "T13-06",
-   "T13-07",
-   "T13-08",
-   "T13-09",
-   "T13-10",
-   "T13-20",
-   "T13-21",
-   "T13-22",
-   "T13-23",
-   "T13-24",
-   "T13-26",
-   "T13-50",
-   "T13-51",
-   "T13-52",
-   "T13-53",
-   "T13-54",
-   "T13-55",
-   "T13-56",
-   "T13-57",
-   "T13-58",
-   "T13-60",
-   "T13-61",
-   "T13-62",
-   "T13-63",
-   "T13-64",
-   "T13-65",
-   "T13-66",
-   "T13-67",
-   "T13-68"
+   "T13-25",
+   "T13-59"
   ]
  },
  "paradas_nuevas": [

@@ -191,6 +191,55 @@ class ImportadorGTFSTests(unittest.TestCase):
             self.assertAlmostEqual(paradas["condado"]["lat"], 41.59113888888889)
             self.assertAlmostEqual(paradas["condado"]["lon"], -0.66819444444444)
 
+    def test_elimina_rutas_sin_pdf_y_marca_demanda_por_parada(self):
+        # data/correcciones_gtfs.json: "eliminadas" borra rutas enteras
+        # (viajes y pasos horarios) y "a_demanda_paradas" marca solo
+        # algunas paradas de una línea, sin marcar la línea entera.
+        import json
+
+        with tempfile.TemporaryDirectory() as temporal:
+            raiz = Path(temporal)
+            zip_path = raiz / "gtfs.zip"
+            data_dir = raiz / "data"
+            archivos_gtfs = dict(GTFS_FILES)
+            archivos_gtfs["routes.txt"] += (
+                "ruta-2,T01,T01-02,Ejemplo borrado,0088CC\n"
+            )
+            archivos_gtfs["trips.txt"] += (
+                "ruta-2,servicio-1,viaje-2,Zaragoza,1\n"
+            )
+            archivos_gtfs["stop_times.txt"] += (
+                "viaje-2,09:00:00,09:00:00,parada-1,1\n"
+                "viaje-2,09:30:00,09:30:00,parada-2,2\n"
+            )
+            escribir_zip(zip_path, archivos_gtfs)
+
+            data_dir.mkdir()
+            (data_dir / "correcciones_gtfs.json").write_text(
+                json.dumps({
+                    "eliminadas": {"T01": ["T01-02"]},
+                    "a_demanda_paradas": {"T01": {"T01-01": ["parada-1"]}},
+                    "telefonos_demanda": {"T01": "600 000 000"},
+                }),
+                encoding="utf-8",
+            )
+
+            resumen = convertir_gtfs("T01", zip_path, data_dir)
+            t01 = cargar_datasets_gtfs(data_dir)["T01"]
+
+            self.assertEqual(resumen["rutas_eliminadas"], 1)
+            self.assertEqual(resumen["viajes_eliminados"], 1)
+            self.assertEqual(resumen["rutas"], 1)
+            self.assertEqual(set(t01["map"]["routes"]), {"ruta-1"})
+            self.assertEqual(
+                {r["trip_id"] for r in t01["schedule"]["stop_times"]},
+                {"viaje-1"},
+            )
+            ruta = t01["map"]["routes"]["ruta-1"]
+            self.assertNotIn("a_demanda", ruta)
+            self.assertEqual(ruta["a_demanda_paradas"], ["parada-1"])
+            self.assertEqual(ruta["telefono_reserva"], "600 000 000")
+
     def test_rechaza_codigo_de_concesion_no_valido(self):
         with tempfile.TemporaryDirectory() as temporal:
             raiz = Path(temporal)

@@ -190,15 +190,47 @@ def aplicar_correcciones_gtfs(
     Las correcciones proceden de los horarios oficiales en PDF y mandan
     sobre el GTFS: sustituyen todos los viajes de cada ruta corregida
     (paradas, horas y días de circulación), añaden las rutas y paradas
-    que faltan en el GTFS y marcan las líneas de servicio a la demanda.
-    Las rutas que no están en el PDF no se tocan. Devuelve un resumen.
+    que faltan en el GTFS, eliminan las rutas que no están en el PDF
+    oficial (``eliminadas``) y marcan las líneas de servicio a la demanda
+    (por línea en ``a_demanda`` o por parada en ``a_demanda_paradas``).
+    Las rutas que no están en el PDF no se tocan, salvo las listadas en
+    ``eliminadas``. Devuelve un resumen.
     """
-    vacio = {"rutas_corregidas": 0, "viajes_corregidos": 0, "paradas_nuevas": 0}
+    vacio = {
+        "rutas_corregidas": 0,
+        "viajes_corregidos": 0,
+        "paradas_nuevas": 0,
+        "rutas_eliminadas": 0,
+        "viajes_eliminados": 0,
+    }
     horarios_corr = (correcciones.get("horarios") or {}).get(codigo, {})
-    if not horarios_corr:
-        return vacio
     telefono = (correcciones.get("telefonos_demanda") or {}).get(codigo)
     a_demanda = set((correcciones.get("a_demanda") or {}).get(codigo, []))
+    a_demanda_paradas = (correcciones.get("a_demanda_paradas") or {}).get(codigo, {})
+    eliminadas = set((correcciones.get("eliminadas") or {}).get(codigo, []))
+
+    # Rutas eliminadas: están en el GTFS pero no aparecen en el PDF oficial,
+    # así que ya no existen. Se borran la ruta, sus viajes y sus pasos
+    # horarios, para que no resuciten en futuras reimportaciones.
+    rutas_eliminadas = 0
+    viajes_eliminados = 0
+    for short in sorted(eliminadas):
+        for route_id in [
+            rid for rid, info in rutas.items() if info["short_name"] == short
+        ]:
+            rutas.pop(route_id, None)
+            for trip_id in [
+                tid for tid, v in viajes.items() if v.get("route_id") == route_id
+            ]:
+                viajes.pop(trip_id, None)
+                viajes_eliminados += 1
+            stop_times[:] = [r for r in stop_times if r.get("route_id") != route_id]
+            rutas_eliminadas += 1
+    if rutas_eliminadas or viajes_eliminados:
+        vacio["rutas_eliminadas"] = rutas_eliminadas
+        vacio["viajes_eliminados"] = viajes_eliminados
+    if not horarios_corr and not eliminadas and not a_demanda and not a_demanda_paradas:
+        return vacio
 
     # Paradas nuevas (no existen en el GTFS): se añaden con sus coordenadas.
     # Solo las de esta concesión (los ids son corr-t01-... / corr-t13-...).
@@ -239,6 +271,18 @@ def aplicar_correcciones_gtfs(
     for info in rutas.values():
         if info["short_name"] in a_demanda:
             info["a_demanda"] = True
+            if telefono:
+                info["telefono_reserva"] = telefono
+
+    # Servicio a la demanda por parada (T13): solo son a la demanda las
+    # paradas con punto rojo en el esquema del PDF. La línea NO se marca
+    # entera: se guarda la lista de stop_id a la demanda y el teléfono,
+    # y el backend decide por línea y parada.
+    for short, stop_ids in a_demanda_paradas.items():
+        for info in rutas.values():
+            if info["short_name"] != short:
+                continue
+            info["a_demanda_paradas"] = sorted({str(sid) for sid in stop_ids})
             if telefono:
                 info["telefono_reserva"] = telefono
 
@@ -307,6 +351,8 @@ def aplicar_correcciones_gtfs(
         "rutas_corregidas": rutas_corregidas,
         "viajes_corregidos": viajes_corregidos,
         "paradas_nuevas": nuevas,
+        "rutas_eliminadas": rutas_eliminadas,
+        "viajes_eliminados": viajes_eliminados,
     }
 
 
@@ -508,6 +554,8 @@ def convertir_gtfs(codigo: str, zip_path: Path, data_dir: Path) -> dict[str, int
         "rutas_corregidas": resumen_corr["rutas_corregidas"],
         "viajes_corregidos": resumen_corr["viajes_corregidos"],
         "paradas_nuevas": resumen_corr["paradas_nuevas"],
+        "rutas_eliminadas": resumen_corr["rutas_eliminadas"],
+        "viajes_eliminados": resumen_corr["viajes_eliminados"],
     }
 
 
