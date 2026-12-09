@@ -2760,6 +2760,64 @@ class CorreccionesPdfT01T13Tests(unittest.TestCase):
         self.assertTrue(mesones)
         self.assertFalse(any(h["a_demanda"] for h in mesones))
 
+    def test_parada_hispanidad_con_nombre_del_pdf(self):
+        # El nombre GTFS "Vía Hispanidad, 80" no existe como parada; el
+        # PDF oficial de la T13 la llama "Zaragoza. Vía Hispanidad (NII
+        # - CEIP Hispanidad)". El renombre vive en
+        # data/correcciones_gtfs.json (renombres_paradas) y lo aplica el
+        # importador; cambia el nombre y las coordenadas (las del GTFS,
+        # 41.6474829, -0.9174902, tampoco eran correctas: la ubicación
+        # correcta es 41.646449, -0.922940), no los horarios. La parada
+        # de Enlaces es otra distinta y no se toca.
+        stop_id = "e57975a6-1f9f-429c-a6b0-e998dc9608da"
+        nombre = "Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad)"
+        nombres = GTFS_DATASETS["T13"]["lookup"]["stops"]
+        self.assertEqual(nombres.get(stop_id), nombre)
+        self.assertNotIn("Vía Hispanidad, 80", nombres.values())
+        paradas_mapa = [
+            parada
+            for lista in GTFS_DATASETS["T13"]["map"]["stops"].values()
+            for parada in lista
+            if parada["id"] == stop_id
+        ]
+        self.assertTrue(paradas_mapa)
+        self.assertTrue(all(p["name"] == nombre for p in paradas_mapa))
+        self.assertTrue(all(
+            (p["lat"], p["lon"]) == (41.646449, -0.92294)
+            for p in paradas_mapa
+        ))
+        # /api/mapa/T13 la sirve con el nombre del PDF.
+        respuesta = self.client.get("/api/mapa/T13")
+        self.assertEqual(respuesta.status_code, 200)
+        paradas_api = [
+            p for p in respuesta.get_json()["stops"] if p["id"] == stop_id
+        ]
+        self.assertTrue(paradas_api)
+        self.assertEqual(paradas_api[0]["name"], nombre)
+        self.assertNotIn(
+            "Vía Hispanidad, 80",
+            [p["name"] for p in respuesta.get_json()["stops"]],
+        )
+        # /api/paradas/<id>/horarios sigue sirviendo la parada con sus
+        # horarios: la T13-01 ida 06:30 pasa a las 07:25 (PDF).
+        fecha = date.today() + timedelta(days=1)
+        salidas = []
+        while fecha <= date(2026, 12, 24):
+            respuesta = self.client.get(
+                "/api/paradas/" + stop_id + "/horarios?concesion=T13&fecha="
+                + fecha.isoformat()
+            )
+            self.assertEqual(respuesta.status_code, 200)
+            salidas = [
+                h for h in respuesta.get_json()["horarios"]
+                if h["linea"] == "T13-01"
+            ]
+            if salidas:
+                break
+            fecha += timedelta(days=1)
+        self.assertTrue(salidas)
+        self.assertIn("07:25", {h["hora"] for h in salidas})
+
     def test_interfaz_muestra_la_nota_a_la_demanda(self):
         html = self.client.get("/").get_data(as_text=True)
         self.assertIn("Servicio a la demanda · ", html)
@@ -3744,12 +3802,165 @@ class NotasReservaYTramoDemandaTests(unittest.TestCase):
 
     def test_interfaz_usa_nombres_cortos_en_los_textos_de_demanda(self):
         html = self.client.get("/").get_data(as_text=True)
-        # Ambos textos usan los extremos acortados del backend.
+        # Ambos textos usan las paradas cortas del backend.
         self.assertIn("desde_corto", html)
         self.assertIn("hasta_corto", html)
+        self.assertIn("paradas_cortas", html)
         # El panel de recorrido ya no pinta el nombre completo en el
         # texto del tramo (el listado de paradas sigue con el completo).
         self.assertNotIn(
             "Tramo a la demanda: ' + escaparHTML(paradas[i].name)", html
         )
-        self.assertIn("Tramo a la demanda: ' + escaparHTML(desde)", html)
+        # Los dos textos resumen listan el tramo completo, no solo los
+        # extremos, con la misma función.
+        self.assertIn("textoTramoDemanda(tramo)", html)
+        self.assertIn(
+            "'Tramo a la demanda: ' + escaparHTML(textoTramoDemanda(tramo))",
+            html,
+        )
+        self.assertIn(
+            "En esta línea son a la demanda: ' +", html
+        )
+
+
+class TramoCompletoDemandaTests(unittest.TestCase):
+    """El tramo a la demanda enumera TODAS sus paradas, no solo los extremos.
+
+    Caso del usuario: la T13-08 sentido a Purujosa mostraba «Tierga –
+    Purujosa» y faltaban Trasobares y Calcena, paradas intermedias del
+    tramo que también son a la demanda. Los textos resumen (popup y
+    panel de recorrido) listan ahora todas las paradas del tramo, en
+    orden según el sentido y solo con el pueblo.
+    """
+
+    def setUp(self):
+        self.client = app.test_client()
+
+    def _recorrido(self, codigo, linea):
+        return self.client.get(
+            "/api/recorrido/" + codigo + "/" + linea
+        ).get_json()
+
+    def test_t13_08_tramo_lista_las_cuatro_paradas_por_sentido(self):
+        datos = self._recorrido("t13", "T13-08")
+        ida = next(s for s in datos["sentidos"] if s["direccion"] == 0)
+        self.assertEqual(
+            [t["paradas_cortas"] for t in ida["tramos_a_demanda"]],
+            [["Purujosa", "Calcena", "Trasobares", "Tierga"]],
+        )
+        vuelta = next(s for s in datos["sentidos"] if s["direccion"] == 1)
+        self.assertEqual(
+            [t["paradas_cortas"] for t in vuelta["tramos_a_demanda"]],
+            [["Tierga", "Trasobares", "Calcena", "Purujosa"]],
+        )
+
+    def test_t13_07_tramo_lista_las_cuatro_paradas_por_sentido(self):
+        datos = self._recorrido("t13", "T13-07")
+        ida = next(s for s in datos["sentidos"] if s["direccion"] == 0)
+        self.assertEqual(
+            [t["paradas_cortas"] for t in ida["tramos_a_demanda"]],
+            [["Purujosa", "Calcena", "Trasobares", "Tierga"]],
+        )
+        vuelta = next(s for s in datos["sentidos"] if s["direccion"] == 1)
+        self.assertEqual(
+            [t["paradas_cortas"] for t in vuelta["tramos_a_demanda"]],
+            [["Tierga", "Trasobares", "Calcena", "Purujosa"]],
+        )
+
+    def test_t12_53_tramo_de_una_sola_parada(self):
+        datos = self._recorrido("t12", "T12-53")
+        for sentido in datos["sentidos"]:
+            self.assertEqual(
+                [t["paradas_cortas"] for t in sentido["tramos_a_demanda"]],
+                [["Blesa"]],
+            )
+
+    def test_ningun_texto_resumen_se_limita_a_los_extremos(self):
+        # Barrido general por todas las líneas de T01, T12 y T13: cada
+        # tramo enumera todas sus paradas (mismo número de pueblos que
+        # de paradas, contando cada pueblo una vez) y ninguna lleva
+        # carretera, P.K., marquesina, estación ni calle.
+        from app import nombre_corto_localidad
+
+        prohibidos = (
+            "A-2302", "P.K.", "Marquesina", "Estación", "Parada bus",
+            "Carretera", "Calle", "C/", "Avda",
+        )
+        for codigo in ("t01", "t12", "t13"):
+            mapa = self.client.get("/api/mapa/" + codigo).get_json()
+            for ruta in mapa["routes"]:
+                if ruta.get("a_demanda"):
+                    continue
+                datos = self._recorrido(codigo, ruta["short_name"])
+                for sentido in datos["sentidos"]:
+                    for tramo in sentido["tramos_a_demanda"]:
+                        pueblos = []
+                        for nombre in tramo["paradas"]:
+                            pueblo = nombre_corto_localidad(nombre).split(
+                                " (", 1
+                            )[0]
+                            if pueblo not in pueblos:
+                                pueblos.append(pueblo)
+                        cortos = [
+                            corto.split(" (", 1)[0]
+                            for corto in tramo["paradas_cortas"]
+                        ]
+                        self.assertEqual(
+                            cortos, pueblos,
+                            (codigo, ruta["short_name"], tramo),
+                        )
+                        for corto in tramo["paradas_cortas"]:
+                            for prohibido in prohibidos:
+                                self.assertNotIn(
+                                    prohibido, corto,
+                                    (codigo, ruta["short_name"], corto),
+                                )
+
+    def test_horarios_calatayud_t13_08_tramo_completo(self):
+        # El popup de Calatayud (T13-08) lleva el tramo completo en
+        # orden de la vuelta: Tierga, Trasobares, Calcena, Purujosa.
+        stop_id = "2e9df172-3660-40db-83fa-a03da770073c"  # Calatayud Estación
+        fecha = date.today() + timedelta(days=1)
+        salidas = []
+        while fecha <= date(2026, 12, 24) and not salidas:
+            respuesta = self.client.get(
+                "/api/paradas/" + stop_id + "/horarios?concesion=T13&fecha="
+                + fecha.isoformat()
+            )
+            self.assertEqual(respuesta.status_code, 200)
+            salidas = [
+                h for h in respuesta.get_json()["horarios"]
+                if h["linea"] == "T13-08"
+            ]
+            fecha += timedelta(days=1)
+        self.assertTrue(salidas)
+        for salida in salidas:
+            self.assertEqual(
+                [t["paradas_cortas"] for t in salida["tramo_a_demanda"]],
+                [["Tierga", "Trasobares", "Calcena", "Purujosa"]],
+            )
+
+    def test_acortar_lista_paradas_mismo_pueblo(self):
+        # Dos paradas distintas del mismo pueblo en un tramo se
+        # distinguen con el mínimo detalle, como en los extremos.
+        from app import tramos_a_demanda_recorrido
+
+        tramos = tramos_a_demanda_recorrido([
+            {"name": "Valtorres", "a_demanda": True},
+            {"name": "Valtorres. Marquesina", "a_demanda": True},
+            {"name": "Calatayud. Estación de autobuses", "a_demanda": False},
+        ])
+        self.assertEqual(len(tramos), 1)
+        self.assertEqual(
+            tramos[0]["paradas_cortas"],
+            ["Valtorres", "Valtorres (Marquesina)"],
+        )
+        tramos = tramos_a_demanda_recorrido([
+            {"name": "Alagón. Plaza Fueros de Aragón", "a_demanda": True},
+            {"name": "Alagón. Marquesina Esq. C/ Mayor", "a_demanda": True},
+            {"name": "Zaragoza. Estación Intermodal", "a_demanda": False},
+        ])
+        self.assertEqual(
+            tramos[0]["paradas_cortas"],
+            ["Alagón (Plaza)", "Alagón (Marquesina)"],
+        )
