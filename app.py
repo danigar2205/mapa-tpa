@@ -1894,6 +1894,40 @@ def _detalle_parada(nombre):
     return ""
 
 
+def _acortar_lista_paradas(nombres):
+    """Nombres cortos (solo el pueblo) de las paradas de un tramo, en orden.
+
+    Como `_acortar_extremos_tramo`, pero para toda la lista: si dos
+    paradas distintas acortan al mismo pueblo, se añade a cada una el
+    mínimo detalle necesario para distinguirlas («Alagón (Plaza
+    Fueros)» / «Alagón (Marquesina)»). Si ni con el detalle se
+    distinguen, el pueblo se lista una sola vez.
+    """
+    cortos = [nombre_corto_localidad(nombre) for nombre in nombres]
+    grupos = {}
+    for indice, (corto, nombre) in enumerate(zip(cortos, nombres)):
+        grupos.setdefault(corto, []).append(indice)
+    for corto, indices in grupos.items():
+        if len({nombres[i] for i in indices}) < 2:
+            continue
+        detalles = {i: _detalle_parada(nombres[i]).split() for i in indices}
+        cantidad = max((len(palabras) for palabras in detalles.values()), default=0)
+        for numero in range(1, cantidad + 1):
+            textos = {i: " ".join(detalles[i][:numero]) for i in indices}
+            if len(set(textos.values())) == len(indices):
+                cantidad = numero
+                break
+        for i in indices:
+            texto = " ".join(detalles[i][:cantidad])
+            if texto:
+                cortos[i] = corto + " (" + texto + ")"
+    resultado = []
+    for corto in cortos:
+        if corto not in resultado:
+            resultado.append(corto)
+    return resultado
+
+
 def _acortar_extremos_tramo(desde, hasta):
     """Nombres cortos de los extremos de un tramo a la demanda.
 
@@ -1958,14 +1992,20 @@ def tramos_a_demanda_recorrido(paradas):
                 desde_corto, hasta_corto = _acortar_extremos_tramo(
                     desde, hasta
                 )
+                nombres_tramo = [
+                    p.get("name", "") for p in paradas[inicio:fin + 1]
+                ]
                 tramos.append({
                     "desde": desde,
                     "hasta": hasta,
                     "desde_corto": desde_corto,
                     "hasta_corto": hasta_corto,
-                    "paradas": [
-                        p.get("name", "") for p in paradas[inicio:fin + 1]
-                    ],
+                    # Todas las paradas a la demanda del tramo, en orden
+                    # y solo con el pueblo (no solo los extremos: en la
+                    # T13-08 a Purujosa son Tierga, Trasobares, Calcena
+                    # y Purujosa, no solo «Tierga – Purujosa»).
+                    "paradas": nombres_tramo,
+                    "paradas_cortas": _acortar_lista_paradas(nombres_tramo),
                 })
             inicio = None
     return tramos
