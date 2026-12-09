@@ -194,7 +194,11 @@ def aplicar_correcciones_gtfs(
     oficial (``eliminadas``) y marcan las líneas de servicio a la demanda
     (por línea en ``a_demanda`` o por parada en ``a_demanda_paradas``),
     y la nota exacta de reserva cuando el PDF no usa el aviso genérico
-    de 24 h (``notas_reserva``, p. ej. la T12-53).
+    de 24 h (``notas_reserva``, p. ej. la T12-53). Los renombres de
+    ``renombres_paradas`` corrigen nombres de parada del GTFS que no
+    existen (p. ej. "Vía Hispanidad, 80", que el PDF oficial llama
+    "Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad)"): solo cambia el
+    nombre, las coordenadas y los horarios no se tocan.
     Las rutas que no están en el PDF no se tocan, salvo las listadas en
     ``eliminadas``. Devuelve un resumen.
     """
@@ -204,6 +208,7 @@ def aplicar_correcciones_gtfs(
         "paradas_nuevas": 0,
         "rutas_eliminadas": 0,
         "viajes_eliminados": 0,
+        "paradas_renombradas": 0,
     }
     horarios_corr = (correcciones.get("horarios") or {}).get(codigo, {})
     telefono = (correcciones.get("telefonos_demanda") or {}).get(codigo)
@@ -232,7 +237,23 @@ def aplicar_correcciones_gtfs(
     if rutas_eliminadas or viajes_eliminados:
         vacio["rutas_eliminadas"] = rutas_eliminadas
         vacio["viajes_eliminados"] = viajes_eliminados
-    if not horarios_corr and not eliminadas and not a_demanda and not a_demanda_paradas and not notas_reserva:
+
+    # Renombres de paradas: el nombre del GTFS no existe como nombre de
+    # parada y el PDF oficial usa otro. Solo cambia el nombre visible
+    # (mapa, listado, horarios y popup); las coordenadas y los viajes
+    # no se tocan. Se aplica a cualquier concesión que use la parada.
+    renombradas = 0
+    for renombre in correcciones.get("renombres_paradas") or []:
+        stop_id = renombre.get("stop_id")
+        nombre = str(renombre.get("nombre") or "").strip()
+        if stop_id in paradas and nombre:
+            paradas[stop_id]["name"] = nombre
+            renombradas += 1
+    if renombradas:
+        vacio["paradas_renombradas"] = renombradas
+
+    renombres = correcciones.get("renombres_paradas") or []
+    if not horarios_corr and not eliminadas and not a_demanda and not a_demanda_paradas and not notas_reserva and not renombres:
         return vacio
 
     # Paradas nuevas (no existen en el GTFS): se añaden con sus coordenadas.
@@ -365,6 +386,7 @@ def aplicar_correcciones_gtfs(
         "rutas_corregidas": rutas_corregidas,
         "viajes_corregidos": viajes_corregidos,
         "paradas_nuevas": nuevas,
+        "paradas_renombradas": renombradas,
         "rutas_eliminadas": rutas_eliminadas,
         "viajes_eliminados": viajes_eliminados,
     }
@@ -568,6 +590,7 @@ def convertir_gtfs(codigo: str, zip_path: Path, data_dir: Path) -> dict[str, int
         "rutas_corregidas": resumen_corr["rutas_corregidas"],
         "viajes_corregidos": resumen_corr["viajes_corregidos"],
         "paradas_nuevas": resumen_corr["paradas_nuevas"],
+        "paradas_renombradas": resumen_corr.get("paradas_renombradas", 0),
         "rutas_eliminadas": resumen_corr["rutas_eliminadas"],
         "viajes_eliminados": resumen_corr["viajes_eliminados"],
     }

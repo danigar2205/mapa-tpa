@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "descripcion": "Horarios oficiales en PDF frente al GTFS 2026-12-03. En caso de discrepancia manda el PDF oficial. T13-25 y T13-59 no estan en el PDF oficial y se eliminan (eliminadas). En la T01 la demanda es por linea (a_demanda). En la T13 la demanda es por parada: solo son a la demanda las paradas con punto rojo en el esquema del PDF (a_demanda_paradas); ninguna linea T13 es a la demanda entera. En la T12 la demanda es por parada: solo Blesa en la T12-53 (punto rojo en la tabla Blesa - Muniesa; el resto de paradas y la vuelta son puntos amarillos). T12-04, T12-21, T12-22, T12-52, T12-54 y T12-55 no estan en el PDF oficial y se eliminan. La T12-53 exige reservar hasta las 13:00 h del miércoles anterior, no 24 h genéricas (notas_reserva, con sus dos teléfonos y el correo TAD del PDF).",
+  "descripcion": "Horarios oficiales en PDF frente al GTFS 2026-12-03. En caso de discrepancia manda el PDF oficial. T13-25 y T13-59 no estan en el PDF oficial y se eliminan (eliminadas). En la T01 la demanda es por linea (a_demanda). En la T13 la demanda es por parada: solo son a la demanda las paradas con punto rojo en el esquema del PDF (a_demanda_paradas); ninguna linea T13 es a la demanda entera. En la T12 la demanda es por parada: solo Blesa en la T12-53 (punto rojo en la tabla Blesa - Muniesa; el resto de paradas y la vuelta son puntos amarillos). T12-04, T12-21, T12-22, T12-52, T12-54 y T12-55 no estan en el PDF oficial y se eliminan. La T12-53 exige reservar hasta las 13:00 h del miércoles anterior, no 24 h genéricas (notas_reserva, con sus dos teléfonos y el correo TAD del PDF). El nombre GTFS \"Vía Hispanidad, 80\" no existe como parada; el PDF oficial la llama \"Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad)\" (renombres_paradas).",
   "fuentes": {
     "T01": {
       "pdf": "Horarios_T01_0_hour.pdf",
@@ -290,6 +290,14 @@
       "stop_name": "Valtorres. Marquesina",
       "stop_lat": 41.2987043,
       "stop_lon": -1.7407117
+    }
+  ],
+  "renombres_paradas": [
+    {
+      "stop_id": "e57975a6-1f9f-429c-a6b0-e998dc9608da",
+      "nombre": "Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad)",
+      "nombre_anterior_gtfs": "Vía Hispanidad, 80",
+      "fuente": "Horarios oficiales T13 (Monbus): la parada no existe con el nombre del GTFS; el PDF la llama Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad). Solo cambia el nombre; coordenadas y horarios no se tocan. La parada de Enlaces es otra distinta y no se toca aquí."
     }
   ],
   "horarios": {

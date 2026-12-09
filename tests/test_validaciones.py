@@ -2760,6 +2760,62 @@ class CorreccionesPdfT01T13Tests(unittest.TestCase):
         self.assertTrue(mesones)
         self.assertFalse(any(h["a_demanda"] for h in mesones))
 
+    def test_parada_hispanidad_con_nombre_del_pdf(self):
+        # El nombre GTFS "Vía Hispanidad, 80" no existe como parada; el
+        # PDF oficial de la T13 la llama "Zaragoza. Vía Hispanidad (NII
+        # - CEIP Hispanidad)". El renombre vive en
+        # data/correcciones_gtfs.json (renombres_paradas) y lo aplica el
+        # importador; solo cambia el nombre, no las coordenadas ni los
+        # horarios. La parada de Enlaces es otra distinta y no se toca.
+        stop_id = "e57975a6-1f9f-429c-a6b0-e998dc9608da"
+        nombre = "Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad)"
+        nombres = GTFS_DATASETS["T13"]["lookup"]["stops"]
+        self.assertEqual(nombres.get(stop_id), nombre)
+        self.assertNotIn("Vía Hispanidad, 80", nombres.values())
+        paradas_mapa = [
+            parada
+            for lista in GTFS_DATASETS["T13"]["map"]["stops"].values()
+            for parada in lista
+            if parada["id"] == stop_id
+        ]
+        self.assertTrue(paradas_mapa)
+        self.assertTrue(all(p["name"] == nombre for p in paradas_mapa))
+        self.assertTrue(all(
+            (p["lat"], p["lon"]) == (41.6474829, -0.9174902)
+            for p in paradas_mapa
+        ))
+        # /api/mapa/T13 la sirve con el nombre del PDF.
+        respuesta = self.client.get("/api/mapa/T13")
+        self.assertEqual(respuesta.status_code, 200)
+        paradas_api = [
+            p for p in respuesta.get_json()["stops"] if p["id"] == stop_id
+        ]
+        self.assertTrue(paradas_api)
+        self.assertEqual(paradas_api[0]["name"], nombre)
+        self.assertNotIn(
+            "Vía Hispanidad, 80",
+            [p["name"] for p in respuesta.get_json()["stops"]],
+        )
+        # /api/paradas/<id>/horarios sigue sirviendo la parada con sus
+        # horarios: la T13-01 ida 06:30 pasa a las 07:25 (PDF).
+        fecha = date.today() + timedelta(days=1)
+        salidas = []
+        while fecha <= date(2026, 12, 24):
+            respuesta = self.client.get(
+                "/api/paradas/" + stop_id + "/horarios?concesion=T13&fecha="
+                + fecha.isoformat()
+            )
+            self.assertEqual(respuesta.status_code, 200)
+            salidas = [
+                h for h in respuesta.get_json()["horarios"]
+                if h["linea"] == "T13-01"
+            ]
+            if salidas:
+                break
+            fecha += timedelta(days=1)
+        self.assertTrue(salidas)
+        self.assertIn("07:25", {h["hora"] for h in salidas})
+
     def test_interfaz_muestra_la_nota_a_la_demanda(self):
         html = self.client.get("/").get_data(as_text=True)
         self.assertIn("Servicio a la demanda · ", html)

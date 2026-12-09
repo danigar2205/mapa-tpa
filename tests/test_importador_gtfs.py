@@ -248,6 +248,56 @@ class ImportadorGTFSTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 convertir_gtfs("T5", zip_path, raiz / "data")
 
+    def test_reimporta_t13_real_aplicando_renombre_hispanidad(self):
+        # Reimportar la T13 desde el ZIP GTFS real con el registro
+        # duradero (data/correcciones_gtfs.json) renombra la parada
+        # "Vía Hispanidad, 80" (nombre GTFS que no existe) a
+        # "Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad)", nombre
+        # del PDF oficial. Solo cambia el nombre: las coordenadas y
+        # los horarios (T13-01 ida 06:30 pasa a las 07:25) no se tocan.
+        # Si el ZIP real no está, se salta.
+        import shutil
+
+        repo = Path(__file__).resolve().parents[1]
+        zip_real = (
+            repo.parent / "user" / "files" /
+            "20261203_050107_AUTOBUSES_DEL_GOBIERNO_DE_ARAGON_0_746c.zip"
+        )
+        if not zip_real.is_file():
+            self.skipTest("ZIP GTFS real no disponible")
+        with tempfile.TemporaryDirectory() as temporal:
+            data_dir = Path(temporal) / "data"
+            data_dir.mkdir()
+            shutil.copy(
+                repo / "data" / "correcciones_gtfs.json",
+                data_dir / "correcciones_gtfs.json",
+            )
+            resumen = convertir_gtfs("T13", zip_real, data_dir)
+            t13 = cargar_datasets_gtfs(data_dir)["T13"]
+
+            stop_id = "e57975a6-1f9f-429c-a6b0-e998dc9608da"
+            nombre = "Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad)"
+            self.assertEqual(resumen["paradas_renombradas"], 1)
+            self.assertEqual(resumen["rutas"], 34)
+            self.assertEqual(resumen["viajes"], 507)
+            self.assertEqual(
+                t13["lookup"]["stops"][stop_id], nombre
+            )
+            self.assertNotIn("Vía Hispanidad, 80",
+                             t13["lookup"]["stops"].values())
+            paradas_mapa = [
+                parada
+                for lista in t13["map"]["stops"].values()
+                for parada in lista
+                if parada["id"] == stop_id
+            ]
+            self.assertTrue(paradas_mapa)
+            self.assertTrue(all(
+                (p["name"], p["lat"], p["lon"]) ==
+                (nombre, 41.6474829, -0.9174902)
+                for p in paradas_mapa
+            ))
+
     def test_reimporta_t12_real_aplicando_correcciones_del_pdf(self):
         # Reimportar la T12 desde el ZIP GTFS real con el registro
         # duradero (data/correcciones_gtfs.json) reconstruye las 7 rutas
