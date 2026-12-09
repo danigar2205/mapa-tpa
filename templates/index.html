@@ -9667,7 +9667,14 @@
         // Para las líneas T05 se prioriza nuestra paleta suavizada; en otras
         // concesiones se conserva el color GTFS hasta definir una paleta propia.
         const color = COLORES_LINEA[nombre] || colorFuente;
-        lineas.set(nombre, { color, a_demanda: Boolean(ruta.a_demanda) });
+        lineas.set(nombre, {
+          color,
+          a_demanda: Boolean(ruta.a_demanda),
+          // Demanda por parada (T13): la línea no es a la demanda entera,
+          // solo algunas de sus paradas (punto rojo del PDF oficial).
+          paradas_a_demanda: Array.isArray(ruta.paradas_a_demanda)
+            ? ruta.paradas_a_demanda.length : 0
+        });
         COLORES_LINEA[nombre] = color;
       });
       // Conserva la selección del usuario por concesión: al cambiar de
@@ -9682,7 +9689,10 @@
       lista.innerHTML = [...lineas.entries()].map(([nombre, datos]) => {
         const activo = filtrosLineas[nombre] !== false;
         const etiquetaDemanda = datos.a_demanda
-          ? '<span class="filter-demanda"> · a demanda</span>' : '';
+          ? '<span class="filter-demanda"> · a demanda</span>'
+          : (datos.paradas_a_demanda > 0
+            ? '<span class="filter-demanda"> · algunas paradas a la demanda</span>'
+            : '');
         return '<button class="line-filter' + (activo ? ' active' : '') + '" type="button" data-line-filter="' + escaparHTML(nombre) + '" aria-pressed="' + String(activo) + '">' +
           '<span class="filter-dot" style="background:' + escaparHTML(datos.color) + '"></span>' +
           escaparHTML(nombre) + etiquetaDemanda + '</button>';

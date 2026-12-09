@@ -2467,24 +2467,42 @@ class CorreccionesPdfT01T13Tests(unittest.TestCase):
         self.assertTrue(viajes)
         self.assertTrue(all(t.startswith("corr-") for t in viajes))
 
-    def test_t13_25_y_t13_59_sin_pdf_no_se_tocan(self):
-        # T13-25 y T13-59 no están en el PDF: siguen con sus viajes GTFS
-        # originales, sin reconstruir.
+    def test_t13_25_y_t13_59_eliminadas_por_no_estar_en_pdf(self):
+        # T13-25 y T13-59 no están en el PDF oficial: ya no existen y se
+        # eliminan de la plataforma (rutas, viajes y paradas). Quedan
+        # registradas en correcciones_gtfs.json ("eliminadas") para que una
+        # futura reimportación del GTFS no las resucite.
         horario = self._horario("T13")
-        for short in ("T13-25", "T13-59"):
-            route_id = next(
-                rid
-                for rid, info in horario["routes"].items()
-                if info["short_name"] == short
-            )
-            viajes = {
-                r["trip_id"] for r in horario["stop_times"]
-                if r["route_id"] == route_id
-            }
-            self.assertTrue(viajes, short)
-            self.assertTrue(
-                all(not t.startswith("corr-") for t in viajes), short
-            )
+        self.assertNotIn("T13-25", [
+            info["short_name"] for info in horario["routes"].values()
+        ])
+        self.assertNotIn("T13-59", [
+            info["short_name"] for info in horario["routes"].values()
+        ])
+        self.assertEqual(
+            {r["route_id"] for r in horario["stop_times"]}
+            & set(horario["routes"]),
+            set(horario["routes"]),
+        )
+        self.assertEqual(len(horario["routes"]), 34)
+        # Ningún viaje servido es ya de esas rutas.
+        self.assertFalse([
+            r for r in horario["stop_times"]
+            if r.get("route_id") not in horario["routes"]
+        ])
+
+        datos = self.client.get("/api/mapa/t13").get_json()
+        rutas = {r["short_name"]: r for r in datos["routes"]}
+        self.assertEqual(len(rutas), 34)
+        self.assertNotIn("T13-25", rutas)
+        self.assertNotIn("T13-59", rutas)
+        # Peramán solo la servía la T13-59: ya no aparece en el mapa.
+        nombres = [p["name"] for p in datos["stops"]]
+        self.assertNotIn("Peramán", nombres)
+        # Bijuesca sigue, pero solo por la T13-23 del PDF.
+        bijuesca = [p for p in datos["stops"] if p["name"].startswith("Bijuesca")]
+        self.assertEqual(len(bijuesca), 1)
+        self.assertEqual(bijuesca[0]["lineas"], ["T13-23"])
 
     # ---- Servicio a la demanda ----
 
@@ -2494,11 +2512,37 @@ class CorreccionesPdfT01T13Tests(unittest.TestCase):
         with open("data/correcciones_gtfs.json", encoding="utf-8") as fichero:
             correcciones = json.load(fichero)
         self.assertEqual(len(correcciones["a_demanda"]["T01"]), 28)
-        self.assertEqual(len(correcciones["a_demanda"]["T13"]), 34)
+        # La T13 ya no es a la demanda por línea: la demanda es por parada
+        # (punto rojo del esquema del PDF) y vive en a_demanda_paradas.
+        self.assertNotIn("T13", correcciones["a_demanda"])
         self.assertEqual(correcciones["telefonos_demanda"]["T01"], "607.361.730")
         self.assertEqual(correcciones["telefonos_demanda"]["T13"], "976 21 93 20")
         self.assertIn("T01-12", correcciones["horarios"]["T01"])
         self.assertIn("T13-56", correcciones["horarios"]["T13"])
+        # Rutas del GTFS que no están en el PDF oficial: eliminadas.
+        self.assertEqual(
+            correcciones["eliminadas"], {"T13": ["T13-25", "T13-59"]}
+        )
+        # Demanda por parada de la T13: 21 líneas y 80 pares (línea, parada).
+        demanda_paradas = correcciones["a_demanda_paradas"]["T13"]
+        self.assertEqual(len(demanda_paradas), 21)
+        self.assertEqual(
+            sum(len(paradas) for paradas in demanda_paradas.values()), 80
+        )
+        # T13-07: solo Purujosa, Calcena, Trasobares y Tierga.
+        self.assertEqual(
+            set(demanda_paradas["T13-07"]),
+            {
+                "95829155-cb7e-463e-b07e-c4fa628accce",  # Purujosa
+                "9ab0f25e-a66f-4226-98fe-cbde20da7507",  # Calcena
+                "489f4158-5e15-4fd4-8b93-bc321e520c87",  # Trasobares
+                "820f7ed5-8ef5-469e-8dbd-c21f28e6add2",  # Tierga
+            },
+        )
+        # T13-57: todas sus paradas son a la demanda.
+        self.assertEqual(len(demanda_paradas["T13-57"]), 5)
+        # T13-01 no tiene ninguna parada a la demanda.
+        self.assertNotIn("T13-01", demanda_paradas)
 
     def test_lineas_a_la_demanda_t01_en_api_mapa(self):
         datos = self.client.get("/api/mapa/t01").get_json()
@@ -2514,15 +2558,34 @@ class CorreccionesPdfT01T13Tests(unittest.TestCase):
     def test_lineas_a_la_demanda_t13_en_api_mapa(self):
         datos = self.client.get("/api/mapa/t13").get_json()
         rutas = {r["short_name"]: r for r in datos["routes"]}
-        demanda = [r for r in rutas.values() if r["a_demanda"]]
-        self.assertEqual(len(demanda), 34)
-        self.assertTrue(all(
-            r["telefono_reserva"] == "976 21 93 20" for r in demanda
-        ))
-        # Las dos rutas que no están en el PDF no son a la demanda.
-        self.assertFalse(rutas["T13-25"]["a_demanda"])
-        self.assertFalse(rutas["T13-59"]["a_demanda"])
-        self.assertEqual(rutas["T13-25"]["telefono_reserva"], "")
+        # Ninguna línea de la T13 es ya a la demanda entera: la demanda
+        # es por parada (punto rojo del esquema del PDF oficial).
+        self.assertFalse(any(r["a_demanda"] for r in rutas.values()))
+        # T13-07: solo sus 4 paradas con punto rojo.
+        self.assertEqual(
+            set(rutas["T13-07"]["paradas_a_demanda"]),
+            {
+                "95829155-cb7e-463e-b07e-c4fa628accce",  # Purujosa
+                "9ab0f25e-a66f-4226-98fe-cbde20da7507",  # Calcena
+                "489f4158-5e15-4fd4-8b93-bc321e520c87",  # Trasobares
+                "820f7ed5-8ef5-469e-8dbd-c21f28e6add2",  # Tierga
+            },
+        )
+        self.assertEqual(rutas["T13-07"]["telefono_reserva"], "976 21 93 20")
+        # T13-57: todas sus paradas son a la demanda.
+        paradas_t13_57 = {
+            p["id"] for p in datos["stops"] if "T13-57" in p["lineas"]
+        }
+        self.assertTrue(paradas_t13_57)
+        self.assertEqual(
+            set(rutas["T13-57"]["paradas_a_demanda"]), paradas_t13_57
+        )
+        # T13-01 no tiene ninguna parada a la demanda.
+        self.assertEqual(rutas["T13-01"]["paradas_a_demanda"], [])
+        self.assertEqual(rutas["T13-01"]["telefono_reserva"], "")
+        # Las dos rutas eliminadas ya no existen.
+        self.assertNotIn("T13-25", rutas)
+        self.assertNotIn("T13-59", rutas)
 
     def test_api_horarios_incluye_flag_a_la_demanda(self):
         fecha = date.today() + timedelta(days=1)
@@ -2539,6 +2602,18 @@ class CorreccionesPdfT01T13Tests(unittest.TestCase):
                     "ruta-normal": {
                         "short_name": "T01-01",
                         "long_name": "Jaca - Zaragoza",
+                    },
+                    "ruta-parcial": {
+                        "short_name": "T13-07",
+                        "long_name": "Calcena - Zaragoza",
+                        "a_demanda_paradas": ["parada-prueba"],
+                        "telefono_reserva": "976 21 93 20",
+                    },
+                    "ruta-parcial-otra": {
+                        "short_name": "T13-08",
+                        "long_name": "Calcena - Zaragoza",
+                        "a_demanda_paradas": ["otra-parada"],
+                        "telefono_reserva": "976 21 93 20",
                     },
                 },
                 "services": {},
@@ -2566,6 +2641,24 @@ class CorreccionesPdfT01T13Tests(unittest.TestCase):
                         "trip_id": "viaje-normal",
                         "direction_id": "0",
                     },
+                    {
+                        "stop_id": "parada-prueba",
+                        "service_id": "servicio-prueba",
+                        "departure_time": "12:00:00",
+                        "route_id": "ruta-parcial",
+                        "headsign": "Zaragoza",
+                        "trip_id": "viaje-parcial",
+                        "direction_id": "0",
+                    },
+                    {
+                        "stop_id": "parada-prueba",
+                        "service_id": "servicio-prueba",
+                        "departure_time": "13:00:00",
+                        "route_id": "ruta-parcial-otra",
+                        "headsign": "Zaragoza",
+                        "trip_id": "viaje-parcial-otra",
+                        "direction_id": "0",
+                    },
                 ],
             },
             "has_map": True,
@@ -2585,6 +2678,70 @@ class CorreccionesPdfT01T13Tests(unittest.TestCase):
         self.assertEqual(horarios["T01-12"]["telefono_reserva"], "607.361.730")
         self.assertFalse(horarios["T01-01"]["a_demanda"])
         self.assertEqual(horarios["T01-01"]["telefono_reserva"], "")
+        # Demanda por parada (T13): la parada sí está en la lista de la
+        # línea -> a la demanda; si no está -> no, aunque la línea tenga
+        # otras paradas a la demanda.
+        self.assertTrue(horarios["T13-07"]["a_demanda"])
+        self.assertEqual(horarios["T13-07"]["telefono_reserva"], "976 21 93 20")
+        self.assertFalse(horarios["T13-08"]["a_demanda"])
+        self.assertEqual(horarios["T13-08"]["telefono_reserva"], "976 21 93 20")
+
+    def test_horarios_parada_sin_rutas_eliminadas_y_con_rutas_pdf(self):
+        # Malanquilla la servían la T13-24 (PDF, sigue) y la T13-25
+        # (eliminada). Se busca la primera fecha con servicio dentro de
+        # la vigencia del GTFS.
+        stop_id = "07c328bd-dd8a-4148-bb54-bd4f15d10d2d"  # Malanquilla
+        fecha = date.today() + timedelta(days=1)
+        lineas = set()
+        while fecha <= date(2026, 12, 24):
+            respuesta = self.client.get(
+                "/api/paradas/" + stop_id + "/horarios?concesion=T13&fecha="
+                + fecha.isoformat()
+            )
+            self.assertEqual(respuesta.status_code, 200)
+            horarios = respuesta.get_json()["horarios"]
+            if horarios:
+                lineas = {h["linea"] for h in horarios}
+                break
+            fecha += timedelta(days=1)
+        self.assertIn("T13-24", lineas)
+        self.assertNotIn("T13-25", lineas)
+        self.assertNotIn("T13-59", lineas)
+
+    def test_horarios_parada_demanda_por_parada_t13_07(self):
+        # Purujosa tiene el punto rojo en la T13-07 (a la demanda) y
+        # Mesones de Isuela no: el flag depende de la parada, no de la
+        # línea. Se busca la primera fecha con servicio de la T13-07.
+        fecha = date.today() + timedelta(days=1)
+        while fecha <= date(2026, 12, 24):
+            respuesta = self.client.get(
+                "/api/paradas/95829155-cb7e-463e-b07e-c4fa628accce"
+                "/horarios?concesion=T13&fecha=" + fecha.isoformat()
+            )
+            self.assertEqual(respuesta.status_code, 200)
+            purujosa = [
+                h for h in respuesta.get_json()["horarios"]
+                if h["linea"] == "T13-07"
+            ]
+            if purujosa:
+                break
+            fecha += timedelta(days=1)
+        self.assertTrue(purujosa)
+        self.assertTrue(all(h["a_demanda"] for h in purujosa))
+        self.assertTrue(all(
+            h["telefono_reserva"] == "976 21 93 20" for h in purujosa
+        ))
+        respuesta = self.client.get(
+            "/api/paradas/2fd33947-f877-4b15-8daf-bbb2b7994e9f"
+            "/horarios?concesion=T13&fecha=" + fecha.isoformat()
+        )
+        self.assertEqual(respuesta.status_code, 200)
+        mesones = [
+            h for h in respuesta.get_json()["horarios"]
+            if h["linea"] == "T13-07"
+        ]
+        self.assertTrue(mesones)
+        self.assertFalse(any(h["a_demanda"] for h in mesones))
 
     def test_interfaz_muestra_la_nota_a_la_demanda(self):
         html = self.client.get("/").get_data(as_text=True)
@@ -2592,4 +2749,6 @@ class CorreccionesPdfT01T13Tests(unittest.TestCase):
         self.assertIn("stop-schedule-demanda", html)
         self.assertIn("filter-demanda", html)
         self.assertIn("· a demanda", html)
+        self.assertIn("· algunas paradas a la demanda", html)
+        self.assertIn("paradas_a_demanda", html)
         self.assertIn("grupo.items[0]?.a_demanda", html)
