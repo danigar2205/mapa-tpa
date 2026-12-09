@@ -248,6 +248,49 @@ class ImportadorGTFSTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 convertir_gtfs("T5", zip_path, raiz / "data")
 
+    def test_reimporta_t12_real_aplicando_correcciones_del_pdf(self):
+        # Reimportar la T12 desde el ZIP GTFS real con el registro
+        # duradero (data/correcciones_gtfs.json) reconstruye las 7 rutas
+        # del PDF, elimina las 6 que no están en él y marca la demanda
+        # por parada de la T12-53. Si el ZIP real no está, se salta.
+        import shutil
+
+        repo = Path(__file__).resolve().parents[1]
+        zip_real = (
+            repo.parent / "user" / "files" /
+            "20261203_050107_AUTOBUSES_DEL_GOBIERNO_DE_ARAGON_0_746c.zip"
+        )
+        if not zip_real.is_file():
+            self.skipTest("ZIP GTFS real no disponible")
+        with tempfile.TemporaryDirectory() as temporal:
+            data_dir = Path(temporal) / "data"
+            data_dir.mkdir()
+            shutil.copy(
+                repo / "data" / "correcciones_gtfs.json",
+                data_dir / "correcciones_gtfs.json",
+            )
+            resumen = convertir_gtfs("T12", zip_real, data_dir)
+            t12 = cargar_datasets_gtfs(data_dir)["T12"]
+
+            self.assertEqual(resumen["rutas"], 7)
+            self.assertEqual(resumen["rutas_eliminadas"], 6)
+            self.assertEqual(resumen["viajes_eliminados"], 94)
+            self.assertEqual(resumen["rutas_corregidas"], 7)
+            self.assertEqual(
+                {info["short_name"] for info in t12["map"]["routes"].values()},
+                {"T12-01", "T12-02", "T12-03", "T12-20",
+                 "T12-51", "T12-53", "T12-56"},
+            )
+            ruta_53 = next(
+                info for info in t12["map"]["routes"].values()
+                if info["short_name"] == "T12-53"
+            )
+            self.assertEqual(
+                ruta_53["a_demanda_paradas"],
+                ["7b38f4ef-3681-46bb-b54f-cfa6259869e2"],  # Blesa
+            )
+            self.assertEqual(ruta_53["telefono_reserva"], "976 43 43 04")
+
 
 if __name__ == "__main__":
     unittest.main()

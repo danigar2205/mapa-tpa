@@ -1035,6 +1035,35 @@
       margin: 0 0 6px; overflow-wrap: anywhere;
     }
     .filter-demanda { color: #64748b; font-weight: 600; }
+    /* Recorrido de la línea: paradas en orden, con el tramo a la demanda
+       marcado parada a parada y el teléfono de reserva. */
+    .recorrido-linea { margin-top: 10px; padding-top: 8px; border-top: 1px solid #e2e8f0; }
+    .recorrido-cabecera { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+    .recorrido-titulo { font-size: 12px; font-weight: 800; color: #0f172a; }
+    .recorrido-resumen { font-size: 10px; color: #64748b; font-weight: 600; }
+    .recorrido-aviso-demanda {
+      margin: 6px 0; padding: 6px 8px; border-radius: 7px; background: #fef9c3;
+      color: #713f12; font-size: 11px; font-weight: 700; line-height: 1.35;
+    }
+    .recorrido-tramo {
+      margin: 4px 0 8px; font-size: 11px; font-weight: 700; color: #713f12; line-height: 1.35;
+    }
+    .recorrido-sentido-titulo { font-size: 11px; font-weight: 800; color: #334155; margin: 8px 0 4px; }
+    .recorrido-paradas { list-style: none; margin: 0; padding: 0 0 0 2px; }
+    .recorrido-parada {
+      display: flex; align-items: baseline; gap: 6px; padding: 2px 0;
+      font-size: 12px; color: #0f172a; line-height: 1.35;
+    }
+    .recorrido-parada::before {
+      content: ''; flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%;
+      background: #94a3b8; transform: translateY(-1px);
+    }
+    .recorrido-parada-demanda::before { background: #dc2626; }
+    .recorrido-parada-demanda { font-weight: 700; }
+    .recorrido-marca-demanda {
+      flex: 0 0 auto; font-size: 9px; font-weight: 800; color: #b91c1c;
+      border: 1px solid #fecaca; background: #fef2f2; border-radius: 20px; padding: 1px 6px;
+    }
     .stop-schedule-times { display: flex; flex-wrap: wrap; gap: 5px; }
     .stop-schedule-time {
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
@@ -8423,41 +8452,41 @@
             </div>
           </section>
           <div class="lista-botones" aria-label="Listado de concesiones">
-            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T01" data-operador="Avanza Movilidad Integral, S.L.">
+            <button class="btn-menu" data-concesion="T01" data-operador="Avanza Movilidad Integral, S.L.">
               <span class="concession-logo-frame" title="Avanza Movilidad Integral, S.L." data-fallback="AVANZA"><img class="concession-logo" src="https://www.zaragoza.es/cont/paginas/medioambiente/bosque-zaragozanos/empresas/AVANZA_Logo.png" alt="Logotipo de Avanza" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T01</span>
                 <span class="btn-subtitle">Jacetania y Alto Gállego - Zaragoza</span>
-                <span class="concession-status">En preparación</span>
+                <span class="concession-status">Disponible</span>
               </span>
-              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T02" data-operador="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus">
+            <button class="btn-menu" data-concesion="T02" data-operador="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus">
               <span class="concession-logo-frame" title="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus" data-fallback="MONBUS"><img class="concession-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Monbuslogo.png" alt="Logotipo de Monbus" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T02</span>
                 <span class="btn-subtitle">Sobrarbe y Ribagorza - Barbastro</span>
-                <span class="concession-status">En preparación</span>
+                <span class="concession-status">Disponible</span>
               </span>
-              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T03" data-operador="Avanza Movilidad Integral, S.L.">
+            <button class="btn-menu" data-concesion="T03" data-operador="Avanza Movilidad Integral, S.L.">
               <span class="concession-logo-frame" title="Avanza Movilidad Integral, S.L." data-fallback="AVANZA"><img class="concession-logo" src="https://www.zaragoza.es/cont/paginas/medioambiente/bosque-zaragozanos/empresas/AVANZA_Logo.png" alt="Logotipo de Avanza" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T03</span>
                 <span class="btn-subtitle">Fraga - Huesca por Monzón</span>
-                <span class="concession-status">En preparación</span>
+                <span class="concession-status">Disponible</span>
               </span>
-              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T04" data-operador="Therpasa">
+            <button class="btn-menu" data-concesion="T04" data-operador="Therpasa">
               <span class="concession-logo-frame" title="Therpasa" data-fallback="THERPASA"><img class="concession-logo" src="https://busbud.imgix.net/operator-logos/therpasa.png?auto=format&amp;bg=0FFF&amp;fit=crop&amp;fit=fill&amp;h=630&amp;w=1200" alt="Logotipo de Therpasa" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T04</span>
                 <span class="btn-subtitle">Monegros - Huesca y Zaragoza</span>
-                <span class="concession-status">En preparación</span>
+                <span class="concession-status">Disponible</span>
               </span>
-              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
             <button class="btn-menu" data-concesion="T05" data-operador="Ágreda Bus, S.L. · Grupo ALSA">
               <span class="concession-logo-frame logo-fit-compact" title="Ágreda Bus, S.L. · Grupo ALSA" data-fallback="ALSA"><img class="concession-logo" src="https://upload.wikimedia.org/wikipedia/commons/5/52/ALSA_2019_logo.svg" alt="Logotipo de ALSA" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
@@ -8468,95 +8497,95 @@
               </span>
               <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T06" data-operador="La Hispano de Fuente en Segures, S.A. · HIFE">
+            <button class="btn-menu" data-concesion="T06" data-operador="La Hispano de Fuente en Segures, S.A. · HIFE">
               <span class="concession-logo-frame logo-fit-hife" title="La Hispano de Fuente en Segures, S.A. · HIFE" data-fallback="HIFE"><img class="concession-logo" src="https://busbud.imgix.net/operator-logos/hife.png?auto=format&amp;bg=0FFF&amp;fit=crop&amp;fit=fill&amp;h=630&amp;w=1200" alt="Logotipo de HIFE" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T06</span>
                 <span class="btn-subtitle">Bajo Aragón - Zaragoza</span>
-                <span class="concession-status">En preparación</span>
+                <span class="concession-status">Disponible</span>
               </span>
-              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T07" data-operador="HIFE">
+            <button class="btn-menu" data-concesion="T07" data-operador="HIFE">
               <span class="concession-logo-frame logo-fit-compact" title="HIFE" data-fallback="HIFE"><img class="concession-logo" src="https://www.hife.es/images/frontend/logo_primary.svg" alt="Logotipo de HIFE" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T07</span>
                 <span class="btn-subtitle">Bajo Aragón y Cuencas Mineras - Teruel</span>
-                <span class="concession-status">En preparación</span>
+                <span class="concession-status">Disponible</span>
               </span>
-              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T08" data-operador="Líneas Regulares Aragón Sur">
+            <button class="btn-menu" data-concesion="T08" data-operador="Líneas Regulares Aragón Sur">
               <span class="concession-logo-frame logo-fit-stacked" title="Líneas Regulares Aragón Sur" data-fallback="ARAGÓN SUR BUS"><img class="concession-logo" src="https://aragonsurbus.com/wp-content/uploads/2024/07/logo_aragon_sur_bus.png" alt="Logotipo de Aragón Sur Bus" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T08</span>
                 <span class="btn-subtitle">Maestrazgo - Teruel</span>
-                <span class="concession-status">En preparación</span>
+                <span class="concession-status">Disponible</span>
               </span>
-              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T09" data-operador="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus">
+            <button class="btn-menu" data-concesion="T09" data-operador="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus">
               <span class="concession-logo-frame" title="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus" data-fallback="MONBUS"><img class="concession-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Monbuslogo.png" alt="Logotipo de Monbus" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T09</span>
                 <span class="btn-subtitle">Gúdar-Javalambre - Teruel</span>
-                <span class="concession-status">En preparación</span>
+                <span class="concession-status">Disponible</span>
               </span>
-              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T10" data-operador="Autocares Samar">
+            <button class="btn-menu" data-concesion="T10" data-operador="Autocares Samar">
               <span class="concession-logo-frame logo-dark-frame" title="Autocares Samar" data-fallback="SAMAR"><img class="concession-logo" src="https://www.samar.es/images/logo/logo.taocr7ksdm.svg" alt="Logotipo de Samar" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T10</span>
                 <span class="btn-subtitle">Serranía de Albarracín - Teruel</span>
-                <span class="concession-status">En preparación</span>
+                <span class="concession-status">Disponible</span>
               </span>
-              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T11" data-operador="Transporte de Viajeros Zaragoza-Teruel, S.L. · Jiménez Movilidad">
+            <button class="btn-menu" data-concesion="T11" data-operador="Transporte de Viajeros Zaragoza-Teruel, S.L. · Jiménez Movilidad">
               <span class="concession-logo-frame" title="Transporte de Viajeros Zaragoza-Teruel, S.L. · Jiménez Movilidad" data-fallback="JIMÉNEZ"><img class="concession-logo" src="https://busbud.imgix.net/operator-logos/jimenez.png?auto=format&amp;bg=0FFF&amp;fit=crop&amp;fit=fill&amp;h=630&amp;w=1200" alt="Logotipo de Jiménez Movilidad" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T11</span>
                 <span class="btn-subtitle">Teruel - Zaragoza por Calamocha</span>
-                <span class="concession-status">En preparación</span>
+                <span class="concession-status">Disponible</span>
               </span>
-              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T12" data-operador="La Veloz, S.A. · Grupo Samar">
+            <button class="btn-menu" data-concesion="T12" data-operador="La Veloz, S.A. · Grupo Samar">
               <span class="concession-logo-frame logo-dark-frame" title="La Veloz, S.A. · Grupo Samar" data-fallback="SAMAR"><img class="concession-logo" src="https://www.samar.es/images/logo/logo.taocr7ksdm.svg" alt="Logotipo de Samar" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T12</span>
                 <span class="btn-subtitle">Campo de Belchite - Zaragoza</span>
-                <span class="concession-status">En preparación</span>
+                <span class="concession-status">Disponible</span>
               </span>
-              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T13" data-operador="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus">
+            <button class="btn-menu" data-concesion="T13" data-operador="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus">
               <span class="concession-logo-frame" title="Automóviles Zaragoza, S.A. y Alcalabus, S.L. · Monbus" data-fallback="MONBUS"><img class="concession-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Monbuslogo.png" alt="Logotipo de Monbus" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T13</span>
                 <span class="btn-subtitle">Calatayud y Aranda - Zaragoza</span>
-                <span class="concession-status">En preparación</span>
+                <span class="concession-status">Disponible</span>
               </span>
-              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T14" data-operador="Aragón Movilidad, S.L. · agrupación Monbus–LINEcar">
+            <button class="btn-menu" data-concesion="T14" data-operador="Aragón Movilidad, S.L. · agrupación Monbus–LINEcar">
               <span class="concession-logo-frame concession-logo-pair" role="img" aria-label="Logotipos de Monbus y LINEcar" title="Aragón Movilidad, S.L. · agrupación Monbus–LINEcar" data-fallback="MONBUS · LINECAR"><img class="concession-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Monbuslogo.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"><img class="concession-logo" src="https://busbud.imgix.net/operator-logos/Linecar.png?auto=format&amp;bg=0FFF&amp;fit=crop&amp;fit=fill&amp;h=630&amp;w=1200" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T14</span>
                 <span class="btn-subtitle">Moncayo y Campo de Borja - Zaragoza</span>
-                <span class="concession-status">En preparación</span>
+                <span class="concession-status">Disponible</span>
               </span>
-              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
-            <button class="btn-menu btn-deshabilitado" aria-disabled="true" data-concesion="T15" data-operador="Therpasa">
+            <button class="btn-menu" data-concesion="T15" data-operador="Therpasa">
               <span class="concession-logo-frame" title="Therpasa" data-fallback="THERPASA"><img class="concession-logo" src="https://busbud.imgix.net/operator-logos/therpasa.png?auto=format&amp;bg=0FFF&amp;fit=crop&amp;fit=fill&amp;h=630&amp;w=1200" alt="Logotipo de Therpasa" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentNode.classList.add('is-broken')"></span>
               <span class="concession-copy">
                 <span class="btn-title">T15</span>
                 <span class="btn-subtitle">Cinco Villas - Zaragoza</span>
-                <span class="concession-status">En preparación</span>
+                <span class="concession-status">Disponible</span>
               </span>
-              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+              <span class="concession-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
             </button>
           </div>
           <div class="catalog-legend">
@@ -8763,6 +8792,14 @@
               placeholder="Buscar línea…" aria-label="Buscar línea">
             <div id="lista-filtros-lineas"></div>
           </div>
+        </div>
+        <div class="recorrido-linea" id="recorrido-linea" hidden>
+          <div class="recorrido-cabecera">
+            <span class="recorrido-titulo" id="recorrido-titulo">Recorrido de la línea</span>
+            <span class="recorrido-resumen" id="recorrido-resumen"></span>
+          </div>
+          <div class="recorrido-aviso-demanda" id="recorrido-aviso-demanda" hidden></div>
+          <div id="recorrido-sentidos"></div>
         </div>
       </div>
     </section>
@@ -9057,6 +9094,13 @@
           else boton.setAttribute('aria-disabled', 'true');
           boton.classList.toggle('btn-deshabilitado', !disponible);
           boton.classList.toggle('is-available', disponible);
+          // El icono acompaña al estado: candado solo si la concesión no
+          // tiene datos; si está disponible, flecha como en T05.
+          const iconoCandado = boton.querySelector('.concession-arrow i');
+          if (iconoCandado) {
+            iconoCandado.classList.toggle('fa-lock', !disponible);
+            iconoCandado.classList.toggle('fa-arrow-right', disponible);
+          }
           boton.title = estadoInterfaz + (boton.dataset.operador ? ' · Operador: ' + boton.dataset.operador : '');
           if (subtitulo) subtitulo.textContent = configuracion.descripcion;
           const estadoVisible = boton.querySelector('.concession-status');
@@ -9070,15 +9114,21 @@
         console.warn('No se pudo cargar el catálogo de concesiones:', error);
         const avisoError = document.getElementById('error-catalogo-concesiones');
         if (avisoError) avisoError.hidden = false;
-        const botonT05 = lista.querySelector('[data-concesion="T05"]');
-        if (botonT05) {
-          botonT05.classList.add('is-available');
-          botonT05.classList.remove('btn-deshabilitado');
-          botonT05.removeAttribute('aria-disabled');
-          const estadoT05 = botonT05.querySelector('.concession-status');
-          if (estadoT05) estadoT05.textContent = 'Disponible';
-          botonT05.onclick = () => iniciarMapa('T05');
-        }
+        lista.querySelectorAll('[data-concesion]').forEach(boton => {
+          const esT05 = boton.dataset.concesion === 'T05';
+          const icono = boton.querySelector('.concession-arrow i');
+          boton.classList.toggle('is-available', esT05);
+          boton.classList.toggle('btn-deshabilitado', !esT05);
+          if (esT05) boton.removeAttribute('aria-disabled');
+          else boton.setAttribute('aria-disabled', 'true');
+          if (icono) {
+            icono.classList.toggle('fa-lock', !esT05);
+            icono.classList.toggle('fa-arrow-right', esT05);
+          }
+          const estado = boton.querySelector('.concession-status');
+          if (estado) estado.textContent = esT05 ? 'Disponible' : 'En preparación';
+          boton.onclick = esT05 ? () => iniciarMapa('T05') : null;
+        });
         renderFavoritos();
       }
     }
@@ -9711,6 +9761,7 @@
       if (buscador) buscador.value = '';
       lista.querySelectorAll('[data-line-filter]').forEach(opcion => { opcion.hidden = false; });
       actualizarResumenFiltrosLineas();
+      actualizarRecorridoLinea();
       contenedor.hidden = !configuracionConcesionActiva?.funciones?.tiempo_real || !lineas.size;
     }
 
@@ -9724,6 +9775,105 @@
       else resumen.textContent = activas + ' de ' + total + ' líneas activas';
     }
 
+    // Recorrido de la línea activa: cuando hay una sola línea visible se
+    // muestra su itinerario en orden, por sentido, marcando parada a
+    // parada el tramo a la demanda (punto rojo del PDF oficial) con el
+    // teléfono de reserva. Con varias líneas activas no hay una única
+    // vista de línea y el panel se oculta.
+    let recorridoLineaClave = null;
+    let recorridoLineaSolicitud = 0;
+
+    function tramosADemanda(paradas) {
+      const tramos = [];
+      let inicio = -1;
+      paradas.forEach((parada, indice) => {
+        if (parada.a_demanda && inicio < 0) inicio = indice;
+        if ((!parada.a_demanda || indice === paradas.length - 1) && inicio >= 0) {
+          const fin = parada.a_demanda ? indice : indice - 1;
+          if (fin >= inicio) tramos.push([inicio, fin]);
+          inicio = -1;
+        }
+      });
+      return tramos;
+    }
+
+    function mostrarRecorridoLinea(datos) {
+      const panel = document.getElementById('recorrido-linea');
+      if (!panel) return;
+      const titulo = document.getElementById('recorrido-titulo');
+      const resumen = document.getElementById('recorrido-resumen');
+      const aviso = document.getElementById('recorrido-aviso-demanda');
+      const sentidos = document.getElementById('recorrido-sentidos');
+      if (titulo) titulo.textContent = 'Recorrido de la línea ' + datos.linea;
+      const totalParadas = (datos.sentidos || []).reduce((n, s) => n + (s.paradas || []).length, 0);
+      if (resumen) resumen.textContent = totalParadas + (totalParadas === 1 ? ' parada' : ' paradas');
+      const telefono = String(datos.telefono_reserva || '');
+      const hayDemanda = Boolean(datos.a_demanda) ||
+        (datos.sentidos || []).some(s => (s.paradas || []).some(p => p.a_demanda));
+      if (aviso) {
+        aviso.hidden = !hayDemanda;
+        if (hayDemanda) {
+          aviso.textContent = datos.a_demanda
+            ? 'Línea a la demanda · Reserva con 24 h: ' + telefono
+            : 'Servicio a la demanda en algunas paradas · Reserva con 24 h: ' + telefono;
+        }
+      }
+      if (sentidos) {
+        sentidos.innerHTML = (datos.sentidos || []).map(sentido => {
+          const paradas = sentido.paradas || [];
+          const tramos = tramosADemanda(paradas);
+          const tramoTexto = tramos.length && tramos.some(([i, f]) => f - i + 1 < paradas.length)
+            ? '<div class="recorrido-tramo">' + tramos.map(([i, f]) =>
+                'Tramo a la demanda: ' + escaparHTML(paradas[i].name) +
+                (f > i ? ' – ' + escaparHTML(paradas[f].name) : '')
+              ).join('<br>') + '</div>'
+            : '';
+          return '<div class="recorrido-sentido">' +
+            '<div class="recorrido-sentido-titulo">Sentido ' + escaparHTML(sentido.destino || '') + '</div>' +
+            tramoTexto +
+            '<ol class="recorrido-paradas">' + paradas.map(parada =>
+              '<li class="recorrido-parada' + (parada.a_demanda ? ' recorrido-parada-demanda' : '') + '">' +
+                '<span>' + escaparHTML(parada.name) + '</span>' +
+                (parada.a_demanda ? '<span class="recorrido-marca-demanda">A la demanda</span>' : '') +
+              '</li>'
+            ).join('') + '</ol></div>';
+        }).join('');
+      }
+      panel.hidden = false;
+    }
+
+    async function actualizarRecorridoLinea() {
+      const panel = document.getElementById('recorrido-linea');
+      if (!panel) return;
+      const activas = Object.keys(filtrosLineas).filter(nombre => filtrosLineas[nombre]);
+      if (activas.length !== 1 || !lineaActiva) {
+        panel.hidden = true;
+        recorridoLineaClave = null;
+        return;
+      }
+      const linea = activas[0];
+      const clave = lineaActiva + '/' + linea;
+      if (recorridoLineaClave === clave) return;
+      recorridoLineaClave = clave;
+      const solicitud = ++recorridoLineaSolicitud;
+      try {
+        const respuesta = await fetch(
+          '/api/recorrido/' + encodeURIComponent(lineaActiva.toLowerCase()) +
+          '/' + encodeURIComponent(linea.toLowerCase())
+        );
+        if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
+        const datos = await respuesta.json();
+        if (solicitud !== recorridoLineaSolicitud || recorridoLineaClave !== clave) return;
+        mostrarRecorridoLinea(datos);
+      } catch (error) {
+        console.warn('No se pudo cargar el recorrido de la línea:', error);
+        if (solicitud === recorridoLineaSolicitud) {
+          panel.hidden = true;
+          recorridoLineaClave = null;
+        }
+      }
+    }
+
     function cambiarEstadoFiltrosLineas(activar) {
       Object.keys(filtrosLineas).forEach(nombre => { filtrosLineas[nombre] = activar; });
       guardarSeleccionFiltrosLineas();
@@ -9733,6 +9883,7 @@
         boton.setAttribute('aria-pressed', String(visible));
       });
       actualizarResumenFiltrosLineas();
+      actualizarRecorridoLinea();
       aplicarFiltrosLineas();
     }
 
@@ -9745,6 +9896,7 @@
         boton.setAttribute('aria-pressed', String(filtrosLineas[linea]));
       }
       actualizarResumenFiltrosLineas();
+      actualizarRecorridoLinea();
       aplicarFiltrosLineas();
     }
 
@@ -10397,16 +10549,30 @@
         (datos.stops || []).forEach(parada => {
           if (parada.id && !paradasUnicas.has(parada.id)) paradasUnicas.set(parada.id, parada);
         });
+        // Paradas a la demanda (línea entera o solo algunas paradas):
+        // se marcan en rojo en el mapa, además del recorrido de la línea.
+        const paradasADemanda = new Set();
+        (datos.routes || []).forEach(ruta => {
+          const nombreRuta = String(ruta.short_name || '');
+          if (ruta.a_demanda) {
+            (datos.stops || []).forEach(parada => {
+              if ((parada.lineas || []).includes(nombreRuta)) paradasADemanda.add(String(parada.id));
+            });
+          }
+          (ruta.paradas_a_demanda || []).forEach(id => paradasADemanda.add(String(id)));
+        });
         listaParadas = Array.from(paradasUnicas.values());
         marcadoresParadas = {};
         paradasUnicas.forEach(parada => {
           const latParada = Number(parada.lat);
           const lonParada = Number(parada.lon);
           if (!Number.isFinite(latParada) || !Number.isFinite(lonParada)) return;
+          const esDemanda = paradasADemanda.has(String(parada.id));
           const marcador = L.circleMarker([latParada, lonParada], {
             radius: 5, color: '#ffffff', weight: 2,
-            fillColor: '#334155', fillOpacity: 1
+            fillColor: esDemanda ? '#dc2626' : '#334155', fillOpacity: 1
           });
+          if (esDemanda) marcador.bindTooltip('Parada a la demanda');
           const lineasParada = Array.isArray(parada.lineas) ? parada.lineas : [];
           marcador._lineasParada = lineasParada;
           const coloresLineas = COLORES_LINEA;
