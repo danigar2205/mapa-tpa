@@ -1898,38 +1898,45 @@ class CapasMapaGTFSTests(unittest.TestCase):
         self.assertIn("stop-next-service-button", html)
 
     def test_todas_las_concesiones_con_datos_se_habilitan_en_el_menu(self):
+        # Solo las concesiones revisadas se pueden seleccionar en el menú:
+        # T01, T05, T12, T13 y T14. El resto queda bloqueado con candado
+        # y «En preparación» hasta que se revise (ver CONCESIONES_REVISADAS
+        # en gtfs_datasets.py: basta añadir el código al revisarla). La
+        # T05 sigue seleccionable aunque no tenga PDF revisado: es la de
+        # tiempo real, ya en servicio. El catálogo (/api/concesiones)
+        # decide; el JS cambia el icono y el estado visible según
+        # configuracion.disponible y configuracion.estado.
+        catalogo = self.client.get("/api/concesiones").get_json()["concesiones"]
+        por_codigo = {item["codigo"]: item for item in catalogo}
+        revisadas = {"T01", "T05", "T12", "T13", "T14"}
+        for numero in range(1, 16):
+            codigo = "T{:02d}".format(numero)
+            self.assertIn(codigo, por_codigo, codigo)
+            if codigo in revisadas:
+                self.assertTrue(por_codigo[codigo]["disponible"], codigo)
+                self.assertNotEqual(
+                    por_codigo[codigo]["estado"], "En preparación", codigo
+                )
+            else:
+                self.assertFalse(por_codigo[codigo]["disponible"], codigo)
+                self.assertEqual(
+                    por_codigo[codigo]["estado"], "En preparación", codigo
+                )
+
         html = app.test_client().get("/").get_data(as_text=True)
-        codigos = ["T01", "T02", "T03", "T04"] + [
-            "T{:02d}".format(numero) for numero in range(6, 16)
-        ]
-        for codigo in codigos:
-            posicion = html.index('data-concesion="' + codigo + '"')
-            boton = html[html.rfind("<button", 0, posicion):html.index("</button>", posicion)]
-            # Las 15 concesiones tienen datos GTFS y salen disponibles en
-            # el menú: sin candado (flecha, como T05), sin aria-disabled y
-            # con el estado visible "Disponible". El candado solo aparece
-            # si el catálogo (/api/concesiones) dice que una concesión no
-            # tiene datos, y el JS cambia el icono al habilitarla.
-            self.assertNotIn("btn-deshabilitado", boton, codigo)
-            self.assertNotIn('aria-disabled="true"', boton, codigo)
-            self.assertNotIn("fa-lock", boton, codigo)
-            self.assertNotIn("En preparación", boton, codigo)
-            self.assertIn("fa-arrow-right", boton, codigo)
-            self.assertIn("Disponible", boton, codigo)
+        for numero in range(1, 16):
+            codigo = "T{:02d}".format(numero)
+            # Las 15 concesiones siguen en el menú (también las
+            # bloqueadas, visibles con su estado); el JS las habilita o
+            # bloquea según el catálogo.
+            self.assertIn('data-concesion="' + codigo + '"', html, codigo)
 
-        posicion_t05 = html.index('data-concesion="T05"')
-        boton_t05 = html[html.rfind("<button", 0, posicion_t05):html.index("</button>", posicion_t05)]
-        self.assertNotIn("disabled", boton_t05)
-        self.assertNotIn("btn-deshabilitado", boton_t05)
-
-        # El catálogo dinámico habilita cualquier concesión con datos
-        # GTFS, no solo T05: paradas y horarios oficiales en las 15, y
-        # tiempo real solo en T05 (eso lo decide funciones.tiempo_real).
+        # El JS habilita según el catálogo, no solo T05: al habilitar
+        # quita el candado y pone la flecha; al deshabilitar, vuelve el
+        # candado y el estado visible pasa a «En preparación».
         self.assertNotIn("codigo === 'T05' && !!configuracion.disponible", html)
         self.assertIn("const disponible = !!configuracion.disponible;", html)
         self.assertIn("const estadoInterfaz = configuracion.estado || 'Disponible';", html)
-        # Al habilitar, el JS quita el candado y pone la flecha; al
-        # deshabilitar, vuelve el candado.
         self.assertIn("iconoCandado.classList.toggle('fa-lock', !disponible);", html)
         self.assertIn("iconoCandado.classList.toggle('fa-arrow-right', disponible);", html)
         # Si el catálogo falla, solo T05 queda disponible y el resto
@@ -1959,14 +1966,24 @@ class CapasMapaGTFSTests(unittest.TestCase):
     def test_catalogo_indica_capacidades_reales_por_concesion(self):
         # GTFS 2026-12-03: las 15 concesiones tienen datos (T03 es nueva).
         # Todas ofrecen paradas y horarios; solo T05 tiene tiempo real.
+        # Pero en el menú solo se pueden seleccionar las revisadas
+        # (T01, T05, T12, T13 y T14); las demás quedan «En preparación».
         catalogo = self.client.get("/api/concesiones").get_json()["concesiones"]
         por_codigo = {item["codigo"]: item for item in catalogo}
         self.assertEqual(len(por_codigo), 15)
+        revisadas = {"T01", "T05", "T12", "T13", "T14"}
         for codigo in (
             "T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08",
             "T09", "T10", "T11", "T12", "T13", "T14", "T15",
         ):
-            self.assertTrue(por_codigo[codigo]["disponible"], codigo)
+            self.assertEqual(
+                por_codigo[codigo]["disponible"], codigo in revisadas,
+                codigo,
+            )
+            if codigo not in revisadas:
+                self.assertEqual(
+                    por_codigo[codigo]["estado"], "En preparación", codigo
+                )
             self.assertTrue(por_codigo[codigo]["funciones"]["paradas"], codigo)
             self.assertTrue(por_codigo[codigo]["funciones"]["horarios"], codigo)
             self.assertEqual(
@@ -1980,7 +1997,10 @@ class CapasMapaGTFSTests(unittest.TestCase):
         self.assertTrue(por_codigo["T05"]["funciones"]["tiempo_real"])
         self.assertTrue(por_codigo["T01"]["disponible"])
         self.assertFalse(por_codigo["T01"]["funciones"]["tiempo_real"])
-        self.assertTrue(por_codigo["T03"]["disponible"])
+        # La T03 tiene datos (paradas y horarios) pero no está revisada:
+        # en el menú queda bloqueada, «En preparación».
+        self.assertFalse(por_codigo["T03"]["disponible"])
+        self.assertEqual(por_codigo["T03"]["estado"], "En preparación")
         self.assertTrue(por_codigo["T03"]["funciones"]["paradas"])
         self.assertTrue(por_codigo["T03"]["funciones"]["horarios"])
         self.assertFalse(por_codigo["T03"]["funciones"]["tiempo_real"])
@@ -3339,10 +3359,17 @@ class NotasReservaYTramoDemandaTests(unittest.TestCase):
         self.assertIn("976 43 43 04", nota)
         self.assertIn("976 43 43 91", nota)
         self.assertIn("tad@autobusescampodebelchite.es", nota)
-        # Solo la T12-53 tiene nota: T01 y T13 usan el aviso genérico.
-        self.assertEqual(list(correcciones["notas_reserva"].keys()), ["T12"])
+        # Solo la T12-53 y la T14 (T14-53 y T14-60) tienen nota: T01 y
+        # T13 usan el aviso genérico.
+        self.assertEqual(
+            list(correcciones["notas_reserva"].keys()), ["T12", "T14"]
+        )
         self.assertEqual(
             list(correcciones["notas_reserva"]["T12"].keys()), ["T12-53"]
+        )
+        self.assertEqual(
+            list(correcciones["notas_reserva"]["T14"].keys()),
+            ["T14-53", "T14-60"],
         )
 
         datos = self._mapa("t12")
@@ -3358,6 +3385,155 @@ class NotasReservaYTramoDemandaTests(unittest.TestCase):
 
         recorrido = self.client.get("/api/recorrido/t12/T12-53").get_json()
         self.assertEqual(recorrido["nota_reserva"], nota)
+
+    def test_demanda_t14_por_linea_telefono_y_notas(self):
+        # T14 (PDF oficial a 19 de octubre de 2026): la demanda es por
+        # línea entera en T14-50, T14-51, T14-58, T14-59 y T14-60
+        # (teléfono 976 909 147, reservas con 24 h de antelación y
+        # atención L–V 9h–20h). En la T14-53 solo es a la demanda la
+        # expedición de las 6:23 desde Añón de Moncayo: la línea no se
+        # marca entera, pero lleva su nota exacta; y la T14-60 exige
+        # reservar los Domingos y Festivos antes del jueves a las 20:00.
+        datos = self._mapa("t14")
+        self.assertEqual(len(datos["routes"]), 16)
+        a_demanda = {
+            r["short_name"] for r in datos["routes"] if r["a_demanda"]
+        }
+        self.assertEqual(
+            a_demanda, {"T14-50", "T14-51", "T14-58", "T14-59", "T14-60"}
+        )
+        for ruta in datos["routes"]:
+            if ruta["short_name"] in a_demanda:
+                self.assertEqual(
+                    ruta["telefono_reserva"], "976 909 147",
+                    ruta["short_name"],
+                )
+                self.assertEqual(
+                    ruta["paradas_a_demanda"], [], ruta["short_name"]
+                )
+        ruta_53 = next(
+            r for r in datos["routes"] if r["short_name"] == "T14-53"
+        )
+        self.assertFalse(ruta_53["a_demanda"])
+        self.assertEqual(ruta_53["telefono_reserva"], "")
+        self.assertIn("6:23", ruta_53["nota_reserva"])
+        self.assertIn("Añón de Moncayo", ruta_53["nota_reserva"])
+        self.assertIn("976 909 147", ruta_53["nota_reserva"])
+        self.assertIn("24h", ruta_53["nota_reserva"])
+        ruta_60 = next(
+            r for r in datos["routes"] if r["short_name"] == "T14-60"
+        )
+        self.assertIn("Jueves a las 20:00h", ruta_60["nota_reserva"])
+        self.assertIn("976 909 147", ruta_60["nota_reserva"])
+        for ruta in datos["routes"]:
+            if ruta["short_name"] not in ("T14-53", "T14-60"):
+                self.assertEqual(
+                    ruta["nota_reserva"], "", ruta["short_name"]
+                )
+        recorrido_53 = self.client.get("/api/recorrido/t14/T14-53").get_json()
+        self.assertFalse(recorrido_53["a_demanda"])
+        self.assertEqual(
+            recorrido_53["nota_reserva"], ruta_53["nota_reserva"]
+        )
+        recorrido_60 = self.client.get("/api/recorrido/t14/T14-60").get_json()
+        self.assertTrue(recorrido_60["a_demanda"])
+        self.assertEqual(
+            recorrido_60["nota_reserva"], ruta_60["nota_reserva"]
+        )
+        # En rojo solo las paradas exclusivamente a la demanda:
+        # Torres de Montecierzo solo la sirve la T14-50; la Estación
+        # de Tarazona es mixta y Añón de Moncayo también (T14-53
+        # normal y T14-60 a la demanda).
+        self.assertTrue(
+            self._parada(datos, "Torres de Montecierzo")[
+                "a_demanda_exclusiva"
+            ]
+        )
+        self.assertFalse(
+            self._parada(datos, "Tarazona Avenida de Ciudad de Teruel")[
+                "a_demanda_exclusiva"
+            ]
+        )
+        self.assertFalse(
+            self._parada(datos, "Añón de Moncayo. Plaza de la Cochera.")[
+                "a_demanda_exclusiva"
+            ]
+        )
+        # El aviso del recorrido se muestra aunque la línea solo lleve
+        # una nota exacta de reserva (T14-53), y el popup también.
+        html = self.client.get("/").get_data(as_text=True)
+        self.assertIn("hayAvisoReserva", html)
+        self.assertIn("Aviso de reserva · ", html)
+
+    def test_horarios_t14_del_pdf_pradilla_y_dias(self):
+        # Pradilla de Ebro (C/Costa), parada nueva del PDF: el jueves
+        # 2026-12-10 la T14-05 pasa a las 9:28 y 16:32 hacia Zaragoza
+        # y a las 13:53 y 20:23 hacia Novillas.
+        respuesta = self.client.get(
+            "/api/paradas/corr-t14-pradilla-costa/horarios"
+            "?concesion=T14&fecha=2026-12-10"
+        )
+        self.assertEqual(respuesta.status_code, 200)
+        salidas = [
+            h for h in respuesta.get_json()["horarios"]
+            if h["linea"] == "T14-05"
+        ]
+        self.assertEqual(
+            {h["hora"] for h in salidas},
+            {"09:28", "13:53", "16:32", "20:23"},
+        )
+        # T14-02, domingo 2026-12-13: la DF de las 14:45 del PDF (el
+        # GTFS trae 15:00) y no la de las 15:00.
+        respuesta = self.client.get(
+            "/api/paradas/ec38688e-1814-4323-a1d9-1063e734143e/horarios"
+            "?concesion=T14&fecha=2026-12-13"
+        )
+        self.assertEqual(respuesta.status_code, 200)
+        horas_t14_02 = {
+            h["hora"]
+            for h in respuesta.get_json()["horarios"]
+            if h["linea"] == "T14-02"
+        }
+        self.assertIn("14:45", horas_t14_02)
+        self.assertNotIn("15:00", horas_t14_02)
+        # T14-04: viernes 2026-12-11 sí hay servicio (7:15 desde
+        # Tabuenca, 18:30 desde Zaragoza); jueves 2026-12-10 no.
+        tabuenca = "4a41a42e-fc49-4428-a3c6-e600578106cc"
+        respuesta = self.client.get(
+            "/api/paradas/" + tabuenca + "/horarios"
+            "?concesion=T14&fecha=2026-12-11"
+        )
+        self.assertEqual(
+            {h["hora"] for h in respuesta.get_json()["horarios"]
+             if h["linea"] == "T14-04"},
+            {"07:15"},
+        )
+        respuesta = self.client.get(
+            "/api/paradas/" + tabuenca + "/horarios"
+            "?concesion=T14&fecha=2026-12-10"
+        )
+        self.assertEqual(
+            [h for h in respuesta.get_json()["horarios"]
+             if h["linea"] == "T14-04"],
+            [],
+        )
+        # La T14-53 en el popup lleva su nota (6:23 desde Añón) aunque
+        # la línea no sea a la demanda entera; la T14-60, en domingo,
+        # lleva la suya (jueves 20:00) y sí es a la demanda.
+        anon = "06916c57-cc6b-49c3-8e77-007d2a38674c"
+        respuesta = self.client.get(
+            "/api/paradas/" + anon + "/horarios"
+            "?concesion=T14&fecha=2026-12-10"
+        )
+        salidas_53 = [
+            h for h in respuesta.get_json()["horarios"]
+            if h["linea"] == "T14-53"
+        ]
+        self.assertTrue(salidas_53)
+        for salida in salidas_53:
+            self.assertFalse(salida["a_demanda"])
+            self.assertIn("6:23", salida["nota_reserva"])
+            self.assertEqual(salida["tramo_a_demanda"], [])
 
     def test_mapa_rojo_solo_paradas_exclusivamente_a_la_demanda(self):
         # T12: Blesa es mixta (T12-20 normal, T12-53 a la demanda) y es
