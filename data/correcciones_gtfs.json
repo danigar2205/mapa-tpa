@@ -19367,7 +19367,11 @@
           {
             "direccion": 0,
             "dias": [
-              "S"
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
             ],
             "paradas": [
               {
@@ -19467,7 +19471,11 @@
           {
             "direccion": 1,
             "dias": [
-              "S"
+              "J",
+              "L",
+              "M",
+              "V",
+              "X"
             ],
             "paradas": [
               {

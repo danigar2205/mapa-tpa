@@ -1,6 +1,8 @@
+import json
 import tempfile
 import unittest
 import zipfile
+from datetime import date
 from pathlib import Path
 
 from gtfs_datasets import cargar_datasets_gtfs
@@ -280,7 +282,11 @@ class ImportadorGTFSTests(unittest.TestCase):
             nombre = "Zaragoza. Vía Hispanidad (NII - CEIP Hispanidad)"
             self.assertEqual(resumen["paradas_renombradas"], 1)
             self.assertEqual(resumen["rutas"], 34)
-            self.assertEqual(resumen["viajes"], 507)
+            # 517 viajes: 507 con los días correctos según el PDF más
+            # 10 instancias extra de las dos últimas salidas LMXJV de
+            # la T13-01 (20:30 y 22:00), que antes se expandían a una
+            # sola instancia de sábado y ahora a 6 de lunes a viernes.
+            self.assertEqual(resumen["viajes"], 517)
             self.assertEqual(
                 t13["lookup"]["stops"][stop_id], nombre
             )
@@ -298,6 +304,157 @@ class ImportadorGTFSTests(unittest.TestCase):
                 (nombre, 41.646449, -0.92294)
                 for p in paradas_mapa
             ))
+
+    def test_reimporta_t13_real_ultimas_salidas_lmxjv(self):
+        # Regresión (diciembre 2026): las últimas salidas LMXJV de la
+        # T13-01 se grabaron como "S" en data/correcciones_gtfs.json
+        # (la última columna LMXJV caía en el segmento S al parsear
+        # el PDF), así que la vuelta de las 22:00 y la ida de las
+        # 20:30 solo salían el sábado y NO el miércoles 2026-12-09.
+        # Tras la corrección deben salir el miércoles 2026-12-09
+        # (LMXJV) y no el sábado 2026-12-05. Si el ZIP real no está,
+        # se salta.
+        import shutil
+
+        repo = Path(__file__).resolve().parents[1]
+        zip_real = (
+            repo.parent / "user" / "files" /
+            "20261203_050107_AUTOBUSES_DEL_GOBIERNO_DE_ARAGON_0_746c.zip"
+        )
+        if not zip_real.is_file():
+            self.skipTest("ZIP GTFS real no disponible")
+        with tempfile.TemporaryDirectory() as temporal:
+            data_dir = Path(temporal) / "data"
+            data_dir.mkdir()
+            shutil.copy(
+                repo / "data" / "correcciones_gtfs.json",
+                data_dir / "correcciones_gtfs.json",
+            )
+            resumen = convertir_gtfs("T13", zip_real, data_dir)
+            t13 = cargar_datasets_gtfs(data_dir)["T13"]
+            horario = t13["schedule"]
+
+            # 517 viajes: las dos últimas salidas LMXJV de la T13-01
+            # (20:30 y 22:00) pasan de 1 instancia de sábado a 6 de
+            # lunes a viernes cada una (+10 respecto a los 507 previos
+            # al arreglo de días).
+            self.assertEqual(resumen["viajes"], 517)
+
+            # El registro duradero ya trae los días correctos.
+            registro = json.loads(
+                (data_dir / "correcciones_gtfs.json").read_text(encoding="utf-8")
+            )
+            viajes_t13_01 = registro["horarios"]["T13"]["T13-01"]["viajes"]
+            for direccion, hora in ((0, "20:30"), (1, "22:00")):
+                dias = [
+                    viaje["dias"]
+                    for viaje in viajes_t13_01
+                    if viaje["direccion"] == direccion
+                    and viaje["paradas"][0]["hora"] == hora
+                ]
+                self.assertEqual(
+                    dias, [["J", "L", "M", "V", "X"]],
+                    (direccion, hora),
+                )
+
+            # Y los datos servidos las expanden a instancias LMXJV:
+            # miércoles 2026-12-09 sí, sábado 2026-12-05 no.
+            for prefijo, hora in (
+                ("corr-T13-T13-01-0-015", "20:30"),
+                ("corr-T13-T13-01-1-017", "22:00"),
+            ):
+                activas_miercoles = self._instancias_activas(
+                    horario, prefijo, hora, date(2026, 12, 9)
+                )
+                activas_sabado = self._instancias_activas(
+                    horario, prefijo, hora, date(2026, 12, 5)
+                )
+                self.assertTrue(activas_miercoles, (prefijo, hora))
+                self.assertEqual(activas_sabado, [], (prefijo, hora))
+
+    @staticmethod
+    def _instancias_activas(horario, prefijo_trip, hora_salida, fecha):
+        from app import servicio_activo_gtfs
+
+        por_trip = {}
+        for paso in horario["stop_times"]:
+            if paso["trip_id"].startswith(prefijo_trip):
+                por_trip.setdefault(paso["trip_id"], []).append(paso)
+        activas = []
+        for trip_id, pasos in por_trip.items():
+            primero = min(pasos, key=lambda p: int(p["stop_sequence"]))
+            if primero["departure_time"][:5] != hora_salida:
+                continue
+            if servicio_activo_gtfs(primero["service_id"], fecha, horario):
+                activas.append(trip_id)
+        return activas
+
+    def test_dias_registrados_coinciden_con_pdf_oficial(self):
+        # Auditoría de días (diciembre 2026): los días grabados en
+        # data/correcciones_gtfs.json para estas expediciones son los
+        # del PDF oficial (Horarios_T01, Horarios_T12 y Horarios_T13).
+        # Cubre los casos de riesgo: últimas salidas LMXJV junto a
+        # columnas S/DF, días de una sola letra, la columna de
+        # periodo lectivo y las variantes por día (deltas de la
+        # T12-20). Excepción conocida: la "D" del PDF de la T01-12
+        # se graba como DF (el modelo GTFS no tiene servicio
+        # solo-domingo).
+        repo = Path(__file__).resolve().parents[1]
+        registro = json.loads(
+            (repo / "data" / "correcciones_gtfs.json").read_text(encoding="utf-8")
+        )
+        horarios = registro["horarios"]
+        # (concesión, línea, dirección, hora de salida) ->
+        # lista de (días, nº de paradas) esperados.
+        esperados = {
+            ("T13", "T13-01", 0, "06:30"): [(["J", "L", "M", "V", "X"], 6)],
+            ("T13", "T13-01", 0, "10:45"): [
+                (["J", "L", "M", "V", "X"], 8),
+                (["DF", "S"], 8),
+            ],
+            ("T13", "T13-01", 0, "20:30"): [(["J", "L", "M", "V", "X"], 10)],
+            ("T13", "T13-01", 1, "09:00"): [
+                (["DF", "J", "L", "M", "S", "V", "X"], 6),
+            ],
+            ("T13", "T13-01", 1, "22:00"): [(["J", "L", "M", "V", "X"], 7)],
+            ("T13", "T13-02", 0, "07:30"): [(["J", "L", "M", "V", "X"], 14)],
+            ("T13", "T13-02", 0, "08:25"): [(["J", "L", "M", "V", "X"], 3)],
+            ("T13", "T13-02", 0, "09:45"): [(["DF", "S"], 14)],
+            ("T13", "T13-53", 0, "08:55"): [(["V", "X"], 5)],
+            ("T01", "T01-06", 1, "15:00"): [(["S"], 17), (["DF"], 17)],
+            ("T01", "T01-12", 0, "07:20"): [(["J", "L", "M", "V", "X"], 12)],
+            ("T01", "T01-12", 1, "13:30"): [(["DF"], 12)],
+            ("T01", "T01-32", 0, "06:55"): [(["J"], 2)],
+            ("T01", "T01-76", 0, "08:00"): [(["M"], 2)],
+            ("T12", "T12-01", 0, "10:30"): [
+                (["J", "L", "M", "V", "X"], 14),
+                (["DF", "S"], 14),
+            ],
+            ("T12", "T12-20", 0, "06:45"): [
+                (["L"], 10),
+                (["J", "M", "V", "X"], 9),
+            ],
+            ("T12", "T12-20", 1, "17:00"): [
+                (["L", "V"], 10),
+                (["J", "M", "X"], 9),
+            ],
+            ("T12", "T12-53", 0, "08:30"): [(["J"], 2)],
+            ("T12", "T12-53", 1, "14:00"): [(["J"], 2)],
+            ("T12", "T12-56", 0, "19:45"): [(["J", "L", "M", "V", "X"], 2)],
+        }
+        for (concesion, linea, direccion, hora), casos in esperados.items():
+            viajes = [
+                viaje
+                for viaje in horarios[concesion][linea]["viajes"]
+                if viaje["direccion"] == direccion
+                and viaje["paradas"][0]["hora"] == hora
+            ]
+            obtenidos = sorted(
+                (list(viaje["dias"]), len(viaje["paradas"])) for viaje in viajes
+            )
+            self.assertEqual(
+                obtenidos, sorted(casos), (linea, direccion, hora)
+            )
 
     def test_reimporta_t12_real_aplicando_correcciones_del_pdf(self):
         # Reimportar la T12 desde el ZIP GTFS real con el registro
